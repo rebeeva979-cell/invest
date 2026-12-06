@@ -1,28 +1,41 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Превью дизайна — invest.tutkursy.ru</title>
-<style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сравнение дебетовых карт, вкладов и инвест-сервисов РФ | Tutkursy Инвестиции</title>
+    <meta name="description" content="Сравнение дебетовых карт российских банков с кэшбэком и накопительными счетами, зарубежные карты для подписок, брокерские счета, вклады, трекер портфеля и курсы по финансам.">
+    <meta name="robots" content="index, follow">
+    <style>
         :root {
-            --bg: #f6f8fb;
+            --bg: #f3f6fb;
             --surface: #ffffff;
-            --text: #141923;
-            --muted: #556070;
-            --border: #dfe5ef;
+            --surface-soft: #f8fafd;
+            --text: #0f172a;
+            --muted: #475569;
+            --muted-light: #64748b;
+            --border: #dde5f0;
+            --border-strong: #c8d4e6;
             --accent: #1d4ed8;
             --accent-hover: #1e40af;
             --accent-soft: #eff4ff;
-            --warn-bg: #fff8eb;
-            --warn-border: #f5d393;
-            --warn-text: #7a4c00;
-            --radius: 14px;
-            --shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
+            --mint-bg: #ecfdf5;
+            --mint-text: #047857;
+            --warn-bg: #fffbeb;
+            --warn-border: #fcd34d;
+            --warn-text: #78350f;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+            --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
         }
 
         * {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -35,15 +48,20 @@
         }
 
         .container {
-            max-width: 1120px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 0 18px;
         }
 
+        /* Header */
         header {
-            background: var(--surface);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border);
-            padding: 14px 0;
+            padding: 12px 0;
         }
 
         .header-row {
@@ -51,59 +69,186 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
             gap: 10px;
+        }
+
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: -0.02em;
         }
 
         .brand {
             font-weight: 700;
-            font-size: 18px;
+            font-size: 17px;
             color: var(--text);
             text-decoration: none;
-            letter-spacing: -0.01em;
+            letter-spacing: -0.015em;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 13.5px;
+            font-weight: 500;
+            padding: 6px 11px;
+            border-radius: 999px;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .top-nav a:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
         }
 
         .geo-badge {
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--muted);
-            background: var(--bg);
+            background: var(--surface-soft);
             border: 1px solid var(--border);
             border-radius: 999px;
-            padding: 4px 12px;
+            padding: 4px 11px;
+            white-space: nowrap;
         }
 
+        /* Hero */
         .hero {
-            padding: 32px 0 18px;
+            padding: 26px 0 22px;
+        }
+
+        .hero-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f8ff 100%);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px 28px 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 12px;
         }
 
         .hero h1 {
             margin: 0 0 10px;
-            font-size: clamp(24px, 3.6vw, 34px);
-            line-height: 1.2;
-            letter-spacing: -0.02em;
+            font-size: clamp(24px, 3.4vw, 36px);
+            line-height: 1.18;
+            letter-spacing: -0.025em;
         }
 
         .hero p {
             margin: 0;
-            max-width: 760px;
+            max-width: 820px;
             color: var(--muted);
+            font-size: 15.5px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .stat-pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 14px;
+        }
+
+        .stat-pill strong {
+            display: block;
             font-size: 16px;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .stat-pill span {
+            font-size: 12.5px;
+            color: var(--muted);
         }
 
         .disclaimer-top {
-            margin: 18px 0 0;
-            padding: 12px 16px;
+            margin: 16px 0 0;
+            padding: 11px 15px;
             background: var(--warn-bg);
             border: 1px solid var(--warn-border);
             border-radius: 10px;
             color: var(--warn-text);
-            font-size: 13.5px;
+            font-size: 13px;
         }
 
-        .filters {
+        /* Section headers */
+        .section {
+            margin: 34px 0;
+            scroll-margin-top: 76px;
+        }
+
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-head h2 {
+            margin: 0 0 4px;
+            font-size: clamp(20px, 2.5vw, 26px);
+            letter-spacing: -0.02em;
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14.5px;
+            max-width: 720px;
+        }
+
+        /* Comparison controls */
+        .compare-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .filter-group {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin: 22px 0 24px;
         }
 
         .filter-btn {
@@ -113,7 +258,7 @@
             color: var(--text);
             padding: 8px 14px;
             border-radius: 999px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 500;
             cursor: pointer;
             transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -130,17 +275,187 @@
             color: #ffffff;
         }
 
-        .filter-count {
-            opacity: 0.78;
-            font-size: 12.5px;
-            margin-left: 4px;
+        .sort-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            color: var(--muted);
         }
 
+        .sort-select {
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 13.5px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* Comparison table */
+        .compare-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .compare-table thead th {
+            background: var(--surface-soft);
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            text-align: left;
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .compare-table tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s ease;
+        }
+
+        .compare-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .compare-table tbody tr:hover {
+            background: #fafcff;
+        }
+
+        .compare-table tbody tr[hidden] {
+            display: none;
+        }
+
+        .compare-table td {
+            padding: 15px 14px;
+            vertical-align: top;
+            color: var(--text);
+        }
+
+        .bank-cell {
+            min-width: 175px;
+        }
+
+        .bank-name {
+            font-size: 12px;
+            color: var(--muted-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .card-name {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 2px 0 6px;
+        }
+
+        .mini-badge {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+
+        .free-pill {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--mint-text);
+            background: var(--mint-bg);
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+
+        .action-cell {
+            min-width: 165px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            background: var(--accent);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .cta-btn--sm {
+            font-size: 13px;
+            padding: 9px 12px;
+        }
+
+        .ad-mark {
+            font-size: 11px;
+            color: var(--muted-light);
+            line-height: 1.38;
+            margin-top: 7px;
+            word-break: break-word;
+        }
+
+        .table-note {
+            padding: 11px 16px;
+            background: var(--surface-soft);
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        /* Upcoming strip */
+        .upcoming-strip {
+            margin-top: 14px;
+            padding: 13px 16px;
+            background: var(--surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 12px;
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+
+        .upcoming-tag {
+            font-size: 12.5px;
+            color: var(--text);
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        /* Offer Cards Grid */
         .offers-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 18px;
-            margin-bottom: 36px;
         }
 
         .offer-card {
@@ -153,10 +468,12 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 14px;
+            transition: box-shadow 0.18s ease, border-color 0.18s ease;
         }
 
-        .offer-card[hidden] {
-            display: none;
+        .offer-card:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-strong);
         }
 
         .offer-head {
@@ -166,10 +483,19 @@
             gap: 10px;
         }
 
+        .offer-bank {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted-light);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: 3px;
+        }
+
         .offer-title {
             margin: 0;
-            font-size: 19px;
-            line-height: 1.3;
+            font-size: 18.5px;
+            line-height: 1.28;
         }
 
         .offer-badge {
@@ -183,16 +509,16 @@
         }
 
         .offer-summary {
-            margin: 8px 0 0;
+            margin: 9px 0 0;
             color: var(--muted);
-            font-size: 14.5px;
+            font-size: 14px;
         }
 
         .offer-list {
             margin: 12px 0 0;
             padding-left: 18px;
             color: var(--text);
-            font-size: 14px;
+            font-size: 13.8px;
         }
 
         .offer-list li {
@@ -202,56 +528,105 @@
         .offer-footer {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            padding-top: 8px;
+            padding-top: 10px;
             border-top: 1px solid var(--bg);
         }
 
-        .cta-btn {
-            display: inline-block;
-            width: 100%;
-            text-align: center;
-            text-decoration: none;
-            background: var(--accent);
-            color: #ffffff;
-            font-weight: 600;
-            font-size: 15px;
-            padding: 11px 16px;
-            border-radius: 10px;
-            transition: background 0.15s ease;
+        /* Featured single card (Foreign payments) */
+        .featured-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f4f8ff 100%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 22px;
+            align-items: center;
         }
 
-        .cta-btn:hover {
-            background: var(--accent-hover);
+        .featured-aside {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
         }
 
-        .ad-mark {
-            font-size: 11.5px;
+        .service-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 14px;
+        }
+
+        .service-chip {
+            font-size: 12px;
             color: var(--muted);
-            line-height: 1.4;
-            word-break: break-word;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 4px 9px;
         }
 
-        .empty-state {
+        /* Guide section */
+        .guide-box {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 28px;
-            text-align: center;
-            color: var(--muted);
-            margin-bottom: 36px;
+            padding: 26px;
+            box-shadow: var(--shadow);
         }
 
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .guide-item {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .guide-item h3 {
+            margin: 0 0 6px;
+            font-size: 15.5px;
+        }
+
+        .guide-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13.8px;
+        }
+
+        .checklist-bar {
+            margin-top: 18px;
+            padding: 16px 18px;
+            background: #f8fafc;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            font-size: 13.8px;
+            color: var(--muted);
+        }
+
+        .checklist-bar strong {
+            color: var(--text);
+        }
+
+        /* Info section */
         .info-section {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
             padding: 24px;
-            margin-bottom: 36px;
+            margin: 34px 0;
         }
 
         .info-section h2 {
-            margin: 0 0 12px;
+            margin: 0 0 14px;
             font-size: 20px;
         }
 
@@ -263,19 +638,19 @@
 
         .info-block h3 {
             margin: 0 0 6px;
-            font-size: 15.5px;
+            font-size: 15px;
         }
 
         .info-block p {
             margin: 0;
             color: var(--muted);
-            font-size: 14px;
+            font-size: 13.8px;
         }
 
         footer {
             border-top: 1px solid var(--border);
             background: var(--surface);
-            padding: 24px 0 32px;
+            padding: 24px 0 34px;
             color: var(--muted);
             font-size: 13px;
         }
@@ -287,36 +662,1093 @@
         footer p:last-child {
             margin-bottom: 0;
         }
+
+        /* Mobile responsive comparison table -> stacked cards */
+        @media (max-width: 960px) {
+            .featured-box {
+                grid-template-columns: 1fr;
+            }
+            .compare-table thead {
+                display: none;
+            }
+            .compare-table,
+            .compare-table tbody,
+            .compare-table tr,
+            .compare-table td {
+                display: block;
+                width: 100%;
+            }
+            .compare-table tbody tr {
+                padding: 14px 16px;
+                border-bottom: 2px solid var(--bg);
+            }
+            .compare-table td {
+                padding: 6px 0;
+                border: none;
+            }
+            .compare-table td[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                color: var(--muted-light);
+                margin-bottom: 2px;
+            }
+            .action-cell {
+                margin-top: 10px;
+                padding-top: 10px !important;
+                border-top: 1px solid var(--border) !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-box {
+                padding: 20px 18px;
+            }
+            .top-nav {
+                display: none;
+            }
+        }
     </style>
+
+    <!-- Яндекс.Метрика (счётчик 98005629, изолированная цель invest_offer_click) -->
+    <script>
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {
+                if (document.scripts[j].src === r) { return; }
+            }
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+        })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+        ym(98005629, 'init', {
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true
+        });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/98005629" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 </head>
 <body>
-<header><div class="container header-row"><a class="brand" href="#">Tutkursy Инвестиции</a><span class="geo-badge">Регион: Россия · превью 07.12.2026</span></div></header>
-<main class="container">
-  <section class="hero">
-    <h1>Финансовые и инвестиционные сервисы для жителей России</h1>
-    <p>Собрали на одной странице карты для повседневных трат и зарубежных оплат, трекеры для учёта портфеля, банковские продукты и программы обучения финансам. Выберите нужный раздел и сравните условия на официальных сайтах провайдеров.</p>
-    <div class="disclaimer-top" role="note"><strong>Отказ от ответственности:</strong> материалы на странице носят справочный характер и не являются индивидуальной инвестиционной рекомендацией (не ИИР). Редакция не оказывает услуги инвестиционного консультирования и не имеет лицензии инвестиционного советника ЦБ РФ.</div>
-  </section>
-  <nav class="filters" aria-label="Фильтр по категориям"><button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Все предложения<span class="filter-count">(6)</span></button><button type="button" class="filter-btn" data-filter="cards" aria-pressed="false">Карты<span class="filter-count">(4)</span></button><button type="button" class="filter-btn" data-filter="analytics" aria-pressed="false">Учёт портфеля<span class="filter-count">(1)</span></button><button type="button" class="filter-btn" data-filter="courses" aria-pressed="false">Обучение финансам<span class="filter-count">(1)</span></button></nav>
-  <section class="offers-grid" id="offers-grid"><article class="offer-card" data-category="cards"><div><div class="offer-head"><h2 class="offer-title">Плати по миру</h2><span class="offer-badge">Зарубежные оплаты</span></div><p class="offer-summary">Виртуальные карты, которыми оплачивают зарубежные подписки, облачные сервисы и онлайн-курсы из России.</p><ul class="offer-list"><li>Оплачивайте ChatGPT, Figma, Notion, GitHub и Coursera</li><li>Выпускайте карту онлайн, идти в отделение не придётся</li><li>Актуальные тарифы и комиссии проверяйте на сайте сервиса</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-platipomiru" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Оформить карту</a><div class="ad-mark">Реклама · Уточнить юрлицо и ИНН в ЛК Adv.Cake · erid: [подставляется из offers.php]</div></div></article><article class="offer-card" data-category="cards"><div><div class="offer-head"><h2 class="offer-title">ОТП Банк: дебетовая карта</h2><span class="offer-badge">Кешбэк в рублях</span></div><p class="offer-summary">Дебетовая карта для повседневных покупок и оплаты курсов: банк начисляет кешбэк в рублях.</p><ul class="offer-list"><li>Получайте кешбэк в популярных категориях трат</li><li>Оформите заявку онлайн и закажите доставку карты</li><li>Лимиты и стоимость обслуживания уточняйте на сайте банка</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-otpbank-debet" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Перейти в ОТП Банк</a><div class="ad-mark">Реклама · АО «ОТП Банк» (ИНН уточнить в ЛК Adv.Cake) · erid: [подставляется из offers.php]</div></div></article><article class="offer-card" data-category="cards"><div><div class="offer-head"><h2 class="offer-title">Газпромбанк: дебетовая карта</h2><span class="offer-badge">Крупный банк РФ</span></div><p class="offer-summary">Дебетовая карта крупного российского банка: работает программа лояльности и открываются накопительные счета.</p><ul class="offer-list"><li>Выбирайте программу лояльности под свои траты</li><li>Пополняйте карту и переводите деньги через СБП</li><li>Полные тарифы смотрите на официальной странице банка</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-gazprombank-debet" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Перейти в Газпромбанк</a><div class="ad-mark">Реклама · Банк ГПБ (АО) (ИНН уточнить в ЛК Adv.Cake) · erid: [подставляется из offers.php]</div></div></article><article class="offer-card" data-category="cards"><div><div class="offer-head"><h2 class="offer-title">МТС Банк: дебетовая карта</h2><span class="offer-badge">Повседневные траты</span></div><p class="offer-summary">Дебетовая карта с кешбэком, которая работает вместе с сервисами экосистемы МТС.</p><ul class="offer-list"><li>Подайте заявку онлайн за несколько минут</li><li>Копите бонусы и получайте скидки в сервисах экосистемы</li><li>Действующие условия проверяйте на сайте МТС Банка</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-mtsbank-debet" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Перейти в МТС Банк</a><div class="ad-mark">Реклама · ПАО «МТС-Банк» (ИНН уточнить в ЛК Adv.Cake) · erid: [подставляется из offers.php]</div></div></article><article class="offer-card" data-category="analytics"><div><div class="offer-head"><h2 class="offer-title">Snowball Income</h2><span class="offer-badge">Учёт портфеля</span></div><p class="offer-summary">Трекер инвестиций и дивидендный календарь: собирает сделки с разных счетов и считает реальную доходность.</p><ul class="offer-list"><li>Ведите акции, облигации, фонды и сразу несколько портфелей</li><li>Следите за календарём купонов и дивидендов, смотрите доли активов</li><li>Попробуйте бесплатный тариф, чтобы оценить интерфейс</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-snowball-income" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Открыть Snowball Income</a><div class="ad-mark">Реклама · Уточнить реквизиты рекламодателя перед запуском рекламы в РФ · erid: [подставляется из offers.php]</div></div></article><article class="offer-card" data-category="courses"><div><div class="offer-head"><h2 class="offer-title">SF Education: финансы и инвестиции</h2><span class="offer-badge">Обучение</span></div><p class="offer-summary">Онлайн-программы, где учат строить финансовые модели, оценивать компании и управлять личным капиталом.</p><ul class="offer-list"><li>Разбирайте практические кейсы на реальной отчётности компаний</li><li>Подходит новичкам и тем, кто уже работает в финансах</li><li>Формат, сроки и цены смотрите на странице программы</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-sf-education" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Смотреть программы</a><div class="ad-mark">Реклама · Уточнить юрлицо и ИНН в ЛК Ed.Partners · erid: [подставляется из offers.php]</div></div></article></section>
-  <section class="info-section">
-    <h2>Как устроен каталог</h2>
-    <div class="info-grid">
-      <div class="info-block"><h3>Прямые переходы к провайдерам</h3><p>Мы не собираем паспортные данные и не оформляем заявки на своей стороне. Кнопка ведёт на официальную страницу банка, брокера или сервиса.</p></div>
-      <div class="info-block"><h3>Проверка условий перед оформлением</h3><p>Тарифы, проценты по вкладам, лимиты кешбэка и комиссии брокеров меняются. Перед подписанием договора сверяйте актуальные документы на сайте организации.</p></div>
-      <div class="info-block"><h3>Партнёрское раскрытие</h3><p>На странице размещены партнёрские ссылки с обязательной маркировкой рекламы. Переход и оформление продукта по ссылке не увеличивают стоимость обслуживания для клиента.</p></div>
-    </div>
-  </section>
-</main>
-<footer><div class="container"><p><strong>Правовая информация:</strong> сайт invest.tutkursy.ru предоставляет справочную информацию о банковских, инвестиционных и образовательных продуктах. Материалы не служат индивидуальной инвестиционной рекомендацией, публичной офертой или гарантией доходности.</p><p>Операции с финансовыми инструментами связаны с риском частичной или полной потери вложенных средств. Прошлая доходность не определяет будущие результаты.</p><p>&copy; 2026 Tutkursy Инвестиции.</p></div></footer>
-<script>
-document.querySelectorAll(".filter-btn").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    var sel = btn.getAttribute("data-filter") || "all";
-    document.querySelectorAll(".filter-btn").forEach(function(b){ b.classList.toggle("is-active", b===btn); });
-    document.querySelectorAll(".offer-card").forEach(function(c){ c.hidden = !(sel==="all" || c.getAttribute("data-category")===sel); });
-  });
-});
-</script>
+    <header>
+        <div class="container header-row">
+            <div class="brand-wrap">
+                <span class="brand-mark" aria-hidden="true">T</span>
+                <a class="brand" href="/">Tutkursy Инвестиции</a>
+            </div>
+            <nav class="top-nav" aria-label="Разделы каталога">
+                <a href="#compare-cards">Сравнение карт</a>
+                <a href="#foreign">Зарубежные оплаты</a>
+                <a href="#brokers-deposits">Брокеры и вклады</a>
+                <a href="#courses">Обучение</a>
+                <a href="#how-to-choose">Как выбрать</a>
+            </nav>
+            <span class="geo-badge">Россия · обновлено 07.12.2026</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-box">
+                <span class="hero-eyebrow">Справочный каталог финансовых сервисов РФ</span>
+                <h1>Дебетовые карты, вклады и инвестиционные сервисы для жителей России</h1>
+                <p>Сравните дебетовые карты российских банков по обслуживанию, кэшбэку и накопительным счетам в одной таблице, подберите карту для зарубежных подписок, брокерский счёт, трекер портфеля или обучение финансам.</p>
+
+                <div class="hero-stats">
+                    <div class="stat-pill">
+                        <strong>7 дебетовых карт</strong>
+                        <span>В единой таблице сравнения</span>
+                    </div>
+                    <div class="stat-pill">
+                        <strong>15 проверенных сервисов</strong>
+                        <span>Карты, брокер, вклады, обучение</span>
+                    </div>
+                    <div class="stat-pill">
+                        <strong>0 ₽ обслуживание</strong>
+                        <span>У базовых тарифов карт из списка</span>
+                    </div>
+                    <div class="stat-pill">
+                        <strong>Прямые переходы</strong>
+                        <span>Оформление только на сайте банка</span>
+                    </div>
+                </div>
+
+                <div class="disclaimer-top" role="note">
+                    <strong>Отказ от ответственности:</strong> материалы на странице носят справочный характер и не являются индивидуальной инвестиционной рекомендацией (не ИИР). Редакция не оказывает услуги инвестиционного консультирования и не имеет лицензии инвестиционного советника ЦБ РФ. Условия банков меняются — перед оформлением сверяйте тариф на официальной странице.
+                </div>
+            </div>
+        </section>
+
+                <!-- СЕКЦИЯ 1: ИНТЕРАКТИВНОЕ СРАВНЕНИЕ ДЕБЕТОВЫХ КАРТ -->
+        <section class="section" id="compare-cards" aria-labelledby="compare-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="compare-title">Сравнение дебетовых карт банков РФ</h2>
+                    <p>Отфильтруйте карты под свою задачу — кэшбэк рублями, накопительный счёт или покупки в экосистеме — и сравните ключевые параметры в одной таблице.</p>
+                </div>
+            </div>
+
+            <div class="compare-toolbar">
+                <div class="filter-group" role="group" aria-label="Фильтр дебетовых карт">
+                    <button type="button" class="filter-btn is-active" data-compare-filter="all" aria-pressed="true">Все карты (7)</button>
+                    <button type="button" class="filter-btn" data-compare-filter="cashback" aria-pressed="false">Для кэшбэка</button>
+                    <button type="button" class="filter-btn" data-compare-filter="savings" aria-pressed="false">Накопительный счёт / остаток</button>
+                    <button type="button" class="filter-btn" data-compare-filter="ecosystem" aria-pressed="false">Экосистемы и Ozon</button>
+                    <button type="button" class="filter-btn" data-compare-filter="free" aria-pressed="false">Бесплатное обслуживание</button>
+                </div>
+
+                <label class="sort-wrap">
+                    Сортировка:
+                    <select class="sort-select" id="compare-sort" aria-label="Сортировка таблицы карт">
+                        <option value="default">По умолчанию</option>
+                        <option value="cashback">Сначала с сильным кэшбэком</option>
+                        <option value="savings">Сначала под накопительный доход</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="compare-wrap">
+                <table class="compare-table" id="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Банк / Карта</th>
+                            <th>Обслуживание</th>
+                            <th>Кэшбэк (главные категории)</th>
+                            <th>Доход на остаток / накопительный счёт</th>
+                            <th>Переводы СБП / снятие</th>
+                            <th>Кому подходит</th>
+                            <th>Переход</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compare-tbody">
+                                                                                <tr
+                                data-tags="cashback,free,savings"
+                                data-default-order="0"
+                                data-cashback-rank="95"
+                                data-savings-rank="88"
+                            >
+                                <td class="bank-cell">
+                                    <div class="bank-name">Альфа-Банк</div>
+                                    <div class="card-name">Альфа-Карта</div>
+                                                                            <span class="mini-badge">Кэшбэк рублями</span>
+                                                                    </td>
+                                <td data-label="Обслуживание">
+                                    <span class="free-pill">0 ₽</span>
+                                    <div>0 ₽ навсегда без условий</div>
+                                </td>
+                                <td data-label="Кэшбэк (главные категории)">
+                                    До 4 категорий (1–5%) + барабан суперкэшбэка, 1% на всё при выполнении условий                                </td>
+                                <td data-label="Доход на остаток / накопительный счёт">
+                                    Альфа-Счёт с приветственной ставкой для новых клиентов                                </td>
+                                <td data-label="Переводы СБП / снятие">
+                                    СБП по лимитам ЦБ; банкоматы Альфы и партнёров — 0 ₽                                </td>
+                                <td data-label="Кому подходит">
+                                    Основная карта на каждый день с понятным кэшбэком рублями                                </td>
+                                <td class="action-cell">
+                                    <a
+                                        class="cta-btn cta-btn--sm"
+                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        target="_blank"
+                                        rel="nofollow sponsored noopener noreferrer"
+                                        data-offer-click="1"
+                                        data-offer-slug="alfabank-debet"
+                                        data-offer-category="cards_compare"
+                                    >
+                                        Оформить в Альфа-Банке                                    </a>
+                                    <div class="ad-mark">Реклама · АО «АЛЬФА-БАНК» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                                </td>
+                            </tr>
+                                                                                <tr
+                                data-tags="cashback,free,savings"
+                                data-default-order="1"
+                                data-cashback-rank="88"
+                                data-savings-rank="92"
+                            >
+                                <td class="bank-cell">
+                                    <div class="bank-name">ВТБ</div>
+                                    <div class="card-name">Карта для жизни (Мир)</div>
+                                                                            <span class="mini-badge">Крупный банк</span>
+                                                                    </td>
+                                <td data-label="Обслуживание">
+                                    <span class="free-pill">0 ₽</span>
+                                    <div>0 ₽ навсегда без условий</div>
+                                </td>
+                                <td data-label="Кэшбэк (главные категории)">
+                                    Категории на выбор каждый месяц (супермаркеты, транспорт, кафе и др.)                                </td>
+                                <td data-label="Доход на остаток / накопительный счёт">
+                                    ВТБ-Счёт с приветственной ставкой и надбавками за активность                                </td>
+                                <td data-label="Переводы СБП / снятие">
+                                    СБП до 100 000 ₽/мес другим, себе — по лимиту ЦБ; банкоматы ВТБ и партнёров — 0 ₽                                </td>
+                                <td data-label="Кому подходит">
+                                    Для зарплаты, сбережений и повседневных покупок в крупном банке                                </td>
+                                <td class="action-cell">
+                                    <a
+                                        class="cta-btn cta-btn--sm"
+                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        target="_blank"
+                                        rel="nofollow sponsored noopener noreferrer"
+                                        data-offer-click="1"
+                                        data-offer-slug="vtb-debet-mir"
+                                        data-offer-category="cards_compare"
+                                    >
+                                        Оформить в ВТБ                                    </a>
+                                    <div class="ad-mark">Реклама · Банк ВТБ (ПАО) (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                                </td>
+                            </tr>
+                                                                                <tr
+                                data-tags="savings,free"
+                                data-default-order="2"
+                                data-cashback-rank="80"
+                                data-savings-rank="95"
+                            >
+                                <td class="bank-cell">
+                                    <div class="bank-name">Банк Уралсиб</div>
+                                    <div class="card-name">Карта «Прибыль»</div>
+                                                                            <span class="mini-badge">Процент на остаток</span>
+                                                                    </td>
+                                <td data-label="Обслуживание">
+                                    <span class="free-pill">0 ₽</span>
+                                    <div>0 ₽ навсегда без условий</div>
+                                </td>
+                                <td data-label="Кэшбэк (главные категории)">
+                                    «Уралсиб Бонус»: повышенные категории и до 30% у партнёров                                </td>
+                                <td data-label="Доход на остаток / накопительный счёт">
+                                    Доход на остаток до 1 млн ₽ при тратах от 10 000 ₽/мес (ставку уточнять в тарифе)                                </td>
+                                <td data-label="Переводы СБП / снятие">
+                                    СБП по лимитам ЦБ; банкоматы Уралсиба, ВТБ, Альфы и партнёров — 0 ₽                                </td>
+                                <td data-label="Кому подходит">
+                                    Тем, кто держит свободный остаток прямо на карте и тратит от 10 000 ₽/мес                                </td>
+                                <td class="action-cell">
+                                    <a
+                                        class="cta-btn cta-btn--sm"
+                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        target="_blank"
+                                        rel="nofollow sponsored noopener noreferrer"
+                                        data-offer-click="1"
+                                        data-offer-slug="uralsib-pribyl"
+                                        data-offer-category="cards_compare"
+                                    >
+                                        Оформить в Уралсибе                                    </a>
+                                    <div class="ad-mark">Реклама · ПАО «БАНК УРАЛСИБ» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                                </td>
+                            </tr>
+                                                                                <tr
+                                data-tags="cashback,free,savings"
+                                data-default-order="3"
+                                data-cashback-rank="92"
+                                data-savings-rank="86"
+                            >
+                                <td class="bank-cell">
+                                    <div class="bank-name">ОТП Банк</div>
+                                    <div class="card-name">ОТП Карта</div>
+                                                                            <span class="mini-badge">До 4 категорий</span>
+                                                                    </td>
+                                <td data-label="Обслуживание">
+                                    <span class="free-pill">0 ₽</span>
+                                    <div>0 ₽ навсегда без условий</div>
+                                </td>
+                                <td data-label="Кэшбэк (главные категории)">
+                                    Выбор до 4 категорий повышенного кэшбэка рублями (условия на сайте банка)                                </td>
+                                <td data-label="Доход на остаток / накопительный счёт">
+                                    Накопительный счёт с ежедневным начислением процентов                                </td>
+                                <td data-label="Переводы СБП / снятие">
+                                    СБП без комиссии в рамках лимитов; сторонние банкоматы — 0 ₽ до 50 000 ₽ при тратах от 7 000 ₽                                </td>
+                                <td data-label="Кому подходит">
+                                    Для регулярных трат в супермаркетах, аптеках и кафе с выплатой кэшбэка рублями                                </td>
+                                <td class="action-cell">
+                                    <a
+                                        class="cta-btn cta-btn--sm"
+                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        target="_blank"
+                                        rel="nofollow sponsored noopener noreferrer"
+                                        data-offer-click="1"
+                                        data-offer-slug="otpbank-debet"
+                                        data-offer-category="cards_compare"
+                                    >
+                                        Перейти в ОТП Банк                                    </a>
+                                    <div class="ad-mark">Реклама · АО «ОТП Банк» (ИНН уточнить в ЛК партнёрки) · erid подставляется перед публикацией</div>
+                                </td>
+                            </tr>
+                                                                                <tr
+                                data-tags="savings,cashback,free"
+                                data-default-order="4"
+                                data-cashback-rank="84"
+                                data-savings-rank="94"
+                            >
+                                <td class="bank-cell">
+                                    <div class="bank-name">Газпромбанк</div>
+                                    <div class="card-name">Дебетовая карта Мир</div>
+                                                                            <span class="mini-badge">Накопительный счёт</span>
+                                                                    </td>
+                                <td data-label="Обслуживание">
+                                    <span class="free-pill">0 ₽</span>
+                                    <div>0 ₽ (комиссия только при неактивности более 6 мес и остатке &lt;20 000 ₽)</div>
+                                </td>
+                                <td data-label="Кэшбэк (главные категории)">
+                                    Выбор программы лояльности: популярные категории (супермаркеты, АЗС, такси, одежда)                                </td>
+                                <td data-label="Доход на остаток / накопительный счёт">
+                                    Накопительный счёт с приветственной ставкой + вклады ГПБ                                </td>
+                                <td data-label="Переводы СБП / снятие">
+                                    СБП до 150 000 ₽/мес другим, себе до 30 млн ₽; сторонние банкоматы — 0 ₽ в лимите                                </td>
+                                <td data-label="Кому подходит">
+                                    Для связки «карта + накопительный счёт или вклад» в крупном госбанке                                </td>
+                                <td class="action-cell">
+                                    <a
+                                        class="cta-btn cta-btn--sm"
+                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        target="_blank"
+                                        rel="nofollow sponsored noopener noreferrer"
+                                        data-offer-click="1"
+                                        data-offer-slug="gazprombank-debet"
+                                        data-offer-category="cards_compare"
+                                    >
+                                        Перейти в Газпромбанк                                    </a>
+                                    <div class="ad-mark">Реклама · Банк ГПБ (АО) (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                                </td>
+                            </tr>
+                                                                                <tr
+                                data-tags="cashback,ecosystem,free"
+                                data-default-order="5"
+                                data-cashback-rank="86"
+                                data-savings-rank="80"
+                            >
+                                <td class="bank-cell">
+                                    <div class="bank-name">МТС Банк</div>
+                                    <div class="card-name">МТС Деньги / Скидка везде</div>
+                                                                            <span class="mini-badge">Экосистема МТС</span>
+                                                                    </td>
+                                <td data-label="Обслуживание">
+                                    <span class="free-pill">0 ₽</span>
+                                    <div>0 ₽ навсегда без условий</div>
+                                </td>
+                                <td data-label="Кэшбэк (главные категории)">
+                                    До 5 категорий в месяц (до 10 000 ₽/мес по условиям тарифа) + бонусы МТС                                </td>
+                                <td data-label="Доход на остаток / накопительный счёт">
+                                    Накопительный счёт МТС Банка в приложении                                </td>
+                                <td data-label="Переводы СБП / снятие">
+                                    СБП в рамках лимитов без комиссии; снятие по условиям тарифа                                </td>
+                                <td data-label="Кому подходит">
+                                    Абонентам МТС и тем, кто пользуется сервисами экосистемы                                </td>
+                                <td class="action-cell">
+                                    <a
+                                        class="cta-btn cta-btn--sm"
+                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        target="_blank"
+                                        rel="nofollow sponsored noopener noreferrer"
+                                        data-offer-click="1"
+                                        data-offer-slug="mtsbank-debet"
+                                        data-offer-category="cards_compare"
+                                    >
+                                        Перейти в МТС Банк                                    </a>
+                                    <div class="ad-mark">Реклама · ПАО «МТС-Банк» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                                </td>
+                            </tr>
+                                                                                <tr
+                                data-tags="ecosystem,free,savings"
+                                data-default-order="6"
+                                data-cashback-rank="85"
+                                data-savings-rank="84"
+                            >
+                                <td class="bank-cell">
+                                    <div class="bank-name">Ozon Банк</div>
+                                    <div class="card-name">Ozon Карта</div>
+                                                                            <span class="mini-badge">Скидки на Ozon</span>
+                                                                    </td>
+                                <td data-label="Обслуживание">
+                                    <span class="free-pill">0 ₽</span>
+                                    <div>0 ₽ навсегда без условий</div>
+                                </td>
+                                <td data-label="Кэшбэк (главные категории)">
+                                    Скидки до 30% на Ozon + категории кэшбэка рублями за покупки вне Ozon                                </td>
+                                <td data-label="Доход на остаток / накопительный счёт">
+                                    Накопительный счёт Ozon Сейв с начислением процентов                                </td>
+                                <td data-label="Переводы СБП / снятие">
+                                    СБП без комиссии в лимитах; снятие в любых банкоматах от 3 000 ₽ — 0 ₽                                </td>
+                                <td data-label="Кому подходит">
+                                    Вторая карта для регулярных заказов на Ozon и онлайн-покупок                                </td>
+                                <td class="action-cell">
+                                    <a
+                                        class="cta-btn cta-btn--sm"
+                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        target="_blank"
+                                        rel="nofollow sponsored noopener noreferrer"
+                                        data-offer-click="1"
+                                        data-offer-slug="ozon-bank-card"
+                                        data-offer-category="cards_compare"
+                                    >
+                                        Оформить Ozon Карту                                    </a>
+                                    <div class="ad-mark">Реклама · ООО «Озон Банк» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                                </td>
+                            </tr>
+                                            </tbody>
+                </table>
+                <div class="table-note">
+                    Сведения в таблице приведены для ориентира на 07.12.2026. Точные лимиты кэшбэка, приветственные ставки по накопительным счетам и комиссии за уведомления уточняйте в тарифе на сайте банка.
+                </div>
+            </div>
+
+                            <div class="upcoming-strip">
+                    <strong>Скоро добавим в сравнение:</strong>
+                                            <span class="upcoming-tag">Т-Банк Black</span>
+                                    </div>
+                    </section>
+
+        <!-- ПОДРОБНЫЕ КАРТОЧКИ ДЕБЕТОВЫХ КАРТ -->
+        <section class="section" id="cards" aria-labelledby="cards-grid-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="cards-grid-title">Подробно о каждой дебетовой карте</h2>
+                    <p>Короткие карточки с главными особенностями, если удобнее смотреть условия по очереди.</p>
+                </div>
+            </div>
+            <div class="offers-grid">
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Альфа-Банк</div>
+                                                                        <h3 class="offer-title">Альфа-Карта</h3>
+                                </div>
+                                                                    <span class="offer-badge">Кэшбэк рублями</span>
+                                                            </div>
+                            <p class="offer-summary">Повседневная карта с бесплатным обслуживанием, выбором категорий кэшбэка и накопительным Альфа-Счётом.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Бесплатный выпуск и обслуживание без условий по обороту</li>
+                                                                            <li>Выбор категорий кэшбэка каждый месяц + барабан суперкэшбэка</li>
+                                                                            <li>Переводы по СБП и снятие наличных в сети банка и партнёров без комиссии в рамках лимитов</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="alfabank-debet"
+                                data-offer-category="cards"
+                            >
+                                Оформить в Альфа-Банке                            </a>
+                            <div class="ad-mark">Реклама · АО «АЛЬФА-БАНК» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">ВТБ</div>
+                                                                        <h3 class="offer-title">Карта для жизни (Мир)</h3>
+                                </div>
+                                                                    <span class="offer-badge">Крупный банк</span>
+                                                            </div>
+                            <p class="offer-summary">Бесплатная дебетовая карта Мир от ВТБ с выбором категорий кэшбэка и накопительным ВТБ-Счётом.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Обслуживание 0 ₽ без привязки к зарплате и минимальным тратам</li>
+                                                                            <li>Ежемесячный выбор категорий повышенного кэшбэка в приложении</li>
+                                                                            <li>Приветственная надбавка по ВТБ-Счёту для новых клиентов</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="vtb-debet-mir"
+                                data-offer-category="cards"
+                            >
+                                Оформить в ВТБ                            </a>
+                            <div class="ad-mark">Реклама · Банк ВТБ (ПАО) (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Банк Уралсиб</div>
+                                                                        <h3 class="offer-title">Карта «Прибыль»</h3>
+                                </div>
+                                                                    <span class="offer-badge">Процент на остаток</span>
+                                                            </div>
+                            <p class="offer-summary">Дебетовая карта с начислением процентов на остаток до 1 млн ₽ при регулярных покупках и программой «Уралсиб Бонус».</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Бесплатное обслуживание без скрытых комиссий</li>
+                                                                            <li>Повышенная ставка на остаток по счёту при покупках от 10 000 ₽ в месяц</li>
+                                                                            <li>Бесплатное снятие наличных в банкоматах Уралсиба и банков-партнёров</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="uralsib-pribyl"
+                                data-offer-category="cards"
+                            >
+                                Оформить в Уралсибе                            </a>
+                            <div class="ad-mark">Реклама · ПАО «БАНК УРАЛСИБ» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">ОТП Банк</div>
+                                                                        <h3 class="offer-title">ОТП Карта</h3>
+                                </div>
+                                                                    <span class="offer-badge">До 4 категорий</span>
+                                                            </div>
+                            <p class="offer-summary">Дебетовая карта для повседневных трат с бесплатным обслуживанием, выбором категорий кэшбэка в рублях и накопительным счётом.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Бесплатный выпуск и обслуживание без требований к обороту</li>
+                                                                            <li>Кэшбэк рублями в выбранных категориях (супермаркеты, аптеки, фастфуд и др.)</li>
+                                                                            <li>Накопительный счёт с ежедневным начислением процентов при соблюдении условий</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="otpbank-debet"
+                                data-offer-category="cards"
+                            >
+                                Перейти в ОТП Банк                            </a>
+                            <div class="ad-mark">Реклама · АО «ОТП Банк» (ИНН уточнить в ЛК партнёрки) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Газпромбанк</div>
+                                                                        <h3 class="offer-title">Дебетовая карта Мир</h3>
+                                </div>
+                                                                    <span class="offer-badge">Накопительный счёт</span>
+                                                            </div>
+                            <p class="offer-summary">Дебетовая карта Мир с бесплатным обслуживанием, уровневым кэшбэком и доступом к накопительным счетам и вкладам банка.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Бесплатный выпуск и обслуживание (при активности по счёту)</li>
+                                                                            <li>Уровневая программа лояльности и конвертация баллов в рубли</li>
+                                                                            <li>Доступ к приветственным ставкам по накопительным счетам и вкладам ГПБ</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="gazprombank-debet"
+                                data-offer-category="cards"
+                            >
+                                Перейти в Газпромбанк                            </a>
+                            <div class="ad-mark">Реклама · Банк ГПБ (АО) (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">МТС Банк</div>
+                                                                        <h3 class="offer-title">МТС Деньги / Скидка везде</h3>
+                                </div>
+                                                                    <span class="offer-badge">Экосистема МТС</span>
+                                                            </div>
+                            <p class="offer-summary">Бесплатная дебетовая карта с выбором категорий кэшбэка и дополнительными бонусами в сервисах МТС.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Выпуск и обслуживание цифровой или пластиковой карты — 0 ₽</li>
+                                                                            <li>Выбор до 5 категорий кэшбэка каждый месяц</li>
+                                                                            <li>Удобна абонентам МТС и пользователям подписки МТС Premium</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="mtsbank-debet"
+                                data-offer-category="cards"
+                            >
+                                Перейти в МТС Банк                            </a>
+                            <div class="ad-mark">Реклама · ПАО «МТС-Банк» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Ozon Банк</div>
+                                                                        <h3 class="offer-title">Ozon Карта</h3>
+                                </div>
+                                                                    <span class="offer-badge">Скидки на Ozon</span>
+                                                            </div>
+                            <p class="offer-summary">Бесплатная карта для покупок на маркетплейсе Ozon со скидками, кэшбэком вне Ozon и накопительным счётом Ozon Сейв.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Бесплатный выпуск виртуальной и пластиковой карты без условий</li>
+                                                                            <li>Скидки на товары при оплате на Ozon + категории кэшбэка вне маркетплейса</li>
+                                                                            <li>Накопительный счёт Ozon Сейв в том же приложении</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="ozon-bank-card"
+                                data-offer-category="cards"
+                            >
+                                Оформить Ozon Карту                            </a>
+                            <div class="ad-mark">Реклама · ООО «Озон Банк» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                            </div>
+        </section>
+        
+                <!-- СЕКЦИЯ 2: ЗАРУБЕЖНЫЕ ПЛАТЕЖИ И ПОДПИСКИ -->
+        <section class="section" id="foreign" aria-labelledby="foreign-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="foreign-title">Зарубежные платежи и оплата подписок</h2>
+                    <p>Виртуальные карты для оплаты иностранных сервисов, облаков, курсов и бронирований, где не проходят карты российских банков.</p>
+                </div>
+            </div>
+                                            <article class="featured-box">
+                    <div>
+                        <div class="offer-head">
+                            <div>
+                                <div class="offer-bank">Виртуальные зарубежные карты</div>
+                                <h3 class="offer-title">Плати по миру</h3>
+                            </div>
+                                                            <span class="offer-badge">Зарубежные оплаты</span>
+                                                    </div>
+                        <p class="offer-summary">Виртуальные карты, которыми оплачивают зарубежные подписки, облачные сервисы, авиабилеты и онлайн-курсы из России.</p>
+                        <div class="service-chips" aria-label="Примеры сервисов">
+                            <span class="service-chip">ChatGPT / OpenAI</span>
+                            <span class="service-chip">Figma</span>
+                            <span class="service-chip">Notion</span>
+                            <span class="service-chip">GitHub</span>
+                            <span class="service-chip">Coursera</span>
+                            <span class="service-chip">Отели и авиабилеты</span>
+                        </div>
+                                                    <ul class="offer-list">
+                                                                    <li>Подходят для оплаты ChatGPT, Figma, Notion, GitHub, Midjourney и Coursera</li>
+                                                                    <li>Есть тарифы под регулярные подписки, путешествия и премиум-лимиты</li>
+                                                                    <li>Выпуск полностью онлайн — актуальные комиссии и лимиты сверяйте на сайте сервиса</li>
+                                                            </ul>
+                                            </div>
+                    <div class="featured-aside">
+                        <div style="font-size: 13.5px; color: var(--muted); margin-bottom: 12px;">
+                            <strong style="color: var(--text); display: block; margin-bottom: 4px;">Перед выпуском проверьте:</strong>
+                            комиссию за выпуск, курс пополнения и список поддерживаемых сервисов под вашу задачу (подписки или поездки).
+                        </div>
+                        <a
+                            class="cta-btn"
+                            href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                            target="_blank"
+                            rel="nofollow sponsored noopener noreferrer"
+                            data-offer-click="1"
+                            data-offer-slug="platipomiru"
+                            data-offer-category="foreign"
+                        >
+                            Выбрать карту для подписок                        </a>
+                        <div class="ad-mark">Реклама · Уточнить юрлицо и ИНН в ЛК Adv.Cake · erid подставляется перед публикацией</div>
+                    </div>
+                </article>
+                    </section>
+        
+                <!-- СЕКЦИЯ 3: БРОКЕРЫ, ВКЛАДЫ И УЧЁТ ПОРТФЕЛЯ -->
+        <section class="section" id="brokers-deposits" aria-labelledby="brokers-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="brokers-title">Брокеры, вклады и учёт портфеля</h2>
+                    <p>Инструменты для накоплений и инвестиций: от рублёвых вкладов со страхованием АСВ до брокерского счёта и трекера доходности.</p>
+                </div>
+            </div>
+            <div class="offers-grid">
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Т-Банк</div>
+                                                                        <h3 class="offer-title">Т-Инвестиции</h3>
+                                </div>
+                                                                    <span class="offer-badge">Брокерский счёт и ИИС</span>
+                                                            </div>
+                            <p class="offer-summary">Российский брокер с удобным мобильным приложением и веб-терминалом: доступ к акциям, облигациям, фондам и ИИС.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Онлайн-открытие брокерского счёта и ИИС для резидентов РФ</li>
+                                                                            <li>Подборки облигаций, дивидендный календарь и аналитика в одном приложении</li>
+                                                                            <li>Тарифы и комиссии за сделки проверяйте на сайте брокера до пополнения</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="tbank-investments"
+                                data-offer-category="brokers-deposits"
+                            >
+                                Открыть счёт в Т-Инвестициях                            </a>
+                            <div class="ad-mark">Реклама · АО «ТБанк» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Газпромбанк</div>
+                                                                        <h3 class="offer-title">Газпромбанк: вклады «Новые Деньги» и «Ключевой момент»</h3>
+                                </div>
+                                                                    <span class="offer-badge">Вклады АСВ</span>
+                                                            </div>
+                            <p class="offer-summary">Срочные рублёвые вклады в крупном банке с повышенными условиями на новые деньги и страхованием вкладов по закону РФ.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Средства застрахованы в системе страхования вкладов (АСВ) в пределах лимита закона</li>
+                                                                            <li>Фиксированная доходность на выбранный срок — без рыночных колебаний</li>
+                                                                            <li>Актуальную ставку, минимальную сумму и условия досрочного снятия проверяйте на сайте банка</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="gazprombank-deposit"
+                                data-offer-category="brokers-deposits"
+                            >
+                                Смотреть ставки по вкладам                            </a>
+                            <div class="ad-mark">Реклама · Банк ГПБ (АО) (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Аналитика портфеля</div>
+                                                                        <h3 class="offer-title">Snowball Income</h3>
+                                </div>
+                                                                    <span class="offer-badge">Учёт портфеля</span>
+                                                            </div>
+                            <p class="offer-summary">Трекер инвестиций и календарь выплат: собирает сделки с разных брокерских счетов и показывает реальную доходность.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Учитывает акции, облигации, фонды и сразу несколько портфелей в одном кабинете</li>
+                                                                            <li>Календарь купонов и дивидендов, разбивка по валютам и отраслям</li>
+                                                                            <li>Есть бесплатный тариф, чтобы оценить интерфейс до оплаты подписки</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="snowball-income"
+                                data-offer-category="brokers-deposits"
+                            >
+                                Открыть Snowball Income                            </a>
+                            <div class="ad-mark">Реклама · Уточнить реквизиты рекламодателя перед запуском рекламы в РФ · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                            </div>
+
+                            <div class="upcoming-strip">
+                    <strong>Скоро в этом разделе:</strong>
+                                            <span class="upcoming-tag">БКС Мир инвестиций</span>
+                                            <span class="upcoming-tag">Финам: брокерский счёт и ИИС</span>
+                                            <span class="upcoming-tag">Финуслуги (маркетплейс вкладов)</span>
+                                            <span class="upcoming-tag">Альфа-Инвестиции</span>
+                                    </div>
+                    </section>
+        
+                <!-- СЕКЦИЯ 4: ОБУЧЕНИЕ ИНВЕСТИЦИЯМ И ФИНАНСАМ -->
+        <section class="section" id="courses" aria-labelledby="courses-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="courses-title">Обучение инвестициям и финансам</h2>
+                    <p>Программы по оценке компаний, облигациям, личному финансовому плану и корпоративным финансам.</p>
+                </div>
+            </div>
+            <div class="offers-grid">
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Онлайн-университет</div>
+                                                                        <h3 class="offer-title">SF Education: финансы и инвестиции</h3>
+                                </div>
+                                                                    <span class="offer-badge">Финмоделирование</span>
+                                                            </div>
+                            <p class="offer-summary">Практические программы по финансовому моделированию, оценке компаний, корпоративным финансам и управлению капиталом.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Разбор реальной отчётности компаний и практических кейсов</li>
+                                                                            <li>Подойдёт и начинающим инвесторам, и специалистам в финансах</li>
+                                                                            <li>Длительность, программу и стоимость уточняйте на странице курса</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="sf-education"
+                                data-offer-category="courses"
+                            >
+                                Смотреть программы SF                            </a>
+                            <div class="ad-mark">Реклама · Уточнить юрлицо и ИНН в ЛК Adv.Cake · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Партнёрская школа (Salid)</div>
+                                                                        <h3 class="offer-title">Курс «Доход на облигациях»</h3>
+                                </div>
+                                                                    <span class="offer-badge">Облигации</span>
+                                                            </div>
+                            <p class="offer-summary">Прикладной курс по выбору ОФЗ и корпоративных облигаций, оценке риска эмитента и сборке купонного портфеля.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Разбор типов облигаций, дюрации, оферт и налогообложения купонов</li>
+                                                                            <li>Пошаговая логика отбора бумаг под консервативную часть портфеля</li>
+                                                                            <li>Учебная программа носит образовательный характер и не является ИИР</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="salid-bonds-income"
+                                data-offer-category="courses"
+                            >
+                                Смотреть программу                            </a>
+                            <div class="ad-mark">Реклама · Уточнить реквизиты школы в ЛК Salid (ID 24000) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Школа инвестирования</div>
+                                                                        <h3 class="offer-title">Школа инвестирования: базовый курс</h3>
+                                </div>
+                                                                    <span class="offer-badge">Для новичков</span>
+                                                            </div>
+                            <p class="offer-summary">Вводное обучение по устройству фондового рынка, выбору брокера, ИИС и составлению личного финансового плана.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Понятный старт без сложного жаргона: акции, облигации, фонды, налоги</li>
+                                                                            <li>Разбор частых ошибок начинающих частных инвесторов</li>
+                                                                            <li>Формат занятий и тарифы смотрите на официальной странице школы</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="salid-invest-school"
+                                data-offer-category="courses"
+                            >
+                                Перейти к курсу                            </a>
+                            <div class="ad-mark">Реклама · Уточнить реквизиты школы в ЛК Salid (ID 1099) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Академия Eduson</div>
+                                                                        <h3 class="offer-title">Академия Eduson: финансы, MBA и учёт</h3>
+                                </div>
+                                                                    <span class="offer-badge">Профессия и MBA</span>
+                                                            </div>
+                            <p class="offer-summary">Онлайн-курсы по финансовому анализу, бухгалтерии, налогам и управлению бизнесом с практическими тренажёрами.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Тренажёры в Excel и разбор управленческой отчётности</li>
+                                                                            <li>Подходит предпринимателям, руководителям и финансовым специалистам</li>
+                                                                            <li>Актуальные условия рассрочки и программу проверяйте на сайте академии</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="salid-eduson-finance"
+                                data-offer-category="courses"
+                            >
+                                Смотреть курсы Eduson                            </a>
+                            <div class="ad-mark">Реклама · Уточнить реквизиты в ЛК Salid (ID 61701) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                            </div>
+        </section>
+        
+        <!-- СЕКЦИЯ 5: ПРАКТИЧЕСКИЙ РАЗБОР -->
+        <section class="section" id="how-to-choose" aria-labelledby="guide-title">
+            <div class="guide-box">
+                <h2 id="guide-title" style="margin: 0 0 6px; font-size: 22px;">Как выбрать дебетовую карту под свою задачу</h2>
+                <p style="margin: 0; color: var(--muted); font-size: 14.5px; max-width: 780px;">
+                    У большинства крупных банков базовое обслуживание сейчас стоит 0 ₽, поэтому разница сводится к тому, как именно вы тратите деньги и где держите подушку безопасности.
+                </p>
+
+                <div class="guide-grid">
+                    <div class="guide-item">
+                        <h3>1. Повседневные покупки и кэшбэк</h3>
+                        <p>Смотрите, чем банк возвращает бонусы: рублями на счёт или баллами с ограничением на списание. Проверьте месячный потолок кэшбэка и выпадают ли у вас нужные категории (супермаркеты, аптеки, АЗС).</p>
+                    </div>
+                    <div class="guide-item">
+                        <h3>2. Свободный остаток и накопления</h3>
+                        <p>Повышенная ставка по накопительному счёту часто действует первые 2–3 месяца для новых клиентов, а процент на остаток по карте может требовать трат от 10 000 ₽ в месяц. Уточните ставку после окончания промо-периода.</p>
+                    </div>
+                    <div class="guide-item">
+                        <h3>3. Вторая карта под маркетплейсы</h3>
+                        <p>Если часто заказываете на Ozon или пользуетесь связью МТС, отдельная бесплатная карта окупается скидками на самой площадке — при этом основную зарплату можно держать в другом банке.</p>
+                    </div>
+                    <div class="guide-item">
+                        <h3>4. Зарубежные подписки и сервисы</h3>
+                        <p>Российские карты Мир не проходят на иностранных сайтах. Для ChatGPT, Figma, Notion и зарубежных бронирований удобнее завести отдельную виртуальную карту и пополнять её ровно под списание.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-bar">
+                    <strong>Три мелочи, которые стоит проверить в тарифе до заказа:</strong> платные SMS-уведомления (часто 59–99 ₽/мес, их можно отключить в приложении и оставить push), лимит бесплатного снятия в сторонних банкоматах и комиссию за неактивность, если планируете положить карту на полку.
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section" aria-labelledby="how-to-use-title">
+            <h2 id="how-to-use-title">Как устроен каталог</h2>
+            <div class="info-grid">
+                <div class="info-block">
+                    <h3>Прямые переходы к провайдерам</h3>
+                    <p>Мы не собираем паспортные данные и не оформляем заявки на своей стороне. Каждая кнопка ведёт на официальную страницу банка, брокера или школы.</p>
+                </div>
+                <div class="info-block">
+                    <h3>Сверка условий перед подписанием</h3>
+                    <p>Банки и брокеры регулярно меняют ставки по вкладам, категории кэшбэка и комиссии. Перед подписанием договора проверяйте актуальные документы на сайте организации.</p>
+                </div>
+                <div class="info-block">
+                    <h3>Партнёрское раскрытие</h3>
+                    <p>На странице размещены партнёрские ссылки с маркировкой рекламы по закону РФ. Переход по ссылке не увеличивает стоимость обслуживания или обучения для клиента.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>Правовая информация:</strong> сайт invest.tutkursy.ru предоставляет справочную информацию о банковских, инвестиционных и образовательных продуктах. Материалы не являются индивидуальной инвестиционной рекомендацией (не ИИР), публичной офертой или гарантией доходности.</p>
+            <p>Операции с финансовыми инструментами связаны с риском частичной или полной потери вложенных средств. Прошлая доходность не определяет будущие результаты.</p>
+            <p>&copy; 2026 Tutkursy Инвестиции. Все права на товарные знаки принадлежат их правообладателям.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var METRIKA_ID = 98005629;
+            var METRIKA_GOAL = "invest_offer_click";
+
+            // Фильтрация и сортировка таблицы сравнения дебетовых карт
+            var filterButtons = document.querySelectorAll('[data-compare-filter]');
+            var sortSelect = document.getElementById('compare-sort');
+            var tbody = document.getElementById('compare-tbody');
+
+            if (tbody) {
+                var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+
+                filterButtons.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var selected = btn.getAttribute('data-compare-filter') || 'all';
+                        filterButtons.forEach(function (b) {
+                            var active = (b === btn);
+                            b.classList.toggle('is-active', active);
+                            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                        });
+
+                        rows.forEach(function (row) {
+                            var tags = (row.getAttribute('data-tags') || '').split(',');
+                            row.hidden = !(selected === 'all' || tags.indexOf(selected) !== -1);
+                        });
+                    });
+                });
+
+                if (sortSelect) {
+                    sortSelect.addEventListener('change', function () {
+                        var mode = sortSelect.value;
+                        var sorted = rows.slice().sort(function (a, b) {
+                            if (mode === 'cashback') {
+                                return Number(b.getAttribute('data-cashback-rank')) - Number(a.getAttribute('data-cashback-rank'));
+                            }
+                            if (mode === 'savings') {
+                                return Number(b.getAttribute('data-savings-rank')) - Number(a.getAttribute('data-savings-rank'));
+                            }
+                            return Number(a.getAttribute('data-default-order')) - Number(b.getAttribute('data-default-order'));
+                        });
+                        sorted.forEach(function (row) {
+                            tbody.appendChild(row);
+                        });
+                    });
+                }
+            }
+
+            // Изолированный трекинг кликов в Яндекс.Метрику (ЛКМ + средняя кнопка)
+            function trackOfferClick(link) {
+                if (typeof window.ym !== 'function') {
+                    return;
+                }
+                window.ym(METRIKA_ID, 'reachGoal', METRIKA_GOAL, {
+                    offer: link.getAttribute('data-offer-slug') || '',
+                    category: link.getAttribute('data-offer-category') || '',
+                    host: window.location.hostname
+                });
+            }
+
+            document.addEventListener('click', function (e) {
+                var link = e.target.closest('a[data-offer-click="1"]');
+                if (link) {
+                    trackOfferClick(link);
+                }
+            });
+
+            document.addEventListener('auxclick', function (e) {
+                if (e.button !== 1) {
+                    return;
+                }
+                var link = e.target.closest('a[data-offer-click="1"]');
+                if (link) {
+                    trackOfferClick(link);
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
