@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Превью дизайна — invest.tutkursy.ru</title>
+<style>
+        :root {
+            --bg: #f6f8fb;
+            --surface: #ffffff;
+            --text: #141923;
+            --muted: #556070;
+            --border: #dfe5ef;
+            --accent: #1d4ed8;
+            --accent-hover: #1e40af;
+            --accent-soft: #eff4ff;
+            --warn-bg: #fff8eb;
+            --warn-border: #f5d393;
+            --warn-text: #7a4c00;
+            --radius: 14px;
+            --shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+
+        .header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+
+        .geo-badge {
+            font-size: 13px;
+            color: var(--muted);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 4px 12px;
+        }
+
+        .hero {
+            padding: 32px 0 18px;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: clamp(24px, 3.6vw, 34px);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            margin: 0;
+            max-width: 760px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .disclaimer-top {
+            margin: 18px 0 0;
+            padding: 12px 16px;
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            border-radius: 10px;
+            color: var(--warn-text);
+            font-size: 13.5px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 22px 0 24px;
+        }
+
+        .filter-btn {
+            appearance: none;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .filter-btn.is-active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .filter-count {
+            opacity: 0.78;
+            font-size: 12.5px;
+            margin-left: 4px;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .offer-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .offer-card[hidden] {
+            display: none;
+        }
+
+        .offer-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .offer-title {
+            margin: 0;
+            font-size: 19px;
+            line-height: 1.3;
+        }
+
+        .offer-badge {
+            flex-shrink: 0;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .offer-summary {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 14.5px;
+        }
+
+        .offer-list {
+            margin: 12px 0 0;
+            padding-left: 18px;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .offer-list li {
+            margin-bottom: 5px;
+        }
+
+        .offer-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 8px;
+            border-top: 1px solid var(--bg);
+        }
+
+        .cta-btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            background: var(--accent);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 11px 16px;
+            border-radius: 10px;
+            transition: background 0.15s ease;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .ad-mark {
+            font-size: 11.5px;
+            color: var(--muted);
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .empty-state {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 36px;
+        }
+
+        .info-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 36px;
+        }
+
+        .info-section h2 {
+            margin: 0 0 12px;
+            font-size: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .info-block h3 {
+            margin: 0 0 6px;
+            font-size: 15.5px;
+        }
+
+        .info-block p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+            padding: 24px 0 32px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer p {
+            margin: 0 0 8px;
+        }
+
+        footer p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<header><div class="container header-row"><a class="brand" href="#">Tutkursy Инвестиции</a><span class="geo-badge">Регион: Россия · превью 07.12.2026</span></div></header>
+<main class="container">
+  <section class="hero">
+    <h1>Финансовые и инвестиционные сервисы для жителей России</h1>
+    <p>Собрали на одной странице карты для повседневных трат и зарубежных оплат, трекеры для учёта портфеля, банковские продукты и программы обучения финансам. Выберите нужный раздел и сравните условия на официальных сайтах провайдеров.</p>
+    <div class="disclaimer-top" role="note"><strong>Отказ от ответственности:</strong> материалы на странице носят справочный характер и не являются индивидуальной инвестиционной рекомендацией (не ИИР). Редакция не оказывает услуги инвестиционного консультирования и не имеет лицензии инвестиционного советника ЦБ РФ.</div>
+  </section>
+  <nav class="filters" aria-label="Фильтр по категориям"><button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Все предложения<span class="filter-count">(6)</span></button><button type="button" class="filter-btn" data-filter="cards" aria-pressed="false">Карты<span class="filter-count">(4)</span></button><button type="button" class="filter-btn" data-filter="analytics" aria-pressed="false">Учёт портфеля<span class="filter-count">(1)</span></button><button type="button" class="filter-btn" data-filter="courses" aria-pressed="false">Обучение финансам<span class="filter-count">(1)</span></button></nav>
+  <section class="offers-grid" id="offers-grid"><article class="offer-card" data-category="cards"><div><div class="offer-head"><h2 class="offer-title">Плати по миру</h2><span class="offer-badge">Зарубежные оплаты</span></div><p class="offer-summary">Виртуальные карты, которыми оплачивают зарубежные подписки, облачные сервисы и онлайн-курсы из России.</p><ul class="offer-list"><li>Оплачивайте ChatGPT, Figma, Notion, GitHub и Coursera</li><li>Выпускайте карту онлайн, идти в отделение не придётся</li><li>Актуальные тарифы и комиссии проверяйте на сайте сервиса</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-platipomiru" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Оформить карту</a><div class="ad-mark">Реклама · Уточнить юрлицо и ИНН в ЛК Adv.Cake · erid: [подставляется из offers.php]</div></div></article><article class="offer-card" data-category="cards"><div><div class="offer-head"><h2 class="offer-title">ОТП Банк: дебетовая карта</h2><span class="offer-badge">Кешбэк в рублях</span></div><p class="offer-summary">Дебетовая карта для повседневных покупок и оплаты курсов: банк начисляет кешбэк в рублях.</p><ul class="offer-list"><li>Получайте кешбэк в популярных категориях трат</li><li>Оформите заявку онлайн и закажите доставку карты</li><li>Лимиты и стоимость обслуживания уточняйте на сайте банка</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-otpbank-debet" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Перейти в ОТП Банк</a><div class="ad-mark">Реклама · АО «ОТП Банк» (ИНН уточнить в ЛК Adv.Cake) · erid: [подставляется из offers.php]</div></div></article><article class="offer-card" data-category="cards"><div><div class="offer-head"><h2 class="offer-title">Газпромбанк: дебетовая карта</h2><span class="offer-badge">Крупный банк РФ</span></div><p class="offer-summary">Дебетовая карта крупного российского банка: работает программа лояльности и открываются накопительные счета.</p><ul class="offer-list"><li>Выбирайте программу лояльности под свои траты</li><li>Пополняйте карту и переводите деньги через СБП</li><li>Полные тарифы смотрите на официальной странице банка</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-gazprombank-debet" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Перейти в Газпромбанк</a><div class="ad-mark">Реклама · Банк ГПБ (АО) (ИНН уточнить в ЛК Adv.Cake) · erid: [подставляется из offers.php]</div></div></article><article class="offer-card" data-category="cards"><div><div class="offer-head"><h2 class="offer-title">МТС Банк: дебетовая карта</h2><span class="offer-badge">Повседневные траты</span></div><p class="offer-summary">Дебетовая карта с кешбэком, которая работает вместе с сервисами экосистемы МТС.</p><ul class="offer-list"><li>Подайте заявку онлайн за несколько минут</li><li>Копите бонусы и получайте скидки в сервисах экосистемы</li><li>Действующие условия проверяйте на сайте МТС Банка</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-mtsbank-debet" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Перейти в МТС Банк</a><div class="ad-mark">Реклама · ПАО «МТС-Банк» (ИНН уточнить в ЛК Adv.Cake) · erid: [подставляется из offers.php]</div></div></article><article class="offer-card" data-category="analytics"><div><div class="offer-head"><h2 class="offer-title">Snowball Income</h2><span class="offer-badge">Учёт портфеля</span></div><p class="offer-summary">Трекер инвестиций и дивидендный календарь: собирает сделки с разных счетов и считает реальную доходность.</p><ul class="offer-list"><li>Ведите акции, облигации, фонды и сразу несколько портфелей</li><li>Следите за календарём купонов и дивидендов, смотрите доли активов</li><li>Попробуйте бесплатный тариф, чтобы оценить интерфейс</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-snowball-income" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Открыть Snowball Income</a><div class="ad-mark">Реклама · Уточнить реквизиты рекламодателя перед запуском рекламы в РФ · erid: [подставляется из offers.php]</div></div></article><article class="offer-card" data-category="courses"><div><div class="offer-head"><h2 class="offer-title">SF Education: финансы и инвестиции</h2><span class="offer-badge">Обучение</span></div><p class="offer-summary">Онлайн-программы, где учат строить финансовые модели, оценивать компании и управлять личным капиталом.</p><ul class="offer-list"><li>Разбирайте практические кейсы на реальной отчётности компаний</li><li>Подходит новичкам и тем, кто уже работает в финансах</li><li>Формат, сроки и цены смотрите на странице программы</li></ul></div><div class="offer-footer"><a class="cta-btn" href="#preview-sf-education" onclick="alert('Превью: партнёрская ссылка + цель invest_offer_click (ID 723552508)'); return false;">Смотреть программы</a><div class="ad-mark">Реклама · Уточнить юрлицо и ИНН в ЛК Ed.Partners · erid: [подставляется из offers.php]</div></div></article></section>
+  <section class="info-section">
+    <h2>Как устроен каталог</h2>
+    <div class="info-grid">
+      <div class="info-block"><h3>Прямые переходы к провайдерам</h3><p>Мы не собираем паспортные данные и не оформляем заявки на своей стороне. Кнопка ведёт на официальную страницу банка, брокера или сервиса.</p></div>
+      <div class="info-block"><h3>Проверка условий перед оформлением</h3><p>Тарифы, проценты по вкладам, лимиты кешбэка и комиссии брокеров меняются. Перед подписанием договора сверяйте актуальные документы на сайте организации.</p></div>
+      <div class="info-block"><h3>Партнёрское раскрытие</h3><p>На странице размещены партнёрские ссылки с обязательной маркировкой рекламы. Переход и оформление продукта по ссылке не увеличивают стоимость обслуживания для клиента.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="container"><p><strong>Правовая информация:</strong> сайт invest.tutkursy.ru предоставляет справочную информацию о банковских, инвестиционных и образовательных продуктах. Материалы не служат индивидуальной инвестиционной рекомендацией, публичной офертой или гарантией доходности.</p><p>Операции с финансовыми инструментами связаны с риском частичной или полной потери вложенных средств. Прошлая доходность не определяет будущие результаты.</p><p>&copy; 2026 Tutkursy Инвестиции.</p></div></footer>
+<script>
+document.querySelectorAll(".filter-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var sel = btn.getAttribute("data-filter") || "all";
+    document.querySelectorAll(".filter-btn").forEach(function(b){ b.classList.toggle("is-active", b===btn); });
+    document.querySelectorAll(".offer-card").forEach(function(c){ c.hidden = !(sel==="all" || c.getAttribute("data-category")===sel); });
+  });
+});
+</script>
+</body>
+</html>
