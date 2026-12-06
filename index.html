@@ -397,18 +397,137 @@
             color: #ffffff;
             font-weight: 600;
             font-size: 14px;
-            padding: 10px 14px;
+            padding: 11px 14px;
             border-radius: var(--radius-sm);
-            transition: background 0.15s ease, transform 0.1s ease;
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.22);
+            transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
         }
 
         .cta-btn:hover {
             background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(29, 78, 216, 0.28);
         }
 
         .cta-btn--sm {
             font-size: 13px;
             padding: 9px 12px;
+        }
+
+        /* Product Category Hub (sravni.ru / banki.ru pattern) */
+        .cat-hub {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin: 18px 0 6px;
+        }
+
+        .cat-tile {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: var(--shadow);
+            transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+        }
+
+        .cat-tile:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .cat-tile strong {
+            display: block;
+            font-size: 14.5px;
+            line-height: 1.25;
+        }
+
+        .cat-tile span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .cat-count {
+            flex-shrink: 0;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 8px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Bank Monogram Avatar in Comparison Table */
+        .bank-id-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+        }
+
+        .bank-avatar {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: -0.02em;
+            border: 1px solid rgba(15, 23, 42, 0.06);
+        }
+
+        .compare-table tbody tr {
+            transition: background 0.14s ease;
+        }
+
+        .compare-table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .compare-table tbody tr.is-top-pick {
+            background: #fcfdff;
+        }
+
+        .pick-pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #92400e;
+            background: #fef3c7;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-top: 4px;
+            margin-left: 4px;
+        }
+
+        .compare-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .compare-count {
+            font-weight: 600;
+            color: var(--text);
         }
 
         .ad-mark {
@@ -741,8 +860,9 @@
             </div>
             <nav class="top-nav" aria-label="Разделы каталога">
                 <a href="#compare-cards">Сравнение карт</a>
-                <a href="#foreign">Зарубежные оплаты</a>
                 <a href="#brokers-deposits">Брокеры и вклады</a>
+                <a href="#insurance">Страхование</a>
+                <a href="#foreign">Зарубежные оплаты</a>
                 <a href="#courses">Обучение</a>
                 <a href="#how-to-choose">Как выбрать</a>
             </nav>
@@ -754,8 +874,8 @@
         <section class="hero">
             <div class="hero-box">
                 <span class="hero-eyebrow">Справочный каталог финансовых сервисов РФ</span>
-                <h1>Дебетовые карты, вклады и инвестиционные сервисы для жителей России</h1>
-                <p>Сравните дебетовые карты российских банков по обслуживанию, кэшбэку и накопительным счетам в одной таблице, подберите карту для зарубежных подписок, брокерский счёт, трекер портфеля или обучение финансам.</p>
+                <h1>Дебетовые карты, вклады, брокеры и страхование для жителей России</h1>
+                <p>Сравните дебетовые карты российских банков по обслуживанию, кэшбэку и накопительным счетам в одной таблице, подберите вклад, брокерский счёт, онлайн-страховку, карту для зарубежных подписок или обучение финансам.</p>
 
                 <div class="hero-stats">
                     <div class="stat-pill">
@@ -763,8 +883,8 @@
                         <span>В единой таблице сравнения</span>
                     </div>
                     <div class="stat-pill">
-                        <strong>15 проверенных сервисов</strong>
-                        <span>Карты, брокер, вклады, обучение</span>
+                        <strong>26 проверенных сервисов</strong>
+                        <span>Карты, брокеры, страхование, обучение</span>
                     </div>
                     <div class="stat-pill">
                         <strong>0 ₽ обслуживание</strong>
@@ -772,8 +892,31 @@
                     </div>
                     <div class="stat-pill">
                         <strong>Прямые переходы</strong>
-                        <span>Оформление только на сайте банка</span>
+                        <span>Оформление только на сайте провайдера</span>
                     </div>
+                </div>
+
+                <div class="cat-hub" aria-label="Быстрый переход по разделам">
+                    <a class="cat-tile" href="#compare-cards">
+                        <div><strong>Дебетовые карты</strong><span>Кэшбэк и накопительные</span></div>
+                        <span class="cat-count">7</span>
+                    </a>
+                    <a class="cat-tile" href="#brokers-deposits">
+                        <div><strong>Брокеры и вклады</strong><span>ИИС, АСВ, трекер</span></div>
+                        <span class="cat-count">7</span>
+                    </a>
+                    <a class="cat-tile" href="#insurance">
+                        <div><strong>Страхование</strong><span>ОСАГО, ипотека, ВЗР</span></div>
+                        <span class="cat-count">3</span>
+                    </a>
+                    <a class="cat-tile" href="#foreign">
+                        <div><strong>Зарубежные оплаты</strong><span>Подписки и поездки</span></div>
+                        <span class="cat-count">1</span>
+                    </a>
+                    <a class="cat-tile" href="#courses">
+                        <div><strong>Обучение</strong><span>Финансы, аналитика, ИИ</span></div>
+                        <span class="cat-count">8</span>
+                    </a>
                 </div>
 
                 <div class="disclaimer-top" role="note">
@@ -810,6 +953,11 @@
                 </label>
             </div>
 
+            <div class="compare-meta-bar">
+                <div>Показано: <span class="compare-count" id="compare-count">7 из 7</span> карт</div>
+                <div>Нажмите на фильтр выше, чтобы сузить таблицу под вашу задачу</div>
+            </div>
+
             <div class="compare-wrap">
                 <table class="compare-table" id="compare-table">
                     <thead>
@@ -825,16 +973,25 @@
                     </thead>
                     <tbody id="compare-tbody">
                                                                                 <tr
+                                class="is-top-pick"
                                 data-tags="cashback,free,savings"
                                 data-default-order="0"
                                 data-cashback-rank="95"
                                 data-savings-rank="88"
                             >
                                 <td class="bank-cell">
-                                    <div class="bank-name">Альфа-Банк</div>
-                                    <div class="card-name">Альфа-Карта</div>
-                                                                            <span class="mini-badge">Кэшбэк рублями</span>
-                                                                    </td>
+                                    <div class="bank-id-row">
+                                        <span class="bank-avatar" style="background: #fef2f2; color: #dc2626;" aria-hidden="true">А</span>
+                                        <div>
+                                            <div class="bank-name">Альфа-Банк</div>
+                                            <div class="card-name">Альфа-Карта</div>
+                                            <div>
+                                                                                                    <span class="mini-badge">Кэшбэк рублями</span>
+                                                                                                                                                    <span class="pick-pill">Популярно</span>
+                                                                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
                                 <td data-label="Обслуживание">
                                     <span class="free-pill">0 ₽</span>
                                     <div>0 ₽ навсегда без условий</div>
@@ -850,7 +1007,7 @@
                                 <td class="action-cell">
                                     <a
                                         class="cta-btn cta-btn--sm"
-                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        href="https://REPLACE_WITH_ADVCAKE_LINK_ALFABANK?sub1=invest.tutkursy.ru&amp;sub2=compare_table&amp;sub3=alfabank-debet&amp;sub4=direct&amp;sub5=organic"
                                         target="_blank"
                                         rel="nofollow sponsored noopener noreferrer"
                                         data-offer-click="1"
@@ -862,16 +1019,25 @@
                                 </td>
                             </tr>
                                                                                 <tr
+                                class="is-top-pick"
                                 data-tags="cashback,free,savings"
                                 data-default-order="1"
                                 data-cashback-rank="88"
                                 data-savings-rank="92"
                             >
                                 <td class="bank-cell">
-                                    <div class="bank-name">ВТБ</div>
-                                    <div class="card-name">Карта для жизни (Мир)</div>
-                                                                            <span class="mini-badge">Крупный банк</span>
-                                                                    </td>
+                                    <div class="bank-id-row">
+                                        <span class="bank-avatar" style="background: #eff6ff; color: #1d4ed8;" aria-hidden="true">В</span>
+                                        <div>
+                                            <div class="bank-name">ВТБ</div>
+                                            <div class="card-name">Карта для жизни (Мир)</div>
+                                            <div>
+                                                                                                    <span class="mini-badge">Крупный банк</span>
+                                                                                                                                                    <span class="pick-pill">Популярно</span>
+                                                                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
                                 <td data-label="Обслуживание">
                                     <span class="free-pill">0 ₽</span>
                                     <div>0 ₽ навсегда без условий</div>
@@ -887,7 +1053,7 @@
                                 <td class="action-cell">
                                     <a
                                         class="cta-btn cta-btn--sm"
-                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        href="https://REPLACE_WITH_ADVCAKE_LINK_VTB?sub1=invest.tutkursy.ru&amp;sub2=compare_table&amp;sub3=vtb-debet-mir&amp;sub4=direct&amp;sub5=organic"
                                         target="_blank"
                                         rel="nofollow sponsored noopener noreferrer"
                                         data-offer-click="1"
@@ -899,16 +1065,24 @@
                                 </td>
                             </tr>
                                                                                 <tr
+                                class=""
                                 data-tags="savings,free"
                                 data-default-order="2"
                                 data-cashback-rank="80"
                                 data-savings-rank="95"
                             >
                                 <td class="bank-cell">
-                                    <div class="bank-name">Банк Уралсиб</div>
-                                    <div class="card-name">Карта «Прибыль»</div>
-                                                                            <span class="mini-badge">Процент на остаток</span>
-                                                                    </td>
+                                    <div class="bank-id-row">
+                                        <span class="bank-avatar" style="background: #f5f3ff; color: #6d28d9;" aria-hidden="true">У</span>
+                                        <div>
+                                            <div class="bank-name">Банк Уралсиб</div>
+                                            <div class="card-name">Карта «Прибыль»</div>
+                                            <div>
+                                                                                                    <span class="mini-badge">Процент на остаток</span>
+                                                                                                                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
                                 <td data-label="Обслуживание">
                                     <span class="free-pill">0 ₽</span>
                                     <div>0 ₽ навсегда без условий</div>
@@ -924,7 +1098,7 @@
                                 <td class="action-cell">
                                     <a
                                         class="cta-btn cta-btn--sm"
-                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        href="https://REPLACE_WITH_ADVCAKE_LINK_URALSIB?sub1=invest.tutkursy.ru&amp;sub2=compare_table&amp;sub3=uralsib-pribyl&amp;sub4=direct&amp;sub5=organic"
                                         target="_blank"
                                         rel="nofollow sponsored noopener noreferrer"
                                         data-offer-click="1"
@@ -936,16 +1110,24 @@
                                 </td>
                             </tr>
                                                                                 <tr
+                                class=""
                                 data-tags="cashback,free,savings"
                                 data-default-order="3"
                                 data-cashback-rank="92"
                                 data-savings-rank="86"
                             >
                                 <td class="bank-cell">
-                                    <div class="bank-name">ОТП Банк</div>
-                                    <div class="card-name">ОТП Карта</div>
-                                                                            <span class="mini-badge">До 4 категорий</span>
-                                                                    </td>
+                                    <div class="bank-id-row">
+                                        <span class="bank-avatar" style="background: #f0fdf4; color: #15803d;" aria-hidden="true">О</span>
+                                        <div>
+                                            <div class="bank-name">ОТП Банк</div>
+                                            <div class="card-name">ОТП Карта</div>
+                                            <div>
+                                                                                                    <span class="mini-badge">До 4 категорий</span>
+                                                                                                                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
                                 <td data-label="Обслуживание">
                                     <span class="free-pill">0 ₽</span>
                                     <div>0 ₽ навсегда без условий</div>
@@ -961,7 +1143,7 @@
                                 <td class="action-cell">
                                     <a
                                         class="cta-btn cta-btn--sm"
-                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        href="https://REPLACE_WITH_ADVCAKE_LINK_OTPBANK?sub1=invest.tutkursy.ru&amp;sub2=compare_table&amp;sub3=otpbank-debet&amp;sub4=direct&amp;sub5=organic"
                                         target="_blank"
                                         rel="nofollow sponsored noopener noreferrer"
                                         data-offer-click="1"
@@ -973,16 +1155,24 @@
                                 </td>
                             </tr>
                                                                                 <tr
+                                class=""
                                 data-tags="savings,cashback,free"
                                 data-default-order="4"
                                 data-cashback-rank="84"
                                 data-savings-rank="94"
                             >
                                 <td class="bank-cell">
-                                    <div class="bank-name">Газпромбанк</div>
-                                    <div class="card-name">Дебетовая карта Мир</div>
-                                                                            <span class="mini-badge">Накопительный счёт</span>
-                                                                    </td>
+                                    <div class="bank-id-row">
+                                        <span class="bank-avatar" style="background: #eef2ff; color: #1e3a8a;" aria-hidden="true">Г</span>
+                                        <div>
+                                            <div class="bank-name">Газпромбанк</div>
+                                            <div class="card-name">Дебетовая карта Мир</div>
+                                            <div>
+                                                                                                    <span class="mini-badge">Накопительный счёт</span>
+                                                                                                                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
                                 <td data-label="Обслуживание">
                                     <span class="free-pill">0 ₽</span>
                                     <div>0 ₽ (комиссия только при неактивности более 6 мес и остатке &lt;20 000 ₽)</div>
@@ -998,7 +1188,7 @@
                                 <td class="action-cell">
                                     <a
                                         class="cta-btn cta-btn--sm"
-                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        href="https://REPLACE_WITH_ADVCAKE_LINK_GAZPROMBANK?sub1=invest.tutkursy.ru&amp;sub2=compare_table&amp;sub3=gazprombank-debet&amp;sub4=direct&amp;sub5=organic"
                                         target="_blank"
                                         rel="nofollow sponsored noopener noreferrer"
                                         data-offer-click="1"
@@ -1010,16 +1200,24 @@
                                 </td>
                             </tr>
                                                                                 <tr
+                                class=""
                                 data-tags="cashback,ecosystem,free"
                                 data-default-order="5"
                                 data-cashback-rank="86"
                                 data-savings-rank="80"
                             >
                                 <td class="bank-cell">
-                                    <div class="bank-name">МТС Банк</div>
-                                    <div class="card-name">МТС Деньги / Скидка везде</div>
-                                                                            <span class="mini-badge">Экосистема МТС</span>
-                                                                    </td>
+                                    <div class="bank-id-row">
+                                        <span class="bank-avatar" style="background: #fff1f2; color: #e11d48;" aria-hidden="true">М</span>
+                                        <div>
+                                            <div class="bank-name">МТС Банк</div>
+                                            <div class="card-name">МТС Деньги / Скидка везде</div>
+                                            <div>
+                                                                                                    <span class="mini-badge">Экосистема МТС</span>
+                                                                                                                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
                                 <td data-label="Обслуживание">
                                     <span class="free-pill">0 ₽</span>
                                     <div>0 ₽ навсегда без условий</div>
@@ -1035,7 +1233,7 @@
                                 <td class="action-cell">
                                     <a
                                         class="cta-btn cta-btn--sm"
-                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        href="https://REPLACE_WITH_ADVCAKE_LINK_MTSBANK?sub1=invest.tutkursy.ru&amp;sub2=compare_table&amp;sub3=mtsbank-debet&amp;sub4=direct&amp;sub5=organic"
                                         target="_blank"
                                         rel="nofollow sponsored noopener noreferrer"
                                         data-offer-click="1"
@@ -1047,16 +1245,24 @@
                                 </td>
                             </tr>
                                                                                 <tr
+                                class=""
                                 data-tags="ecosystem,free,savings"
                                 data-default-order="6"
                                 data-cashback-rank="85"
                                 data-savings-rank="84"
                             >
                                 <td class="bank-cell">
-                                    <div class="bank-name">Ozon Банк</div>
-                                    <div class="card-name">Ozon Карта</div>
-                                                                            <span class="mini-badge">Скидки на Ozon</span>
-                                                                    </td>
+                                    <div class="bank-id-row">
+                                        <span class="bank-avatar" style="background: #eff6ff; color: #005bff;" aria-hidden="true">O</span>
+                                        <div>
+                                            <div class="bank-name">Ozon Банк</div>
+                                            <div class="card-name">Ozon Карта</div>
+                                            <div>
+                                                                                                    <span class="mini-badge">Скидки на Ozon</span>
+                                                                                                                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
                                 <td data-label="Обслуживание">
                                     <span class="free-pill">0 ₽</span>
                                     <div>0 ₽ навсегда без условий</div>
@@ -1072,7 +1278,7 @@
                                 <td class="action-cell">
                                     <a
                                         class="cta-btn cta-btn--sm"
-                                        href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                        href="https://REPLACE_WITH_ADVCAKE_LINK_OZONBANK?sub1=invest.tutkursy.ru&amp;sub2=compare_table&amp;sub3=ozon-bank-card&amp;sub4=direct&amp;sub5=organic"
                                         target="_blank"
                                         rel="nofollow sponsored noopener noreferrer"
                                         data-offer-click="1"
@@ -1124,7 +1330,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_ALFABANK?sub1=invest.tutkursy.ru&amp;sub2=cards_grid&amp;sub3=alfabank-debet&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1154,7 +1360,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_VTB?sub1=invest.tutkursy.ru&amp;sub2=cards_grid&amp;sub3=vtb-debet-mir&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1184,7 +1390,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_URALSIB?sub1=invest.tutkursy.ru&amp;sub2=cards_grid&amp;sub3=uralsib-pribyl&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1214,7 +1420,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_OTPBANK?sub1=invest.tutkursy.ru&amp;sub2=cards_grid&amp;sub3=otpbank-debet&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1244,7 +1450,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_GAZPROMBANK?sub1=invest.tutkursy.ru&amp;sub2=cards_grid&amp;sub3=gazprombank-debet&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1274,7 +1480,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_MTSBANK?sub1=invest.tutkursy.ru&amp;sub2=cards_grid&amp;sub3=mtsbank-debet&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1304,7 +1510,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_OZONBANK?sub1=invest.tutkursy.ru&amp;sub2=cards_grid&amp;sub3=ozon-bank-card&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1357,7 +1563,7 @@
                         </div>
                         <a
                             class="cta-btn"
-                            href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                            href="https://REPLACE_WITH_ADVCAKE_LINK_PLATIPOMIRU?sub1=invest.tutkursy.ru&amp;sub2=foreign_block&amp;sub3=platipomiru&amp;sub4=direct&amp;sub5=organic"
                             target="_blank"
                             rel="nofollow sponsored noopener noreferrer"
                             data-offer-click="1"
@@ -1398,7 +1604,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_TINVEST?sub1=invest.tutkursy.ru&amp;sub2=brokers_deposits&amp;sub3=tbank-investments&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1428,7 +1634,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_GPB_DEPOSIT?sub1=invest.tutkursy.ru&amp;sub2=brokers_deposits&amp;sub3=gazprombank-deposit&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1458,7 +1664,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_DIRECT_LINK_SNOWBALL?sub1=invest.tutkursy.ru&amp;sub2=brokers_deposits&amp;sub3=snowball-income&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1469,23 +1675,238 @@
                             <div class="ad-mark">Реклама · Уточнить реквизиты рекламодателя перед запуском рекламы в РФ · erid подставляется перед публикацией</div>
                         </div>
                     </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">БКС</div>
+                                                                        <h3 class="offer-title">БКС Мир инвестиций</h3>
+                                </div>
+                                                                    <span class="offer-badge">Брокер и ИИС</span>
+                                                            </div>
+                            <p class="offer-summary">Крупный российский брокер: доступ к акциям, облигациям, фондам Московской биржи и открытию ИИС онлайн.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Тарифы под долгосрочного инвестора и активную торговлю</li>
+                                                                            <li>Готовые подборки облигаций, аналитика и мобильное приложение</li>
+                                                                            <li>Комиссии и условия обслуживания проверяйте в актуальном тарифе на сайте БКС</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="https://REPLACE_WITH_RAFINAD_LINK_BKS?sub1=invest.tutkursy.ru&amp;sub2=brokers_deposits&amp;sub3=bks-broker&amp;sub4=direct&amp;sub5=organic"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="bks-broker"
+                                data-offer-category="brokers-deposits"
+                            >
+                                Открыть счёт в БКС                            </a>
+                            <div class="ad-mark">Реклама · ООО «Компания БКС» (ИНН уточнить в ЛК Rafinad / Leads.su) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Финам</div>
+                                                                        <h3 class="offer-title">Финам: брокерский счёт и ИИС</h3>
+                                </div>
+                                                                    <span class="offer-badge">Брокер и ИИС</span>
+                                                            </div>
+                            <p class="offer-summary">Один из старейших брокеров РФ: доступ к акциям, облигациям, фондам, ИИС и широкой линейке тарифов.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Подходит для формирования долгосрочного портфеля и работы с облигациями</li>
+                                                                            <li>Собственная аналитика, веб-терминал и мобильное приложение FinamTrade</li>
+                                                                            <li>Комиссии за сделки и депозитарные условия уточняйте на сайте брокера</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="https://REPLACE_WITH_RAFINAD_LINK_FINAM?sub1=invest.tutkursy.ru&amp;sub2=brokers_deposits&amp;sub3=finam-broker&amp;sub4=direct&amp;sub5=organic"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="finam-broker"
+                                data-offer-category="brokers-deposits"
+                            >
+                                Открыть счёт в Финаме                            </a>
+                            <div class="ad-mark">Реклама · АО «ФИНАМ» (ИНН уточнить в ЛК Rafinad / Leads.su) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Московская биржа</div>
+                                                                        <h3 class="offer-title">Финуслуги (маркетплейс вкладов)</h3>
+                                </div>
+                                                                    <span class="offer-badge">Маркетплейс вкладов</span>
+                                                            </div>
+                            <p class="offer-summary">Платформа Московской биржи для сравнения ставок и онлайн-открытия вкладов сразу в нескольких банках РФ без визитов в отделения.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Сравнение актуальных ставок по вкладам десятков банков в одном кабинете</li>
+                                                                            <li>Все вклады застрахованы в АСВ в пределах установленного законом лимита</li>
+                                                                            <li>Часто доступны приветственные промоставки на первый вклад — уточняйте на платформе</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="https://REPLACE_WITH_RAFINAD_LINK_FINUSLUGI?sub1=invest.tutkursy.ru&amp;sub2=brokers_deposits&amp;sub3=finuslugi&amp;sub4=direct&amp;sub5=organic"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="finuslugi"
+                                data-offer-category="brokers-deposits"
+                            >
+                                Сравнить вклады на Финуслугах                            </a>
+                            <div class="ad-mark">Реклама · ПАО Московская Биржа (ИНН уточнить в ЛК Rafinad / Leads.su) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Альфа-Банк</div>
+                                                                        <h3 class="offer-title">Альфа-Инвестиции</h3>
+                                </div>
+                                                                    <span class="offer-badge">Брокер и ИИС</span>
+                                                            </div>
+                            <p class="offer-summary">Брокерский счёт и ИИС в экосистеме Альфа-Банка с быстрым пополнением с Альфа-Карты и доступом к биржевым инструментам РФ.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Онлайн-открытие брокерского счёта и ИИС без визита в отделение</li>
+                                                                            <li>Удобное пополнение и вывод средств внутри экосистемы Альфа-Банка</li>
+                                                                            <li>Актуальные комиссии по тарифам уточняйте на странице брокера</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="https://REPLACE_WITH_RAFINAD_LINK_ALFAINVEST?sub1=invest.tutkursy.ru&amp;sub2=brokers_deposits&amp;sub3=alfa-investments&amp;sub4=direct&amp;sub5=organic"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="alfa-investments"
+                                data-offer-category="brokers-deposits"
+                            >
+                                Открыть счёт в Альфа-Инвестициях                            </a>
+                            <div class="ad-mark">Реклама · АО «АЛЬФА-БАНК» (ИНН уточнить в ЛК Rafinad / Leads.su) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
                             </div>
 
-                            <div class="upcoming-strip">
-                    <strong>Скоро в этом разделе:</strong>
-                                            <span class="upcoming-tag">БКС Мир инвестиций</span>
-                                            <span class="upcoming-tag">Финам: брокерский счёт и ИИС</span>
-                                            <span class="upcoming-tag">Финуслуги (маркетплейс вкладов)</span>
-                                            <span class="upcoming-tag">Альфа-Инвестиции</span>
-                                    </div>
                     </section>
         
-                <!-- СЕКЦИЯ 4: ОБУЧЕНИЕ ИНВЕСТИЦИЯМ И ФИНАНСАМ -->
+                <!-- СЕКЦИЯ 3.5: СТРАХОВАНИЕ (ОСАГО, ИПОТЕКА, ВЗР, КВАРТИРА) -->
+        <section class="section" id="insurance" aria-labelledby="insurance-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="insurance-title">Страхование: ОСАГО, ипотека, ВЗР и жильё</h2>
+                    <p>Онлайн-расчёт и оформление электронных полисов у крупных российских страховщиков без визита в офис.</p>
+                </div>
+            </div>
+            <div class="offers-grid">
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">СК «Согласие»</div>
+                                                                        <h3 class="offer-title">Согласие: ВЗР, ипотека и квартира</h3>
+                                </div>
+                                                                    <span class="offer-badge">Онлайн-полис</span>
+                                                            </div>
+                            <p class="offer-summary">Онлайн-оформление полисов для путешествий за рубеж (ВЗР), страхования ипотеки и квартиры с расчётом стоимости за пару минут.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Подходит для виз и поездок за границу (ВЗР), продления ипотеки и защиты жилья</li>
+                                                                            <li>Электронный полис приходит на почту сразу после оплаты</li>
+                                                                            <li>Точные лимиты покрытия и исключения проверяйте в правилах страхования до оплаты</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_SOGLASIE?sub1=invest.tutkursy.ru&amp;sub2=insurance&amp;sub3=soglasie-insurance&amp;sub4=direct&amp;sub5=organic"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="soglasie-insurance"
+                                data-offer-category="insurance"
+                            >
+                                Рассчитать полис в Согласии                            </a>
+                            <div class="ad-mark">Реклама · ООО «СК «Согласие» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Т-Банк</div>
+                                                                        <h3 class="offer-title">Т-Страхование: ОСАГО, КАСКО, ВЗР и ипотека</h3>
+                                </div>
+                                                                    <span class="offer-badge">ОСАГО и ВЗР</span>
+                                                            </div>
+                            <p class="offer-summary">Онлайн-страхование авто, путешествий, ипотеки и недвижимости в экосистеме Т-Банка с оформлением и урегулированием через приложение.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Быстрый онлайн-калькулятор ОСАГО, КАСКО, ВЗР и ипотечного страхования</li>
+                                                                            <li>Удобно продлевать полис и подавать документы без визита в офис</li>
+                                                                            <li>Актуальные тарифы и условия выплат уточняйте на сайте страховщика</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_TINSURANCE?sub1=invest.tutkursy.ru&amp;sub2=insurance&amp;sub3=tbank-insurance&amp;sub4=direct&amp;sub5=organic"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="tbank-insurance"
+                                data-offer-category="insurance"
+                            >
+                                Рассчитать в Т-Страховании                            </a>
+                            <div class="ad-mark">Реклама · АО «Т-Страхование» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Страховой Дом ВСК</div>
+                                                                        <h3 class="offer-title">ВСК: ОСАГО, ВЗР и имущество</h3>
+                                </div>
+                                                                    <span class="offer-badge">Крупный страховщик</span>
+                                                            </div>
+                            <p class="offer-summary">Полисы ОСАГО, страхования выезжающих за рубеж, ипотеки и имущества от одного из крупнейших российских страховщиков.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Широкая линейка программ для автомобилистов, путешественников и владельцев жилья</li>
+                                                                            <li>Оформление электронного полиса на сайте за несколько минут</li>
+                                                                            <li>Список аккредитованных банков для ипотечного полиса проверяйте при расчёте</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_VSK?sub1=invest.tutkursy.ru&amp;sub2=insurance&amp;sub3=vsk-insurance&amp;sub4=direct&amp;sub5=organic"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="vsk-insurance"
+                                data-offer-category="insurance"
+                            >
+                                Рассчитать полис в ВСК                            </a>
+                            <div class="ad-mark">Реклама · САО «ВСК» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                            </div>
+        </section>
+        
+                <!-- СЕКЦИЯ 4: ОБУЧЕНИЕ ИНВЕСТИЦИЯМ, ФИНАНСАМ И РОСТУ ДОХОДА -->
         <section class="section" id="courses" aria-labelledby="courses-title">
             <div class="section-head">
                 <div>
-                    <h2 id="courses-title">Обучение инвестициям и финансам</h2>
-                    <p>Программы по оценке компаний, облигациям, личному финансовому плану и корпоративным финансам.</p>
+                    <h2 id="courses-title">Обучение инвестициям, финансам и росту дохода</h2>
+                    <p>Программы по оценке компаний, облигациям, корпоративным финансам, аналитике данных и автоматизации для бизнеса.</p>
                 </div>
             </div>
             <div class="offers-grid">
@@ -1508,7 +1929,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_SFEDUCATION?sub1=invest.tutkursy.ru&amp;sub2=courses&amp;sub3=sf-education&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1538,7 +1959,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_SALID_LINK_24000?sub1=invest.tutkursy.ru&amp;sub2=courses&amp;sub3=salid-bonds-income&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1568,7 +1989,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_SALID_LINK_1099?sub1=invest.tutkursy.ru&amp;sub2=courses&amp;sub3=salid-invest-school&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1598,7 +2019,7 @@
                         <div class="offer-footer">
                             <a
                                 class="cta-btn"
-                                href="#preview-offer" onclick="alert('Превью витрины: на проде здесь реальная партнёрская ссылка с sub1..sub5 и целью Метрики invest_offer_click (98005629).'); return false;"
+                                href="https://REPLACE_WITH_SALID_LINK_61701?sub1=invest.tutkursy.ru&amp;sub2=courses&amp;sub3=salid-eduson-finance&amp;sub4=direct&amp;sub5=organic"
                                 target="_blank"
                                 rel="nofollow sponsored noopener noreferrer"
                                 data-offer-click="1"
@@ -1607,6 +2028,126 @@
                             >
                                 Смотреть курсы Eduson                            </a>
                             <div class="ad-mark">Реклама · Уточнить реквизиты в ЛК Salid (ID 61701) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">РШУ (uprav.ru)</div>
+                                                                        <h3 class="offer-title">Русская Школа Управления: финансы и бизнес</h3>
+                                </div>
+                                                                    <span class="offer-badge">Бизнес и финансы</span>
+                                                            </div>
+                            <p class="offer-summary">Практические программы по управленческому учёту, бюджетированию, налогам и финансовому менеджменту для руководителей и собственников.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Короткие прикладные курсы и программы переподготовки по финансам</li>
+                                                                            <li>Разбор реальных кейсов по управлению денежным потоком и рентабельностью</li>
+                                                                            <li>Формат обучения (онлайн или очно) и расписание уточняйте на сайте школы</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_UPRAV?sub1=invest.tutkursy.ru&amp;sub2=courses&amp;sub3=uprav-finance-business&amp;sub4=direct&amp;sub5=organic"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="uprav-finance-business"
+                                data-offer-category="courses"
+                            >
+                                Смотреть курсы РШУ                            </a>
+                            <div class="ad-mark">Реклама · Уточнить юрлицо и ИНН в ЛК Adv.Cake · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Нетология</div>
+                                                                        <h3 class="offer-title">Нетология: финансы, аналитика и управление</h3>
+                                </div>
+                                                                    <span class="offer-badge">Аналитика и финансы</span>
+                                                            </div>
+                            <p class="offer-summary">Онлайн-программы по финансовой аналитике, управлению продуктом, бизнес-аналитике и Excel/BI для роста дохода.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Системные программы с практикой на реальных бизнес-задачах и проверкой работ</li>
+                                                                            <li>Направления от финансового аналитика до руководителя бизнеса и аналитика данных</li>
+                                                                            <li>Условия обучения и документ об окончании проверяйте на странице программы</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_NETOLOGY?sub1=invest.tutkursy.ru&amp;sub2=courses&amp;sub3=netology-finance-analytics&amp;sub4=direct&amp;sub5=organic"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="netology-finance-analytics"
+                                data-offer-category="courses"
+                            >
+                                Смотреть курсы Нетологии                            </a>
+                            <div class="ad-mark">Реклама · ООО «Нетология» (ИНН уточнить в ЛК Adv.Cake) · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Karpov.Courses</div>
+                                                                        <h3 class="offer-title">Karpov.Courses: аналитика данных и SQL/Python</h3>
+                                </div>
+                                                                    <span class="offer-badge">Рост дохода в IT</span>
+                                                            </div>
+                            <p class="offer-summary">Прикладные симуляторы и курсы по аналитике данных, SQL, Python и продуктовой аналитике для тех, кто хочет вырасти в доходе.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Фокус на реальной практике: симуляторы SQL, аналитики данных и продуктовых метрик</li>
+                                                                            <li>Полезно финансовым специалистам, аналитикам и тем, кто переходит в IT</li>
+                                                                            <li>Программу и ближайший старт потока смотрите на сайте школы</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_KARPOV?sub1=invest.tutkursy.ru&amp;sub2=courses&amp;sub3=karpov-courses-analytics&amp;sub4=direct&amp;sub5=organic"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="karpov-courses-analytics"
+                                data-offer-category="courses"
+                            >
+                                Смотреть программы Karpov                            </a>
+                            <div class="ad-mark">Реклама · Уточнить юрлицо и ИНН в ЛК Adv.Cake · erid подставляется перед публикацией</div>
+                        </div>
+                    </article>
+                                                        <article class="offer-card">
+                        <div>
+                            <div class="offer-head">
+                                <div>
+                                                                            <div class="offer-bank">Университет Зерокодер</div>
+                                                                        <h3 class="offer-title">Zerocoder: нейросети и автоматизация для бизнеса</h3>
+                                </div>
+                                                                    <span class="offer-badge">ИИ и автоматизация</span>
+                                                            </div>
+                            <p class="offer-summary">Курсы по применению нейросетей, зерокодингу и автоматизации рутинных рабочих и бизнес-процессов без глубокого программирования.</p>
+                                                            <ul class="offer-list">
+                                                                            <li>Практические сценарии: автоматизация отчётов, продаж, аналитики и контента</li>
+                                                                            <li>Подходит предпринимателям, маркетологам и специалистам для ускорения работы</li>
+                                                                            <li>Актуальный состав модулей уточняйте на странице курса</li>
+                                                                    </ul>
+                                                    </div>
+                        <div class="offer-footer">
+                            <a
+                                class="cta-btn"
+                                href="https://REPLACE_WITH_ADVCAKE_LINK_ZEROCODER?sub1=invest.tutkursy.ru&amp;sub2=courses&amp;sub3=zerocoder-ai-business&amp;sub4=direct&amp;sub5=organic"
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                data-offer-click="1"
+                                data-offer-slug="zerocoder-ai-business"
+                                data-offer-category="courses"
+                            >
+                                Смотреть курсы Zerocoder                            </a>
+                            <div class="ad-mark">Реклама · Уточнить юрлицо и ИНН в ЛК Adv.Cake · erid подставляется перед публикацией</div>
                         </div>
                     </article>
                             </div>
@@ -1694,10 +2235,17 @@
                             b.setAttribute('aria-pressed', active ? 'true' : 'false');
                         });
 
+                        var visibleCount = 0;
                         rows.forEach(function (row) {
                             var tags = (row.getAttribute('data-tags') || '').split(',');
-                            row.hidden = !(selected === 'all' || tags.indexOf(selected) !== -1);
+                            var show = (selected === 'all' || tags.indexOf(selected) !== -1);
+                            row.hidden = !show;
+                            if (show) { visibleCount += 1; }
                         });
+                        var countEl = document.getElementById('compare-count');
+                        if (countEl) {
+                            countEl.textContent = visibleCount + ' из ' + rows.length;
+                        }
                     });
                 });
 
