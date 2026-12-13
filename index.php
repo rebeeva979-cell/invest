@@ -9,6 +9,7 @@ declare(strict_types=1);
  * - Самодостаточный PHP-шаблон без зависимостей от Laravel и основного меню tutkursy.ru.
  * - Читает офферы из offers.php, внутренние поля (сети, ставки, холды) в HTML не выводит.
  * - Интерактивная таблица сравнения дебетовых карт на чистом JS (фильтры по задачам + сортировка).
+ * - Отдельные разделы: Кредитные карты, Вклады, Брокеры и ИИС-3, РКО для ИП/ООО, Страхование (+ слот виджета ОСАГО/Ипотека Pampadu), Зарубежные оплаты, Обучение.
  * - Безопасно пробрасывает UTM и SubID (sub1..sub5) в партнёрские ссылки.
  * - Отправляет в Яндекс.Метрику строго изолированную цель invest_offer_click (не advcake_click).
  * - Выводит обязательную маркировку рекламы РФ (erid) и дисклеймер «не ИИР».
@@ -16,20 +17,13 @@ declare(strict_types=1);
 
 $config = require __DIR__ . '/offers.php';
 $site = $config['site'];
-$sections = $config['sections'] ?? [];
 $allOffers = $config['offers'] ?? [];
 
-/**
- * Экранирование HTML.
- */
 function e(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-/**
- * Санитизация входящего GET-параметра для UTM/SubID.
- */
 function cleanParam(string $key, string $default = ''): string
 {
     if (!isset($_GET[$key]) || !is_string($_GET[$key])) {
@@ -39,9 +33,6 @@ function cleanParam(string $key, string $default = ''): string
     return substr($clean, 0, 64) !== '' ? substr($clean, 0, 64) : $default;
 }
 
-/**
- * Сборка исходящей партнёрской ссылки с пробросом sub1..sub5 и входящих UTM.
- */
 function buildPartnerUrl(array $offer, string $domain, array $utm, string $placement = ''): string
 {
     $baseUrl = trim((string)($offer['target_url'] ?? ''));
@@ -69,9 +60,6 @@ function buildPartnerUrl(array $offer, string $domain, array $utm, string $place
     return $baseUrl . $separator . http_build_query($params, '', '&', PHP_QUERY_RFC3986);
 }
 
-/**
- * Проверка, готов ли оффер к показу на проде.
- */
 function isOfferReadyForLive(array $offer): bool
 {
     $url = (string)($offer['target_url'] ?? '');
@@ -86,9 +74,6 @@ function isOfferReadyForLive(array $offer): bool
     return true;
 }
 
-/**
- * Подпись маркировки рекламы (без фейковых erid).
- */
 function formatAdMark(array $offer, bool $strictLive): string
 {
     $legal = trim((string)($offer['advertiser_legal'] ?? ''));
@@ -102,22 +87,122 @@ function formatAdMark(array $offer, bool $strictLive): string
 }
 
 /**
- * Цветовая монограмма банка/бренда для быстрого визуального сканирования в таблице.
+ * Цветовая монограмма банка/бренда для всех разделов каталога.
  *
  * @return array{letter: string, bg: string, fg: string}
  */
-function bankAvatar(string $slug): array
+function bankAvatar(string $slug, string $fallbackName = ''): array
 {
-    return match ($slug) {
+    $map = [
         'alfabank-debet' => ['letter' => 'А', 'bg' => '#fef2f2', 'fg' => '#dc2626'],
+        'alfabank-credit-60' => ['letter' => 'А', 'bg' => '#fef2f2', 'fg' => '#dc2626'],
+        'alfa-investments' => ['letter' => 'А', 'bg' => '#fef2f2', 'fg' => '#dc2626'],
+        'alfabank-business-rko' => ['letter' => 'А', 'bg' => '#fef2f2', 'fg' => '#dc2626'],
         'vtb-debet-mir' => ['letter' => 'В', 'bg' => '#eff6ff', 'fg' => '#1d4ed8'],
+        'vtb-credit-karta' => ['letter' => 'В', 'bg' => '#eff6ff', 'fg' => '#1d4ed8'],
         'uralsib-pribyl' => ['letter' => 'У', 'bg' => '#f5f3ff', 'fg' => '#6d28d9'],
+        'uralsib-credit-120' => ['letter' => 'У', 'bg' => '#f5f3ff', 'fg' => '#6d28d9'],
         'otpbank-debet' => ['letter' => 'О', 'bg' => '#f0fdf4', 'fg' => '#15803d'],
+        'otpbank-credit-120' => ['letter' => 'О', 'bg' => '#f0fdf4', 'fg' => '#15803d'],
         'gazprombank-debet' => ['letter' => 'Г', 'bg' => '#eef2ff', 'fg' => '#1e3a8a'],
+        'gazprombank-deposit' => ['letter' => 'Г', 'bg' => '#eef2ff', 'fg' => '#1e3a8a'],
         'mtsbank-debet' => ['letter' => 'М', 'bg' => '#fff1f2', 'fg' => '#e11d48'],
         'ozon-bank-card' => ['letter' => 'O', 'bg' => '#eff6ff', 'fg' => '#005bff'],
-        default => ['letter' => 'Б', 'bg' => '#f1f5f9', 'fg' => '#334155'],
-    };
+        'tbank-platinum' => ['letter' => 'Т', 'bg' => '#fefce8', 'fg' => '#a16207'],
+        'tbank-deposit' => ['letter' => 'Т', 'bg' => '#fefce8', 'fg' => '#a16207'],
+        'tbank-investments' => ['letter' => 'Т', 'bg' => '#fefce8', 'fg' => '#a16207'],
+        'tbank-business-rko' => ['letter' => 'Т', 'bg' => '#fefce8', 'fg' => '#a16207'],
+        'tbank-insurance' => ['letter' => 'Т', 'bg' => '#fefce8', 'fg' => '#a16207'],
+        'finuslugi' => ['letter' => 'Ф', 'bg' => '#ecfdf5', 'fg' => '#047857'],
+        'domrf-deposit' => ['letter' => 'Д', 'bg' => '#ecfdf5', 'fg' => '#065f46'],
+        'bks-broker' => ['letter' => 'Б', 'bg' => '#eff6ff', 'fg' => '#0369a1'],
+        'finam-broker' => ['letter' => 'Ф', 'bg' => '#eff6ff', 'fg' => '#1e40af'],
+        'snowball-income' => ['letter' => 'S', 'bg' => '#f0f9ff', 'fg' => '#0284c7'],
+        'tochka-bank-rko' => ['letter' => 'Т', 'bg' => '#f5f3ff', 'fg' => '#5b21b6'],
+        'modulbank-rko' => ['letter' => 'М', 'bg' => '#eff6ff', 'fg' => '#1d4ed8'],
+        'sberbusiness-rko' => ['letter' => 'С', 'bg' => '#f0fdf4', 'fg' => '#15803d'],
+        'moedelo-buh' => ['letter' => 'М', 'bg' => '#fff7ed', 'fg' => '#c2410c'],
+        'kontur-elba' => ['letter' => 'Э', 'bg' => '#ecfeff', 'fg' => '#0e7490'],
+        'soglasie-insurance' => ['letter' => 'С', 'bg' => '#fff7ed', 'fg' => '#ea580c'],
+        'vsk-insurance' => ['letter' => 'В', 'bg' => '#eff6ff', 'fg' => '#1e40af'],
+        'platipomiru' => ['letter' => 'П', 'bg' => '#eef2ff', 'fg' => '#4338ca'],
+        'wanttopay-foreign' => ['letter' => 'W', 'bg' => '#f0f9ff', 'fg' => '#0369a1'],
+        'easypay-foreign' => ['letter' => 'E', 'bg' => '#ecfdf5', 'fg' => '#047857'],
+        'sf-education' => ['letter' => 'SF', 'bg' => '#eef2ff', 'fg' => '#3730a3'],
+        'salid-bonds-income' => ['letter' => 'О', 'bg' => '#ecfdf5', 'fg' => '#047857'],
+        'salid-invest-school' => ['letter' => 'Ш', 'bg' => '#f0f9ff', 'fg' => '#0369a1'],
+        'salid-eduson-finance' => ['letter' => 'E', 'bg' => '#f5f3ff', 'fg' => '#6d28d9'],
+        'uprav-finance-business' => ['letter' => 'Р', 'bg' => '#fef2f2', 'fg' => '#b91c1c'],
+        'netology-finance-analytics' => ['letter' => 'Н', 'bg' => '#f5f3ff', 'fg' => '#7c3aed'],
+        'karpov-courses-analytics' => ['letter' => 'K', 'bg' => '#fff7ed', 'fg' => '#c2410c'],
+        'zerocoder-ai-business' => ['letter' => 'Z', 'bg' => '#ecfeff', 'fg' => '#0e7490'],
+    ];
+    if (isset($map[$slug])) {
+        return $map[$slug];
+    }
+    $first = mb_strtoupper(mb_substr(trim($fallbackName), 0, 1, 'UTF-8'), 'UTF-8');
+    return ['letter' => $first !== '' ? $first : '•', 'bg' => '#f1f5f9', 'fg' => '#334155'];
+}
+
+/**
+ * Единый рендер карточки оффера (с монограммой, опциональными метриками и маркировкой).
+ */
+function renderOfferCard(array $offer, string $domain, array $utm, bool $strictLive, string $placement, string $defaultCta = 'Перейти на сайт'): void
+{
+    $partnerUrl = buildPartnerUrl($offer, $domain, $utm, $placement);
+    $avatar = bankAvatar((string)$offer['slug'], (string)($offer['bank'] ?? $offer['name'] ?? ''));
+    ?>
+    <article class="offer-card">
+        <div>
+            <div class="offer-head">
+                <div class="bank-id-row">
+                    <span class="bank-avatar" style="background: <?= e($avatar['bg']) ?>; color: <?= e($avatar['fg']) ?>;" aria-hidden="true"><?= e($avatar['letter']) ?></span>
+                    <div>
+                        <?php if (!empty($offer['bank'])): ?>
+                            <div class="offer-bank"><?= e((string)$offer['bank']) ?></div>
+                        <?php endif; ?>
+                        <h3 class="offer-title"><?= e((string)$offer['name']) ?></h3>
+                    </div>
+                </div>
+                <?php if (!empty($offer['badge'])): ?>
+                    <span class="offer-badge"><?= e((string)$offer['badge']) ?></span>
+                <?php endif; ?>
+            </div>
+            <?php if (!empty($offer['key_metrics']) && is_array($offer['key_metrics'])): ?>
+                <div class="metric-row">
+                    <?php foreach ($offer['key_metrics'] as $mLabel => $mVal): ?>
+                        <div class="metric-chip">
+                            <span><?= e((string)$mLabel) ?></span>
+                            <strong><?= e((string)$mVal) ?></strong>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+            <p class="offer-summary"><?= e((string)$offer['summary']) ?></p>
+            <?php if (!empty($offer['highlights']) && is_array($offer['highlights'])): ?>
+                <ul class="offer-list">
+                    <?php foreach ($offer['highlights'] as $item): ?>
+                        <li><?= e((string)$item) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </div>
+        <div class="offer-footer">
+            <a
+                class="cta-btn"
+                href="<?= e($partnerUrl) ?>"
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                data-offer-click="1"
+                data-offer-slug="<?= e((string)$offer['slug']) ?>"
+                data-offer-category="<?= e($placement) ?>"
+            >
+                <?= e((string)($offer['cta_label'] ?? $defaultCta)) ?>
+            </a>
+            <div class="ad-mark"><?= e(formatAdMark($offer, $strictLive)) ?></div>
+        </div>
+    </article>
+    <?php
 }
 
 $utm = [
@@ -150,12 +235,14 @@ $upcomingOffers = array_values(array_filter(
     }
 ));
 
-// Группировка активных офферов по разделам
 $byCategory = [
     'cards' => [],
-    'foreign' => [],
-    'brokers-deposits' => [],
+    'credit-cards' => [],
+    'deposits' => [],
+    'brokers' => [],
+    'business' => [],
     'insurance' => [],
+    'foreign' => [],
     'courses' => [],
 ];
 foreach ($visibleOffers as $offer) {
@@ -170,30 +257,26 @@ $compareCards = array_values(array_filter(
     static fn(array $offer): bool => !empty($offer['compare']) && is_array($offer['compare'])
 ));
 
-$upcomingByCat = [
-    'cards' => [],
-    'brokers-deposits' => [],
-];
-foreach ($upcomingOffers as $u) {
-    $cat = (string)($u['category'] ?? '');
-    if (isset($upcomingByCat[$cat])) {
-        $upcomingByCat[$cat][] = $u;
-    }
-}
+$upcomingCards = array_values(array_filter(
+    $upcomingOffers,
+    static fn(array $u): bool => ($u['category'] ?? '') === 'cards'
+));
 
 $metrikaId = (int)($site['metrika_id'] ?? 98005629);
 $metrikaGoal = (string)($site['metrika_goal'] ?? 'invest_offer_click');
 $domain = (string)($site['domain'] ?? 'invest.tutkursy.ru');
 $brandName = (string)($site['brand_name'] ?? 'Tutkursy Инвестиции');
-$updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
+$updatedAt = (string)($site['updated_at'] ?? '13.12.2026');
+$pampaduOsagoUrl = trim((string)($site['pampadu_osago_widget_url'] ?? ''));
+$pampaduMortgageUrl = trim((string)($site['pampadu_mortgage_widget_url'] ?? ''));
 ?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Сравнение дебетовых карт, вкладов и инвест-сервисов РФ | <?= e($brandName) ?></title>
-    <meta name="description" content="Сравнение дебетовых карт российских банков с кэшбэком и накопительными счетами, зарубежные карты для подписок, брокерские счета, вклады, трекер портфеля и курсы по финансам.">
+    <title>Дебетовые и кредитные карты, вклады, брокеры, РКО и ОСАГО | <?= e($brandName) ?></title>
+    <meta name="description" content="Сравнение дебетовых и кредитных карт банков РФ, вкладов с АСВ, брокеров и ИИС-3, РКО для ИП и ООО, онлайн-страхования ОСАГО/ипотеки, зарубежных карт и курсов по финансам.">
     <meta name="robots" content="index, follow">
     <style>
         :root {
@@ -210,34 +293,26 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             --accent-soft: #eff4ff;
             --mint-bg: #ecfdf5;
             --mint-text: #047857;
-            --warn-bg: #fffbeb;
-            --warn-border: #fcd34d;
-            --warn-text: #78350f;
             --radius: 16px;
             --radius-sm: 10px;
             --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
-            --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.09);
         }
 
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
         body {
             margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.55;
+            line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 1180px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 0 18px;
         }
@@ -247,15 +322,14 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             position: sticky;
             top: 0;
             z-index: 40;
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border);
-            padding: 12px 0;
+            padding: 10px 0;
         }
 
         .header-row {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
@@ -264,44 +338,50 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
         .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
+            flex-shrink: 0;
         }
 
         .brand-mark {
-            width: 30px;
-            height: 30px;
-            border-radius: 9px;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
             background: linear-gradient(135deg, #1d4ed8, #2563eb);
             color: #fff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
-            font-size: 15px;
-            letter-spacing: -0.02em;
+            font-size: 14px;
         }
 
         .brand {
             font-weight: 700;
-            font-size: 17px;
+            font-size: 16px;
             color: var(--text);
             text-decoration: none;
             letter-spacing: -0.015em;
+            white-space: nowrap;
         }
 
         .top-nav {
             display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
+            align-items: center;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
         }
+        .top-nav::-webkit-scrollbar { display: none; }
 
         .top-nav a {
             text-decoration: none;
             color: var(--muted);
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 500;
-            padding: 6px 11px;
+            padding: 6px 10px;
             border-radius: 999px;
+            white-space: nowrap;
             transition: background 0.15s ease, color 0.15s ease;
         }
 
@@ -311,95 +391,117 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
         }
 
         .geo-badge {
-            font-size: 12.5px;
+            font-size: 12px;
             color: var(--muted);
             background: var(--surface-soft);
             border: 1px solid var(--border);
             border-radius: 999px;
-            padding: 4px 11px;
+            padding: 4px 10px;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
-        /* Hero */
+        /* Compact Hero (P0 Design Lead fix: table visible above the fold) */
         .hero {
-            padding: 26px 0 22px;
+            padding: 18px 0 8px;
         }
 
         .hero-box {
             background: linear-gradient(135deg, #ffffff 0%, #f5f8ff 100%);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 28px 28px 24px;
+            border-radius: 18px;
+            padding: 20px 22px 16px;
             box-shadow: var(--shadow);
         }
 
-        .hero-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--accent);
-            background: var(--accent-soft);
-            padding: 4px 11px;
-            border-radius: 999px;
-            margin-bottom: 12px;
+        .hero-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px 16px;
         }
 
         .hero h1 {
-            margin: 0 0 10px;
-            font-size: clamp(24px, 3.4vw, 36px);
-            line-height: 1.18;
+            margin: 0;
+            font-size: clamp(21px, 2.7vw, 30px);
+            line-height: 1.2;
             letter-spacing: -0.025em;
         }
 
-        .hero p {
-            margin: 0;
+        .hero-lead {
+            margin: 6px 0 0;
             max-width: 820px;
             color: var(--muted);
-            font-size: 15.5px;
+            font-size: 14.5px;
         }
 
-        .hero-stats {
+        /* Category Hub (8 quick-jump tiles) */
+        .cat-hub {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 10px;
-            margin-top: 20px;
+            margin-top: 14px;
         }
 
-        .stat-pill {
+        .cat-tile {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 11px 13px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 11px 14px;
-        }
-
-        .stat-pill strong {
-            display: block;
-            font-size: 16px;
+            text-decoration: none;
             color: var(--text);
-            margin-bottom: 2px;
+            transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
         }
 
-        .stat-pill span {
-            font-size: 12.5px;
+        .cat-tile:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .cat-tile strong {
+            display: block;
+            font-size: 13.5px;
+            line-height: 1.25;
+        }
+
+        .cat-tile span {
+            font-size: 11.5px;
             color: var(--muted);
         }
 
-        .disclaimer-top {
-            margin: 16px 0 0;
-            padding: 11px 15px;
-            background: var(--warn-bg);
-            border: 1px solid var(--warn-border);
-            border-radius: 10px;
-            color: var(--warn-text);
-            font-size: 13px;
+        .cat-count {
+            flex-shrink: 0;
+            min-width: 26px;
+            height: 26px;
+            padding: 0 7px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .disclaimer-inline {
+            margin: 12px 0 0;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--muted-light);
         }
 
         /* Section headers */
         .section {
-            margin: 34px 0;
-            scroll-margin-top: 76px;
+            margin: 28px 0;
+            scroll-margin-top: 72px;
         }
 
         .section-head {
@@ -407,21 +509,21 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             flex-wrap: wrap;
             align-items: flex-end;
             justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 10px;
+            margin-bottom: 14px;
         }
 
         .section-head h2 {
-            margin: 0 0 4px;
-            font-size: clamp(20px, 2.5vw, 26px);
+            margin: 0 0 3px;
+            font-size: clamp(19px, 2.3vw, 24px);
             letter-spacing: -0.02em;
         }
 
         .section-head p {
             margin: 0;
             color: var(--muted);
-            font-size: 14.5px;
-            max-width: 720px;
+            font-size: 14px;
+            max-width: 760px;
         }
 
         /* Comparison controls */
@@ -430,14 +532,14 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 14px;
+            gap: 10px;
+            margin-bottom: 10px;
         }
 
         .filter-group {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
         }
 
         .filter-btn {
@@ -445,30 +547,22 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             border: 1px solid var(--border);
             background: var(--surface);
             color: var(--text);
-            padding: 8px 14px;
+            padding: 7px 13px;
             border-radius: 999px;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 500;
             cursor: pointer;
             transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         }
 
-        .filter-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .filter-btn.is-active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #ffffff;
-        }
+        .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .filter-btn.is-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
         .sort-wrap {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 13.5px;
+            font-size: 13px;
             color: var(--muted);
         }
 
@@ -477,11 +571,24 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             background: var(--surface);
             color: var(--text);
             border-radius: 10px;
-            padding: 7px 12px;
-            font-size: 13.5px;
+            padding: 6px 10px;
+            font-size: 13px;
             font-family: inherit;
             cursor: pointer;
         }
+
+        .compare-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        .compare-count { font-weight: 700; color: var(--text); }
 
         /* Comparison table */
         .compare-wrap {
@@ -502,43 +609,53 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             background: var(--surface-soft);
             color: var(--muted);
             font-weight: 600;
-            font-size: 12px;
+            font-size: 11.5px;
             text-transform: uppercase;
             letter-spacing: 0.03em;
             text-align: left;
-            padding: 13px 14px;
+            padding: 12px 13px;
             border-bottom: 1px solid var(--border);
         }
 
         .compare-table tbody tr {
             border-bottom: 1px solid var(--border);
-            transition: background 0.15s ease;
+            transition: background 0.14s ease;
         }
-
-        .compare-table tbody tr:last-child {
-            border-bottom: none;
-        }
-
-        .compare-table tbody tr:hover {
-            background: #fafcff;
-        }
-
-        .compare-table tbody tr[hidden] {
-            display: none;
-        }
+        .compare-table tbody tr:last-child { border-bottom: none; }
+        .compare-table tbody tr:hover { background: #f8fbff; }
+        .compare-table tbody tr[hidden] { display: none; }
 
         .compare-table td {
-            padding: 15px 14px;
+            padding: 14px 13px;
             vertical-align: top;
             color: var(--text);
         }
 
-        .bank-cell {
-            min-width: 175px;
+        .bank-cell { min-width: 190px; }
+        .action-cell { min-width: 170px; }
+
+        .bank-id-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .bank-avatar {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: -0.02em;
+            border: 1px solid rgba(15, 23, 42, 0.06);
         }
 
         .bank-name {
-            font-size: 12px;
+            font-size: 11.5px;
             color: var(--muted-light);
             font-weight: 600;
             text-transform: uppercase;
@@ -546,36 +663,67 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
         }
 
         .card-name {
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: 700;
             color: var(--text);
-            margin: 2px 0 6px;
+            margin: 1px 0 5px;
         }
 
         .mini-badge {
             display: inline-block;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 600;
             color: var(--accent);
             background: var(--accent-soft);
-            padding: 3px 8px;
+            padding: 2px 7px;
             border-radius: 999px;
+        }
+
+        .pick-pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #92400e;
+            background: #fef3c7;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-left: 3px;
+        }
+
+        .cell-key {
+            display: block;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
         }
 
         .free-pill {
             display: inline-block;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--mint-text);
             background: var(--mint-bg);
-            padding: 2px 8px;
+            padding: 2px 7px;
             border-radius: 6px;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
-        .action-cell {
-            min-width: 165px;
+        .row-details {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--muted);
         }
+
+        .row-details summary {
+            cursor: pointer;
+            color: var(--accent);
+            font-weight: 500;
+            list-style: none;
+        }
+
+        .row-details summary::-webkit-details-marker { display: none; }
+        .row-details ul { margin: 6px 0 0; padding-left: 16px; }
+        .row-details li { margin-bottom: 3px; }
 
         .cta-btn {
             display: inline-block;
@@ -585,8 +733,8 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             background: var(--accent);
             color: #ffffff;
             font-weight: 600;
-            font-size: 14px;
-            padding: 11px 14px;
+            font-size: 13.5px;
+            padding: 10px 14px;
             border-radius: var(--radius-sm);
             box-shadow: 0 2px 6px rgba(29, 78, 216, 0.22);
             transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
@@ -598,185 +746,65 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             box-shadow: 0 5px 14px rgba(29, 78, 216, 0.28);
         }
 
-        .cta-btn--sm {
-            font-size: 13px;
-            padding: 9px 12px;
-        }
-
-        /* Product Category Hub (sravni.ru / banki.ru pattern) */
-        .cat-hub {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 12px;
-            margin: 18px 0 6px;
-        }
-
-        .cat-tile {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 14px 16px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            text-decoration: none;
-            color: var(--text);
-            box-shadow: var(--shadow);
-            transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
-        }
-
-        .cat-tile:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .cat-tile strong {
-            display: block;
-            font-size: 14.5px;
-            line-height: 1.25;
-        }
-
-        .cat-tile span {
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        .cat-count {
-            flex-shrink: 0;
-            min-width: 28px;
-            height: 28px;
-            padding: 0 8px;
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-size: 12.5px;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Bank Monogram Avatar in Comparison Table */
-        .bank-id-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 11px;
-        }
-
-        .bank-avatar {
-            flex-shrink: 0;
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 16px;
-            letter-spacing: -0.02em;
-            border: 1px solid rgba(15, 23, 42, 0.06);
-        }
-
-        .compare-table tbody tr {
-            transition: background 0.14s ease;
-        }
-
-        .compare-table tbody tr:hover {
-            background: #f8fbff;
-        }
-
-        .compare-table tbody tr.is-top-pick {
-            background: #fcfdff;
-        }
-
-        .pick-pill {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            color: #92400e;
-            background: #fef3c7;
-            padding: 2px 7px;
-            border-radius: 999px;
-            margin-top: 4px;
-            margin-left: 4px;
-        }
-
-        .compare-meta-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 10px;
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .compare-count {
-            font-weight: 600;
-            color: var(--text);
-        }
+        .cta-btn--sm { font-size: 13px; padding: 9px 12px; }
 
         .ad-mark {
-            font-size: 11px;
+            font-size: 10.5px;
             color: var(--muted-light);
-            line-height: 1.38;
-            margin-top: 7px;
+            line-height: 1.35;
+            margin-top: 6px;
             word-break: break-word;
         }
 
         .table-note {
-            padding: 11px 16px;
+            padding: 10px 15px;
             background: var(--surface-soft);
             border-top: 1px solid var(--border);
-            font-size: 12.5px;
+            font-size: 12px;
             color: var(--muted);
         }
 
-        /* Upcoming strip */
         .upcoming-strip {
-            margin-top: 14px;
-            padding: 13px 16px;
+            margin-top: 12px;
+            padding: 11px 14px;
             background: var(--surface);
             border: 1px dashed var(--border-strong);
             border-radius: 12px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 8px 12px;
-            font-size: 13.5px;
+            gap: 8px 10px;
+            font-size: 13px;
             color: var(--muted);
         }
 
         .upcoming-tag {
-            font-size: 12.5px;
+            font-size: 12px;
             color: var(--text);
             background: var(--surface-soft);
             border: 1px solid var(--border);
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 999px;
         }
 
         /* Offer Cards Grid */
         .offers-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 16px;
         }
 
         .offer-card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 20px;
+            padding: 18px;
             box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 14px;
-            transition: box-shadow 0.18s ease, border-color 0.18s ease;
+            gap: 12px;
+            transition: box-shadow 0.16s ease, border-color 0.16s ease;
         }
 
         .offer-card:hover {
@@ -792,46 +820,71 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
         }
 
         .offer-bank {
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             color: var(--muted-light);
             text-transform: uppercase;
             letter-spacing: 0.02em;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
         }
 
         .offer-title {
             margin: 0;
-            font-size: 18.5px;
-            line-height: 1.28;
+            font-size: 17px;
+            line-height: 1.26;
         }
 
         .offer-badge {
             flex-shrink: 0;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             color: var(--accent);
             background: var(--accent-soft);
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 999px;
+        }
+
+        .metric-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .metric-chip {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 6px 8px;
+        }
+
+        .metric-chip span {
+            display: block;
+            font-size: 10.5px;
+            color: var(--muted-light);
+        }
+
+        .metric-chip strong {
+            display: block;
+            font-size: 12px;
+            color: var(--text);
+            margin-top: 1px;
         }
 
         .offer-summary {
             margin: 9px 0 0;
             color: var(--muted);
-            font-size: 14px;
+            font-size: 13.5px;
         }
 
         .offer-list {
-            margin: 12px 0 0;
-            padding-left: 18px;
+            margin: 10px 0 0;
+            padding-left: 17px;
             color: var(--text);
-            font-size: 13.8px;
+            font-size: 13px;
         }
 
-        .offer-list li {
-            margin-bottom: 5px;
-        }
+        .offer-list li { margin-bottom: 4px; }
 
         .offer-footer {
             display: flex;
@@ -840,164 +893,154 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             border-top: 1px solid var(--bg);
         }
 
-        /* Featured single card (Foreign payments) */
-        .featured-box {
+        /* Insurance Calculator Widget Box (Pampadu slot + interactive preview) */
+        .widget-box {
             background: linear-gradient(135deg, #ffffff 0%, #f4f8ff 100%);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 24px;
+            padding: 20px 22px;
+            margin-bottom: 18px;
             box-shadow: var(--shadow);
-            display: grid;
-            grid-template-columns: 1.6fr 1fr;
-            gap: 22px;
-            align-items: center;
         }
 
-        .featured-aside {
+        .widget-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .widget-tab {
+            appearance: none;
+            border: 1px solid var(--border-strong);
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 18px;
+            color: var(--text);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .widget-tab.is-active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .widget-form {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr auto;
+            gap: 10px;
+            align-items: end;
+        }
+
+        .widget-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .widget-input {
+            width: 100%;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .widget-hint {
+            margin: 10px 0 0;
+            font-size: 12px;
+            color: var(--muted-light);
         }
 
         .service-chips {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin: 12px 0 14px;
+            margin: 0 0 14px;
         }
 
         .service-chip {
             font-size: 12px;
             color: var(--muted);
-            background: var(--surface-soft);
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 4px 9px;
         }
 
-        /* Guide section */
-        .guide-box {
+        /* Guide & Info */
+        .guide-box, .info-section {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 26px;
+            padding: 22px;
             box-shadow: var(--shadow);
+            margin: 28px 0;
         }
 
-        .guide-grid {
+        .guide-grid, .info-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 16px;
-            margin-top: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
         }
 
         .guide-item {
             background: var(--surface-soft);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 16px;
+            padding: 14px;
         }
 
-        .guide-item h3 {
-            margin: 0 0 6px;
-            font-size: 15.5px;
-        }
-
-        .guide-item p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 13.8px;
-        }
+        .guide-item h3, .info-block h3 { margin: 0 0 5px; font-size: 15px; }
+        .guide-item p, .info-block p { margin: 0; color: var(--muted); font-size: 13.5px; }
 
         .checklist-bar {
-            margin-top: 18px;
-            padding: 16px 18px;
+            margin-top: 16px;
+            padding: 14px 16px;
             background: #f8fafc;
             border-left: 3px solid var(--accent);
             border-radius: 0 10px 10px 0;
-            font-size: 13.8px;
+            font-size: 13.5px;
             color: var(--muted);
         }
-
-        .checklist-bar strong {
-            color: var(--text);
-        }
-
-        /* Info section */
-        .info-section {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 24px;
-            margin: 34px 0;
-        }
-
-        .info-section h2 {
-            margin: 0 0 14px;
-            font-size: 20px;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 18px;
-        }
-
-        .info-block h3 {
-            margin: 0 0 6px;
-            font-size: 15px;
-        }
-
-        .info-block p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 13.8px;
-        }
+        .checklist-bar strong { color: var(--text); }
 
         footer {
             border-top: 1px solid var(--border);
             background: var(--surface);
-            padding: 24px 0 34px;
+            padding: 22px 0 32px;
             color: var(--muted);
-            font-size: 13px;
+            font-size: 12.5px;
         }
+        footer p { margin: 0 0 8px; }
+        footer p:last-child { margin-bottom: 0; }
 
-        footer p {
-            margin: 0 0 8px;
-        }
-
-        footer p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Mobile responsive comparison table -> stacked cards */
         @media (max-width: 960px) {
-            .featured-box {
-                grid-template-columns: 1fr;
-            }
-            .compare-table thead {
-                display: none;
-            }
-            .compare-table,
-            .compare-table tbody,
-            .compare-table tr,
-            .compare-table td {
+            .cat-hub { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .widget-form { grid-template-columns: 1fr; }
+            .compare-table thead { display: none; }
+            .compare-table, .compare-table tbody, .compare-table tr, .compare-table td {
                 display: block;
                 width: 100%;
             }
             .compare-table tbody tr {
-                padding: 14px 16px;
+                padding: 14px 15px;
                 border-bottom: 2px solid var(--bg);
             }
-            .compare-table td {
-                padding: 6px 0;
-                border: none;
-            }
+            .compare-table td { padding: 5px 0; border: none; }
             .compare-table td[data-label]::before {
                 content: attr(data-label);
                 display: block;
-                font-size: 11px;
+                font-size: 10.5px;
                 font-weight: 700;
                 text-transform: uppercase;
                 letter-spacing: 0.03em;
@@ -1005,19 +1048,19 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
                 margin-bottom: 2px;
             }
             .action-cell {
-                margin-top: 10px;
-                padding-top: 10px !important;
+                margin-top: 9px;
+                padding-top: 9px !important;
                 border-top: 1px solid var(--border) !important;
             }
         }
 
         @media (max-width: 640px) {
-            .hero-box {
-                padding: 20px 18px;
-            }
-            .top-nav {
-                display: none;
-            }
+            .header-row { flex-wrap: wrap; }
+            .geo-badge { display: none; }
+            .top-nav { width: 100%; padding-top: 4px; }
+            .hero-box { padding: 16px; }
+            .offers-grid { grid-template-columns: 1fr; }
+            .metric-row { grid-template-columns: 1fr; }
         }
     </style>
 
@@ -1048,51 +1091,47 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
                 <a class="brand" href="/"><?= e($brandName) ?></a>
             </div>
             <nav class="top-nav" aria-label="Разделы каталога">
-                <a href="#compare-cards">Сравнение карт</a>
-                <a href="#brokers-deposits">Брокеры и вклады</a>
+                <a href="#compare-cards">Дебетовые</a>
+                <a href="#credit-cards">Кредитные</a>
+                <a href="#deposits">Вклады</a>
+                <a href="#brokers">Брокеры и ИИС-3</a>
+                <a href="#business">РКО для ИП</a>
                 <a href="#insurance">Страхование</a>
-                <a href="#foreign">Зарубежные оплаты</a>
+                <a href="#foreign">Зарубежные</a>
                 <a href="#courses">Обучение</a>
-                <a href="#how-to-choose">Как выбрать</a>
             </nav>
-            <span class="geo-badge">Россия · обновлено <?= e($updatedAt) ?></span>
+            <span class="geo-badge">РФ · <?= e($updatedAt) ?></span>
         </div>
     </header>
 
     <main class="container">
         <section class="hero">
             <div class="hero-box">
-                <span class="hero-eyebrow">Справочный каталог финансовых сервисов РФ</span>
-                <h1>Дебетовые карты, вклады, брокеры и страхование для жителей России</h1>
-                <p>Сравните дебетовые карты российских банков по обслуживанию, кэшбэку и накопительным счетам в одной таблице, подберите вклад, брокерский счёт, онлайн-страховку, карту для зарубежных подписок или обучение финансам.</p>
-
-                <div class="hero-stats">
-                    <div class="stat-pill">
-                        <strong><?= count($compareCards) ?> дебетовых карт</strong>
-                        <span>В единой таблице сравнения</span>
-                    </div>
-                    <div class="stat-pill">
-                        <strong><?= count($visibleOffers) ?> проверенных сервисов</strong>
-                        <span>Карты, брокеры, страхование, обучение</span>
-                    </div>
-                    <div class="stat-pill">
-                        <strong>0 ₽ обслуживание</strong>
-                        <span>У базовых тарифов карт из списка</span>
-                    </div>
-                    <div class="stat-pill">
-                        <strong>Прямые переходы</strong>
-                        <span>Оформление только на сайте провайдера</span>
-                    </div>
+                <div class="hero-top">
+                    <h1>Финансовые и инвестиционные сервисы для жителей России</h1>
                 </div>
+                <p class="hero-lead">Сравнивайте дебетовые и кредитные карты, вклады с АСВ, брокеров и ИИС-3, РКО для бизнеса, онлайн-страхование и зарубежные карты в одном каталоге — оформление напрямую на сайте провайдера.</p>
 
                 <div class="cat-hub" aria-label="Быстрый переход по разделам">
                     <a class="cat-tile" href="#compare-cards">
-                        <div><strong>Дебетовые карты</strong><span>Кэшбэк и накопительные</span></div>
+                        <div><strong>Дебетовые карты</strong><span>Кэшбэк и 0 ₽</span></div>
                         <span class="cat-count"><?= count($compareCards) ?></span>
                     </a>
-                    <a class="cat-tile" href="#brokers-deposits">
-                        <div><strong>Брокеры и вклады</strong><span>ИИС, АСВ, трекер</span></div>
-                        <span class="cat-count"><?= count($byCategory['brokers-deposits']) ?></span>
+                    <a class="cat-tile" href="#credit-cards">
+                        <div><strong>Кредитные карты</strong><span>До 120 дней без %</span></div>
+                        <span class="cat-count"><?= count($byCategory['credit-cards']) ?></span>
+                    </a>
+                    <a class="cat-tile" href="#deposits">
+                        <div><strong>Вклады АСВ</strong><span>Финуслуги и банки</span></div>
+                        <span class="cat-count"><?= count($byCategory['deposits']) ?></span>
+                    </a>
+                    <a class="cat-tile" href="#brokers">
+                        <div><strong>Брокеры и ИИС-3</strong><span>Счета и трекер</span></div>
+                        <span class="cat-count"><?= count($byCategory['brokers']) ?></span>
+                    </a>
+                    <a class="cat-tile" href="#business">
+                        <div><strong>РКО для ИП/ООО</strong><span>Счета и бухгалтерия</span></div>
+                        <span class="cat-count"><?= count($byCategory['business']) ?></span>
                     </a>
                     <a class="cat-tile" href="#insurance">
                         <div><strong>Страхование</strong><span>ОСАГО, ипотека, ВЗР</span></div>
@@ -1103,14 +1142,14 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
                         <span class="cat-count"><?= count($byCategory['foreign']) ?></span>
                     </a>
                     <a class="cat-tile" href="#courses">
-                        <div><strong>Обучение</strong><span>Финансы, аналитика, ИИ</span></div>
+                        <div><strong>Обучение</strong><span>Финансы и аналитика</span></div>
                         <span class="cat-count"><?= count($byCategory['courses']) ?></span>
                     </a>
                 </div>
 
-                <div class="disclaimer-top" role="note">
-                    <strong>Отказ от ответственности:</strong> материалы на странице носят справочный характер и не являются индивидуальной инвестиционной рекомендацией (не ИИР). Редакция не оказывает услуги инвестиционного консультирования и не имеет лицензии инвестиционного советника ЦБ РФ. Условия банков меняются — перед оформлением сверяйте тариф на официальной странице.
-                </div>
+                <p class="disclaimer-inline" role="note">
+                    Справочный каталог (не является индивидуальной инвестиционной рекомендацией / не ИИР). Условия банков, ПСК и ставки уточняйте на официальном сайте провайдера до оформления.
+                </p>
             </div>
         </section>
 
@@ -1120,7 +1159,7 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             <div class="section-head">
                 <div>
                     <h2 id="compare-title">Сравнение дебетовых карт банков РФ</h2>
-                    <p>Отфильтруйте карты под свою задачу — кэшбэк рублями, накопительный счёт или покупки в экосистеме — и сравните ключевые параметры в одной таблице.</p>
+                    <p>Отфильтруйте карты под задачу — кэшбэк рублями, накопительный счёт или маркетплейсы. Подробные условия раскрываются внутри строки.</p>
                 </div>
             </div>
 
@@ -1130,7 +1169,7 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
                     <button type="button" class="filter-btn" data-compare-filter="cashback" aria-pressed="false">Для кэшбэка</button>
                     <button type="button" class="filter-btn" data-compare-filter="savings" aria-pressed="false">Накопительный счёт / остаток</button>
                     <button type="button" class="filter-btn" data-compare-filter="ecosystem" aria-pressed="false">Экосистемы и Ozon</button>
-                    <button type="button" class="filter-btn" data-compare-filter="free" aria-pressed="false">Бесплатное обслуживание</button>
+                    <button type="button" class="filter-btn" data-compare-filter="free" aria-pressed="false">0 ₽ обслуживание</button>
                 </div>
 
                 <label class="sort-wrap">
@@ -1145,7 +1184,7 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
 
             <div class="compare-meta-bar">
                 <div>Показано: <span class="compare-count" id="compare-count"><?= count($compareCards) ?> из <?= count($compareCards) ?></span> карт</div>
-                <div>Нажмите на фильтр выше, чтобы сузить таблицу под вашу задачу</div>
+                <div>Все переходы ведут напрямую на официальные страницы банков</div>
             </div>
 
             <div class="compare-wrap">
@@ -1154,10 +1193,9 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
                         <tr>
                             <th>Банк / Карта</th>
                             <th>Обслуживание</th>
-                            <th>Кэшбэк (главные категории)</th>
-                            <th>Доход на остаток / накопительный счёт</th>
-                            <th>Переводы СБП / снятие</th>
-                            <th>Кому подходит</th>
+                            <th>Кэшбэк</th>
+                            <th>Доход на остаток</th>
+                            <th>СБП и снятие</th>
                             <th>Переход</th>
                         </tr>
                     </thead>
@@ -1169,11 +1207,10 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
                             $cbRank = (int)($cmp['cashback_rank'] ?? 50);
                             $savRank = (int)($cmp['savings_rank'] ?? 50);
                             $partnerUrl = buildPartnerUrl($card, $domain, $utm, 'compare_table');
-                            $avatar = bankAvatar((string)$card['slug']);
-                            $isTopPick = $idx < 2;
+                            $avatar = bankAvatar((string)$card['slug'], (string)($card['bank'] ?? ''));
+                            $pickLabel = trim((string)($card['pick_label'] ?? ''));
                             ?>
                             <tr
-                                class="<?= $isTopPick ? 'is-top-pick' : '' ?>"
                                 data-tags="<?= e($tags) ?>"
                                 data-default-order="<?= $idx ?>"
                                 data-cashback-rank="<?= $cbRank ?>"
@@ -1189,28 +1226,41 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
                                                 <?php if (!empty($card['badge'])): ?>
                                                     <span class="mini-badge"><?= e((string)$card['badge']) ?></span>
                                                 <?php endif; ?>
-                                                <?php if ($isTopPick): ?>
-                                                    <span class="pick-pill">Популярно</span>
+                                                <?php if ($pickLabel !== ''): ?>
+                                                    <span class="pick-pill"><?= e($pickLabel) ?></span>
                                                 <?php endif; ?>
                                             </div>
                                         </div>
                                     </div>
+                                    <?php if (!empty($card['highlights']) && is_array($card['highlights'])): ?>
+                                        <details class="row-details">
+                                            <summary>Условия подробнее ▾</summary>
+                                            <ul>
+                                                <?php foreach ($card['highlights'] as $hl): ?>
+                                                    <li><?= e((string)$hl) ?></li>
+                                                <?php endforeach; ?>
+                                            </ul>
+                                        </details>
+                                    <?php endif; ?>
                                 </td>
                                 <td data-label="Обслуживание">
                                     <span class="free-pill">0 ₽</span>
                                     <div><?= e((string)($cmp['maintenance'] ?? '')) ?></div>
                                 </td>
-                                <td data-label="Кэшбэк (главные категории)">
+                                <td data-label="Кэшбэк">
+                                    <?php if (!empty($cmp['cashback_key'])): ?>
+                                        <span class="cell-key"><?= e((string)$cmp['cashback_key']) ?></span>
+                                    <?php endif; ?>
                                     <?= e((string)($cmp['cashback'] ?? '')) ?>
                                 </td>
-                                <td data-label="Доход на остаток / накопительный счёт">
+                                <td data-label="Доход на остаток">
+                                    <?php if (!empty($cmp['savings_key'])): ?>
+                                        <span class="cell-key"><?= e((string)$cmp['savings_key']) ?></span>
+                                    <?php endif; ?>
                                     <?= e((string)($cmp['savings'] ?? '')) ?>
                                 </td>
-                                <td data-label="Переводы СБП / снятие">
+                                <td data-label="СБП и снятие">
                                     <?= e((string)($cmp['sbp_atm'] ?? '')) ?>
-                                </td>
-                                <td data-label="Кому подходит">
-                                    <?= e((string)($cmp['best_for'] ?? '')) ?>
                                 </td>
                                 <td class="action-cell">
                                     <a
@@ -1231,254 +1281,189 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
                     </tbody>
                 </table>
                 <div class="table-note">
-                    Сведения в таблице приведены для ориентира на <?= e($updatedAt) ?>. Точные лимиты кэшбэка, приветственные ставки по накопительным счетам и комиссии за уведомления уточняйте в тарифе на сайте банка.
+                    Сведения приведены для ориентира на <?= e($updatedAt) ?>. Точные лимиты кэшбэка, приветственные ставки и комиссии за SMS-уведомления проверяйте в тарифе на сайте банка.
                 </div>
             </div>
 
-            <?php if (count($upcomingByCat['cards']) > 0): ?>
+            <?php if (count($upcomingCards) > 0): ?>
                 <div class="upcoming-strip">
                     <strong>Скоро добавим в сравнение:</strong>
-                    <?php foreach ($upcomingByCat['cards'] as $u): ?>
+                    <?php foreach ($upcomingCards as $u): ?>
                         <span class="upcoming-tag"><?= e((string)$u['name']) ?></span>
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
         </section>
+        <?php endif; ?>
 
-        <!-- ПОДРОБНЫЕ КАРТОЧКИ ДЕБЕТОВЫХ КАРТ -->
-        <section class="section" id="cards" aria-labelledby="cards-grid-title">
+        <?php if (count($byCategory['credit-cards']) > 0): ?>
+        <!-- СЕКЦИЯ 2: КРЕДИТНЫЕ КАРТЫ С ЛЬГОТНЫМ ПЕРИОДОМ -->
+        <section class="section" id="credit-cards" aria-labelledby="credit-title">
             <div class="section-head">
                 <div>
-                    <h2 id="cards-grid-title">Подробно о каждой дебетовой карте</h2>
-                    <p>Короткие карточки с главными особенностями, если удобнее смотреть условия по очереди.</p>
+                    <h2 id="credit-title">Кредитные карты с льготным периодом</h2>
+                    <p>Карты с беспроцентным периодом от 55 до 120 дней на покупки. Оценивайте финансовые возможности и риски; полную стоимость кредита (ПСК) уточняйте в тарифе банка.</p>
                 </div>
             </div>
             <div class="offers-grid">
-                <?php foreach ($byCategory['cards'] as $offer): ?>
-                    <?php $partnerUrl = buildPartnerUrl($offer, $domain, $utm, 'cards_grid'); ?>
-                    <article class="offer-card">
-                        <div>
-                            <div class="offer-head">
-                                <div>
-                                    <?php if (!empty($offer['bank'])): ?>
-                                        <div class="offer-bank"><?= e((string)$offer['bank']) ?></div>
-                                    <?php endif; ?>
-                                    <h3 class="offer-title"><?= e((string)$offer['name']) ?></h3>
-                                </div>
-                                <?php if (!empty($offer['badge'])): ?>
-                                    <span class="offer-badge"><?= e((string)$offer['badge']) ?></span>
-                                <?php endif; ?>
+                <?php foreach ($byCategory['credit-cards'] as $offer): ?>
+                    <?php renderOfferCard($offer, $domain, $utm, $strictLive, 'credit_cards', 'Узнать лимит'); ?>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <?php if (count($byCategory['deposits']) > 0): ?>
+        <!-- СЕКЦИЯ 3: ВКЛАДЫ И НАКОПИТЕЛЬНЫЕ СЧЕТА -->
+        <section class="section" id="deposits" aria-labelledby="deposits-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="deposits-title">Вклады с защитой АСВ</h2>
+                    <p>Маркетплейс вкладов Московской биржи (Финуслуги) и срочные рублёвые вклады крупных банков со страхованием средств в АСВ.</p>
+                </div>
+            </div>
+            <div class="offers-grid">
+                <?php foreach ($byCategory['deposits'] as $offer): ?>
+                    <?php renderOfferCard($offer, $domain, $utm, $strictLive, 'deposits', 'Смотреть ставки'); ?>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <?php if (count($byCategory['brokers']) > 0): ?>
+        <!-- СЕКЦИЯ 4: БРОКЕРЫ, ИИС-3 И УЧЁТ ПОРТФЕЛЯ -->
+        <section class="section" id="brokers" aria-labelledby="brokers-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="brokers-title">Брокеры, ИИС-3 и учёт портфеля</h2>
+                    <p>Российские брокеры с онлайн-открытием брокерского счёта и ИИС-3, плюс независимый трекер купонов и дивидендов.</p>
+                </div>
+            </div>
+            <div class="offers-grid">
+                <?php foreach ($byCategory['brokers'] as $offer): ?>
+                    <?php renderOfferCard($offer, $domain, $utm, $strictLive, 'brokers', 'Открыть счёт'); ?>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <?php if (count($byCategory['business']) > 0): ?>
+        <!-- СЕКЦИЯ 5: РКО И СЕРВИСЫ ДЛЯ ИП / ООО -->
+        <section class="section" id="business" aria-labelledby="business-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="business-title">РКО и онлайн-бухгалтерия для ИП и ООО</h2>
+                    <p>Расчётные счета с тарифами от 0 ₽/мес, бесплатная регистрация бизнеса и онлайн-сервисы сдачи отчётности для предпринимателей.</p>
+                </div>
+            </div>
+            <div class="offers-grid">
+                <?php foreach ($byCategory['business'] as $offer): ?>
+                    <?php renderOfferCard($offer, $domain, $utm, $strictLive, 'business_rko', 'Открыть счёт'); ?>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <?php if (count($byCategory['insurance']) > 0): ?>
+        <!-- СЕКЦИЯ 6: СТРАХОВАНИЕ (ВИДЖЕТ-КАЛЬКУЛЯТОР ОСАГО/ИПОТЕКА + СТРАХОВЩИКИ) -->
+        <section class="section" id="insurance" aria-labelledby="insurance-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="insurance-title">Страхование: калькулятор ОСАГО, ипотека и ВЗР</h2>
+                    <p>Онлайн-расчёт и сравнение цен сразу у нескольких российских страховщиков с мгновенной отправкой электронного полиса на почту.</p>
+                </div>
+            </div>
+
+            <div class="widget-box" id="pampadu-widget-slot">
+                <div class="widget-tabs" role="tablist" aria-label="Тип расчёта полиса">
+                    <button type="button" class="widget-tab is-active" data-ins-tab="osago" aria-selected="true">Калькулятор ОСАГО (по госномеру)</button>
+                    <button type="button" class="widget-tab" data-ins-tab="mortgage" aria-selected="false">Ипотечное страхование</button>
+                </div>
+
+                <?php if ($pampaduOsagoUrl !== ''): ?>
+                    <div data-ins-panel="osago">
+                        <iframe src="<?= e($pampaduOsagoUrl) ?>" title="Калькулятор ОСАГО" style="width:100%; min-height:520px; border:0; border-radius:12px;"></iframe>
+                    </div>
+                <?php else: ?>
+                    <div data-ins-panel="osago">
+                        <div class="widget-form">
+                            <div class="widget-field">
+                                <label for="osago-plate">Госномер автомобиля (например, А123ВС77)</label>
+                                <input id="osago-plate" class="widget-input" type="text" placeholder="А 123 ВС 77" maxlength="12">
                             </div>
-                            <p class="offer-summary"><?= e((string)$offer['summary']) ?></p>
-                            <?php if (!empty($offer['highlights']) && is_array($offer['highlights'])): ?>
-                                <ul class="offer-list">
-                                    <?php foreach ($offer['highlights'] as $item): ?>
-                                        <li><?= e((string)$item) ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            <?php endif; ?>
+                            <div class="widget-field">
+                                <label for="osago-city">Город регистрации собственника</label>
+                                <input id="osago-city" class="widget-input" type="text" placeholder="Москва, Санкт-Петербург...">
+                            </div>
+                            <a class="cta-btn" href="#insurance-cards" data-widget-jump="osago">Сравнить цены в СК ↓</a>
                         </div>
-                        <div class="offer-footer">
-                            <a
-                                class="cta-btn"
-                                href="<?= e($partnerUrl) ?>"
-                                target="_blank"
-                                rel="nofollow sponsored noopener noreferrer"
-                                data-offer-click="1"
-                                data-offer-slug="<?= e((string)$offer['slug']) ?>"
-                                data-offer-category="cards"
-                            >
-                                <?= e((string)($offer['cta_label'] ?? 'Перейти на сайт')) ?>
-                            </a>
-                            <div class="ad-mark"><?= e(formatAdMark($offer, $strictLive)) ?></div>
+                        <p class="widget-hint">После подключения виджета Pampadu в <code>offers.php</code> (<code>pampadu_osago_widget_url</code>) здесь автоматически откроется встроенный мультирасчёт ОСАГО по 15+ страховым компаниям.</p>
+                    </div>
+                <?php endif; ?>
+
+                <?php if ($pampaduMortgageUrl !== ''): ?>
+                    <div data-ins-panel="mortgage" hidden>
+                        <iframe src="<?= e($pampaduMortgageUrl) ?>" title="Калькулятор ипотечного страхования" style="width:100%; min-height:520px; border:0; border-radius:12px;"></iframe>
+                    </div>
+                <?php else: ?>
+                    <div data-ins-panel="mortgage" hidden>
+                        <div class="widget-form">
+                            <div class="widget-field">
+                                <label for="mort-bank">Банк ипотеки</label>
+                                <select id="mort-bank" class="widget-input">
+                                    <option>Сбербанк</option>
+                                    <option>ВТБ</option>
+                                    <option>Альфа-Банк</option>
+                                    <option>Газпромбанк</option>
+                                    <option>Дом.РФ / другой банк</option>
+                                </select>
+                            </div>
+                            <div class="widget-field">
+                                <label for="mort-sum">Остаток долга, ₽</label>
+                                <input id="mort-sum" class="widget-input" type="text" placeholder="3 500 000">
+                            </div>
+                            <a class="cta-btn" href="#insurance-cards" data-widget-jump="mortgage">Подобрать полис ↓</a>
                         </div>
-                    </article>
+                        <p class="widget-hint">После подключения виджета Pampadu (<code>pampadu_mortgage_widget_url</code>) здесь откроется онлайн-калькулятор аккредитованных банком полисов.</p>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <div class="offers-grid" id="insurance-cards">
+                <?php foreach ($byCategory['insurance'] as $offer): ?>
+                    <?php renderOfferCard($offer, $domain, $utm, $strictLive, 'insurance', 'Рассчитать полис'); ?>
                 <?php endforeach; ?>
             </div>
         </section>
         <?php endif; ?>
 
         <?php if (count($byCategory['foreign']) > 0): ?>
-        <!-- СЕКЦИЯ 2: ЗАРУБЕЖНЫЕ ПЛАТЕЖИ И ПОДПИСКИ -->
+        <!-- СЕКЦИЯ 7: ЗАРУБЕЖНЫЕ ПЛАТЕЖИ И ПОДПИСКИ -->
         <section class="section" id="foreign" aria-labelledby="foreign-title">
             <div class="section-head">
                 <div>
                     <h2 id="foreign-title">Зарубежные платежи и оплата подписок</h2>
-                    <p>Виртуальные карты для оплаты иностранных сервисов, облаков, курсов и бронирований, где не проходят карты российских банков.</p>
+                    <p>Сравните варианты оплаты иностранных сервисов, облаков, авиабилетов и бронирований, где не проходят карты российских банков.</p>
                 </div>
             </div>
-            <?php foreach ($byCategory['foreign'] as $offer): ?>
-                <?php $partnerUrl = buildPartnerUrl($offer, $domain, $utm, 'foreign_block'); ?>
-                <article class="featured-box">
-                    <div>
-                        <div class="offer-head">
-                            <div>
-                                <div class="offer-bank"><?= e((string)($offer['bank'] ?? 'Зарубежные карты')) ?></div>
-                                <h3 class="offer-title"><?= e((string)$offer['name']) ?></h3>
-                            </div>
-                            <?php if (!empty($offer['badge'])): ?>
-                                <span class="offer-badge"><?= e((string)$offer['badge']) ?></span>
-                            <?php endif; ?>
-                        </div>
-                        <p class="offer-summary"><?= e((string)$offer['summary']) ?></p>
-                        <div class="service-chips" aria-label="Примеры сервисов">
-                            <span class="service-chip">ChatGPT / OpenAI</span>
-                            <span class="service-chip">Figma</span>
-                            <span class="service-chip">Notion</span>
-                            <span class="service-chip">GitHub</span>
-                            <span class="service-chip">Coursera</span>
-                            <span class="service-chip">Отели и авиабилеты</span>
-                        </div>
-                        <?php if (!empty($offer['highlights']) && is_array($offer['highlights'])): ?>
-                            <ul class="offer-list">
-                                <?php foreach ($offer['highlights'] as $item): ?>
-                                    <li><?= e((string)$item) ?></li>
-                                <?php endforeach; ?>
-                            </ul>
-                        <?php endif; ?>
-                    </div>
-                    <div class="featured-aside">
-                        <div style="font-size: 13.5px; color: var(--muted); margin-bottom: 12px;">
-                            <strong style="color: var(--text); display: block; margin-bottom: 4px;">Перед выпуском проверьте:</strong>
-                            комиссию за выпуск, курс пополнения и список поддерживаемых сервисов под вашу задачу (подписки или поездки).
-                        </div>
-                        <a
-                            class="cta-btn"
-                            href="<?= e($partnerUrl) ?>"
-                            target="_blank"
-                            rel="nofollow sponsored noopener noreferrer"
-                            data-offer-click="1"
-                            data-offer-slug="<?= e((string)$offer['slug']) ?>"
-                            data-offer-category="foreign"
-                        >
-                            <?= e((string)($offer['cta_label'] ?? 'Перейти на сайт')) ?>
-                        </a>
-                        <div class="ad-mark"><?= e(formatAdMark($offer, $strictLive)) ?></div>
-                    </div>
-                </article>
-            <?php endforeach; ?>
-        </section>
-        <?php endif; ?>
-
-        <?php if (count($byCategory['brokers-deposits']) > 0): ?>
-        <!-- СЕКЦИЯ 3: БРОКЕРЫ, ВКЛАДЫ И УЧЁТ ПОРТФЕЛЯ -->
-        <section class="section" id="brokers-deposits" aria-labelledby="brokers-title">
-            <div class="section-head">
-                <div>
-                    <h2 id="brokers-title">Брокеры, вклады и учёт портфеля</h2>
-                    <p>Инструменты для накоплений и инвестиций: от рублёвых вкладов со страхованием АСВ до брокерского счёта и трекера доходности.</p>
-                </div>
+            <div class="service-chips" aria-label="Примеры сервисов">
+                <span class="service-chip">ChatGPT / OpenAI</span>
+                <span class="service-chip">Figma</span>
+                <span class="service-chip">Notion</span>
+                <span class="service-chip">GitHub</span>
+                <span class="service-chip">Booking / Airbnb</span>
+                <span class="service-chip">Apple Pay / App Store</span>
             </div>
             <div class="offers-grid">
-                <?php foreach ($byCategory['brokers-deposits'] as $offer): ?>
-                    <?php $partnerUrl = buildPartnerUrl($offer, $domain, $utm, 'brokers_deposits'); ?>
-                    <article class="offer-card">
-                        <div>
-                            <div class="offer-head">
-                                <div>
-                                    <?php if (!empty($offer['bank'])): ?>
-                                        <div class="offer-bank"><?= e((string)$offer['bank']) ?></div>
-                                    <?php endif; ?>
-                                    <h3 class="offer-title"><?= e((string)$offer['name']) ?></h3>
-                                </div>
-                                <?php if (!empty($offer['badge'])): ?>
-                                    <span class="offer-badge"><?= e((string)$offer['badge']) ?></span>
-                                <?php endif; ?>
-                            </div>
-                            <p class="offer-summary"><?= e((string)$offer['summary']) ?></p>
-                            <?php if (!empty($offer['highlights']) && is_array($offer['highlights'])): ?>
-                                <ul class="offer-list">
-                                    <?php foreach ($offer['highlights'] as $item): ?>
-                                        <li><?= e((string)$item) ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            <?php endif; ?>
-                        </div>
-                        <div class="offer-footer">
-                            <a
-                                class="cta-btn"
-                                href="<?= e($partnerUrl) ?>"
-                                target="_blank"
-                                rel="nofollow sponsored noopener noreferrer"
-                                data-offer-click="1"
-                                data-offer-slug="<?= e((string)$offer['slug']) ?>"
-                                data-offer-category="brokers-deposits"
-                            >
-                                <?= e((string)($offer['cta_label'] ?? 'Перейти на сайт')) ?>
-                            </a>
-                            <div class="ad-mark"><?= e(formatAdMark($offer, $strictLive)) ?></div>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-
-            <?php if (count($upcomingByCat['brokers-deposits']) > 0): ?>
-                <div class="upcoming-strip">
-                    <strong>Скоро в этом разделе:</strong>
-                    <?php foreach ($upcomingByCat['brokers-deposits'] as $u): ?>
-                        <span class="upcoming-tag"><?= e((string)$u['name']) ?></span>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
-        </section>
-        <?php endif; ?>
-
-        <?php if (count($byCategory['insurance']) > 0): ?>
-        <!-- СЕКЦИЯ 3.5: СТРАХОВАНИЕ (ОСАГО, ИПОТЕКА, ВЗР, КВАРТИРА) -->
-        <section class="section" id="insurance" aria-labelledby="insurance-title">
-            <div class="section-head">
-                <div>
-                    <h2 id="insurance-title">Страхование: ОСАГО, ипотека, ВЗР и жильё</h2>
-                    <p>Онлайн-расчёт и оформление электронных полисов у крупных российских страховщиков без визита в офис.</p>
-                </div>
-            </div>
-            <div class="offers-grid">
-                <?php foreach ($byCategory['insurance'] as $offer): ?>
-                    <?php $partnerUrl = buildPartnerUrl($offer, $domain, $utm, 'insurance'); ?>
-                    <article class="offer-card">
-                        <div>
-                            <div class="offer-head">
-                                <div>
-                                    <?php if (!empty($offer['bank'])): ?>
-                                        <div class="offer-bank"><?= e((string)$offer['bank']) ?></div>
-                                    <?php endif; ?>
-                                    <h3 class="offer-title"><?= e((string)$offer['name']) ?></h3>
-                                </div>
-                                <?php if (!empty($offer['badge'])): ?>
-                                    <span class="offer-badge"><?= e((string)$offer['badge']) ?></span>
-                                <?php endif; ?>
-                            </div>
-                            <p class="offer-summary"><?= e((string)$offer['summary']) ?></p>
-                            <?php if (!empty($offer['highlights']) && is_array($offer['highlights'])): ?>
-                                <ul class="offer-list">
-                                    <?php foreach ($offer['highlights'] as $item): ?>
-                                        <li><?= e((string)$item) ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            <?php endif; ?>
-                        </div>
-                        <div class="offer-footer">
-                            <a
-                                class="cta-btn"
-                                href="<?= e($partnerUrl) ?>"
-                                target="_blank"
-                                rel="nofollow sponsored noopener noreferrer"
-                                data-offer-click="1"
-                                data-offer-slug="<?= e((string)$offer['slug']) ?>"
-                                data-offer-category="insurance"
-                            >
-                                <?= e((string)($offer['cta_label'] ?? 'Рассчитать полис')) ?>
-                            </a>
-                            <div class="ad-mark"><?= e(formatAdMark($offer, $strictLive)) ?></div>
-                        </div>
-                    </article>
+                <?php foreach ($byCategory['foreign'] as $offer): ?>
+                    <?php renderOfferCard($offer, $domain, $utm, $strictLive, 'foreign', 'Выбрать карту'); ?>
                 <?php endforeach; ?>
             </div>
         </section>
         <?php endif; ?>
 
         <?php if (count($byCategory['courses']) > 0): ?>
-        <!-- СЕКЦИЯ 4: ОБУЧЕНИЕ ИНВЕСТИЦИЯМ, ФИНАНСАМ И РОСТУ ДОХОДА -->
+        <!-- СЕКЦИЯ 8: ОБУЧЕНИЕ ИНВЕСТИЦИЯМ, ФИНАНСАМ И РОСТУ ДОХОДА -->
         <section class="section" id="courses" aria-labelledby="courses-title">
             <div class="section-head">
                 <div>
@@ -1488,96 +1473,55 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             </div>
             <div class="offers-grid">
                 <?php foreach ($byCategory['courses'] as $offer): ?>
-                    <?php $partnerUrl = buildPartnerUrl($offer, $domain, $utm, 'courses'); ?>
-                    <article class="offer-card">
-                        <div>
-                            <div class="offer-head">
-                                <div>
-                                    <?php if (!empty($offer['bank'])): ?>
-                                        <div class="offer-bank"><?= e((string)$offer['bank']) ?></div>
-                                    <?php endif; ?>
-                                    <h3 class="offer-title"><?= e((string)$offer['name']) ?></h3>
-                                </div>
-                                <?php if (!empty($offer['badge'])): ?>
-                                    <span class="offer-badge"><?= e((string)$offer['badge']) ?></span>
-                                <?php endif; ?>
-                            </div>
-                            <p class="offer-summary"><?= e((string)$offer['summary']) ?></p>
-                            <?php if (!empty($offer['highlights']) && is_array($offer['highlights'])): ?>
-                                <ul class="offer-list">
-                                    <?php foreach ($offer['highlights'] as $item): ?>
-                                        <li><?= e((string)$item) ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            <?php endif; ?>
-                        </div>
-                        <div class="offer-footer">
-                            <a
-                                class="cta-btn"
-                                href="<?= e($partnerUrl) ?>"
-                                target="_blank"
-                                rel="nofollow sponsored noopener noreferrer"
-                                data-offer-click="1"
-                                data-offer-slug="<?= e((string)$offer['slug']) ?>"
-                                data-offer-category="courses"
-                            >
-                                <?= e((string)($offer['cta_label'] ?? 'Смотреть программу')) ?>
-                            </a>
-                            <div class="ad-mark"><?= e(formatAdMark($offer, $strictLive)) ?></div>
-                        </div>
-                    </article>
+                    <?php renderOfferCard($offer, $domain, $utm, $strictLive, 'courses', 'Смотреть программу'); ?>
                 <?php endforeach; ?>
             </div>
         </section>
         <?php endif; ?>
 
-        <!-- СЕКЦИЯ 5: ПРАКТИЧЕСКИЙ РАЗБОР -->
-        <section class="section" id="how-to-choose" aria-labelledby="guide-title">
-            <div class="guide-box">
-                <h2 id="guide-title" style="margin: 0 0 6px; font-size: 22px;">Как выбрать дебетовую карту под свою задачу</h2>
-                <p style="margin: 0; color: var(--muted); font-size: 14.5px; max-width: 780px;">
-                    У большинства крупных банков базовое обслуживание сейчас стоит 0 ₽, поэтому разница сводится к тому, как именно вы тратите деньги и где держите подушку безопасности.
-                </p>
-
-                <div class="guide-grid">
-                    <div class="guide-item">
-                        <h3>1. Повседневные покупки и кэшбэк</h3>
-                        <p>Смотрите, чем банк возвращает бонусы: рублями на счёт или баллами с ограничением на списание. Проверьте месячный потолок кэшбэка и выпадают ли у вас нужные категории (супермаркеты, аптеки, АЗС).</p>
-                    </div>
-                    <div class="guide-item">
-                        <h3>2. Свободный остаток и накопления</h3>
-                        <p>Повышенная ставка по накопительному счёту часто действует первые 2–3 месяца для новых клиентов, а процент на остаток по карте может требовать трат от 10 000 ₽ в месяц. Уточните ставку после окончания промо-периода.</p>
-                    </div>
-                    <div class="guide-item">
-                        <h3>3. Вторая карта под маркетплейсы</h3>
-                        <p>Если часто заказываете на Ozon или пользуетесь связью МТС, отдельная бесплатная карта окупается скидками на самой площадке — при этом основную зарплату можно держать в другом банке.</p>
-                    </div>
-                    <div class="guide-item">
-                        <h3>4. Зарубежные подписки и сервисы</h3>
-                        <p>Российские карты Мир не проходят на иностранных сайтах. Для ChatGPT, Figma, Notion и зарубежных бронирований удобнее завести отдельную виртуальную карту и пополнять её ровно под списание.</p>
-                    </div>
+        <!-- ПРАКТИЧЕСКИЙ РАЗБОР -->
+        <section class="guide-box" id="how-to-choose" aria-labelledby="guide-title">
+            <h2 id="guide-title" style="margin: 0 0 6px; font-size: 21px;">Как выбрать финансовый продукт под свою задачу</h2>
+            <p style="margin: 0; color: var(--muted); font-size: 14px; max-width: 780px;">
+                Базовые тарифы у большинства крупных банков сейчас бесплатные, поэтому разница сводится к сценарию использования: повседневные траты, подушка безопасности, инвестиции или бизнес.
+            </p>
+            <div class="guide-grid">
+                <div class="guide-item">
+                    <h3>1. Дебетовая карта + накопительный счёт</h3>
+                    <p>Сравнивайте не только процент кэшбэка, но и формат возврата (рубли или баллы), месячный потолок и ставку после промо-периода.</p>
                 </div>
-
-                <div class="checklist-bar">
-                    <strong>Три мелочи, которые стоит проверить в тарифе до заказа:</strong> платные SMS-уведомления (часто 59–99 ₽/мес, их можно отключить в приложении и оставить push), лимит бесплатного снятия в сторонних банкоматах и комиссию за неактивность, если планируете положить карту на полку.
+                <div class="guide-item">
+                    <h3>2. Кредитная карта с льготным периодом</h3>
+                    <p>Беспроцентный период работает только при своевременном внесении минимального платежа. Перед оформлением проверьте комиссии за переводы и ПСК.</p>
                 </div>
+                <div class="guide-item">
+                    <h3>3. Вклады АСВ и брокерский счёт / ИИС-3</h3>
+                    <p>Подушку безопасности удобнее держать на вкладах со страхованием АСВ (до 1,4 млн ₽ в одном банке), а долгосрочный капитал — распределять через ИИС-3.</p>
+                </div>
+                <div class="guide-item">
+                    <h3>4. РКО для ИП/ООО и бухгалтерия</h3>
+                    <p>На старте выбирайте тариф за 0 ₽/мес с бесплатной регистрацией ИП и встроенной бухгалтерией на УСН, а при росте оборота смотрите лимит вывода физлицам.</p>
+                </div>
+            </div>
+            <div class="checklist-bar">
+                <strong>Три мелочи, которые стоит проверить в тарифе до заказа:</strong> платные SMS-уведомления (часто 59–99 ₽/мес, можно отключить и оставить push), лимит бесплатного снятия в сторонних банкоматах и комиссию за неактивность.
             </div>
         </section>
 
         <section class="info-section" aria-labelledby="how-to-use-title">
-            <h2 id="how-to-use-title">Как устроен каталог</h2>
+            <h2 id="how-to-use-title" style="margin: 0 0 12px; font-size: 19px;">Как устроен каталог</h2>
             <div class="info-grid">
                 <div class="info-block">
                     <h3>Прямые переходы к провайдерам</h3>
-                    <p>Мы не собираем паспортные данные и не оформляем заявки на своей стороне. Каждая кнопка ведёт на официальную страницу банка, брокера или школы.</p>
+                    <p>Мы не собираем паспортные данные и не оформляем заявки на своей стороне. Каждая кнопка ведёт на официальную страницу банка, брокера, страховщика или школы.</p>
                 </div>
                 <div class="info-block">
                     <h3>Сверка условий перед подписанием</h3>
-                    <p>Банки и брокеры регулярно меняют ставки по вкладам, категории кэшбэка и комиссии. Перед подписанием договора проверяйте актуальные документы на сайте организации.</p>
+                    <p>Банки и брокеры регулярно меняют ставки, ПСК, категории кэшбэка и комиссии. Перед подписанием договора проверяйте актуальные документы на сайте организации.</p>
                 </div>
                 <div class="info-block">
                     <h3>Партнёрское раскрытие</h3>
-                    <p>На странице размещены партнёрские ссылки с маркировкой рекламы по закону РФ. Переход по ссылке не увеличивает стоимость обслуживания или обучения для клиента.</p>
+                    <p>На странице размещены партнёрские ссылки с маркировкой рекламы по закону РФ. Переход по ссылке не увеличивает стоимость обслуживания, полиса или обучения.</p>
                 </div>
             </div>
         </section>
@@ -1585,8 +1529,8 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
 
     <footer>
         <div class="container">
-            <p><strong>Правовая информация:</strong> сайт <?= e($domain) ?> предоставляет справочную информацию о банковских, инвестиционных и образовательных продуктах. Материалы не являются индивидуальной инвестиционной рекомендацией (не ИИР), публичной офертой или гарантией доходности.</p>
-            <p>Операции с финансовыми инструментами связаны с риском частичной или полной потери вложенных средств. Прошлая доходность не определяет будущие результаты.</p>
+            <p><strong>Правовая информация:</strong> сайт <?= e($domain) ?> предоставляет справочную информацию о банковских, инвестиционных, страховых и образовательных продуктах. Материалы не являются индивидуальной инвестиционной рекомендацией (не ИИР), публичной офертой или гарантией доходности.</p>
+            <p>Операции с финансовыми инструментами связаны с риском частичной или полной потери вложенных средств. Оценивайте свои финансовые возможности и риски при оформлении кредитных продуктов.</p>
             <p>&copy; <?= date('Y') ?> <?= e($brandName) ?>. Все права на товарные знаки принадлежат их правообладателям.</p>
         </div>
     </footer>
@@ -1596,13 +1540,15 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
             var METRIKA_ID = <?= $metrikaId ?>;
             var METRIKA_GOAL = <?= json_encode($metrikaGoal, JSON_UNESCAPED_UNICODE) ?>;
 
-            // Фильтрация и сортировка таблицы сравнения дебетовых карт
+            // Фильтрация и сортировка таблицы дебетовых карт
             var filterButtons = document.querySelectorAll('[data-compare-filter]');
             var sortSelect = document.getElementById('compare-sort');
             var tbody = document.getElementById('compare-tbody');
+            var countEl = document.getElementById('compare-count');
 
             if (tbody) {
                 var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+                var totalRows = rows.length;
 
                 filterButtons.forEach(function (btn) {
                     btn.addEventListener('click', function () {
@@ -1618,11 +1564,10 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
                             var tags = (row.getAttribute('data-tags') || '').split(',');
                             var show = (selected === 'all' || tags.indexOf(selected) !== -1);
                             row.hidden = !show;
-                            if (show) { visibleCount += 1; }
+                            if (show) { visibleCount++; }
                         });
-                        var countEl = document.getElementById('compare-count');
                         if (countEl) {
-                            countEl.textContent = visibleCount + ' из ' + rows.length;
+                            countEl.textContent = visibleCount + ' из ' + totalRows;
                         }
                     });
                 });
@@ -1630,49 +1575,49 @@ $updatedAt = (string)($site['updated_at'] ?? '07.12.2026');
                 if (sortSelect) {
                     sortSelect.addEventListener('change', function () {
                         var mode = sortSelect.value;
-                        var sorted = rows.slice().sort(function (a, b) {
+                        rows.sort(function (a, b) {
                             if (mode === 'cashback') {
-                                return Number(b.getAttribute('data-cashback-rank')) - Number(a.getAttribute('data-cashback-rank'));
+                                return Number(b.getAttribute('data-cashback-rank') || 0) - Number(a.getAttribute('data-cashback-rank') || 0);
                             }
                             if (mode === 'savings') {
-                                return Number(b.getAttribute('data-savings-rank')) - Number(a.getAttribute('data-savings-rank'));
+                                return Number(b.getAttribute('data-savings-rank') || 0) - Number(a.getAttribute('data-savings-rank') || 0);
                             }
-                            return Number(a.getAttribute('data-default-order')) - Number(b.getAttribute('data-default-order'));
+                            return Number(a.getAttribute('data-default-order') || 0) - Number(b.getAttribute('data-default-order') || 0);
                         });
-                        sorted.forEach(function (row) {
-                            tbody.appendChild(row);
-                        });
+                        rows.forEach(function (row) { tbody.appendChild(row); });
                     });
                 }
             }
 
-            // Изолированный трекинг кликов в Яндекс.Метрику (ЛКМ + средняя кнопка)
-            function trackOfferClick(link) {
-                if (typeof window.ym !== 'function') {
-                    return;
-                }
-                window.ym(METRIKA_ID, 'reachGoal', METRIKA_GOAL, {
-                    offer: link.getAttribute('data-offer-slug') || '',
-                    category: link.getAttribute('data-offer-category') || '',
-                    host: window.location.hostname
+            // Переключение вкладок калькулятора ОСАГО / Ипотека
+            var insTabs = document.querySelectorAll('[data-ins-tab]');
+            var insPanels = document.querySelectorAll('[data-ins-panel]');
+            insTabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    var target = tab.getAttribute('data-ins-tab');
+                    insTabs.forEach(function (t) {
+                        var active = (t === tab);
+                        t.classList.toggle('is-active', active);
+                        t.setAttribute('aria-selected', active ? 'true' : 'false');
+                    });
+                    insPanels.forEach(function (p) {
+                        p.hidden = (p.getAttribute('data-ins-panel') !== target);
+                    });
                 });
-            }
-
-            document.addEventListener('click', function (e) {
-                var link = e.target.closest('a[data-offer-click="1"]');
-                if (link) {
-                    trackOfferClick(link);
-                }
             });
 
-            document.addEventListener('auxclick', function (e) {
-                if (e.button !== 1) {
-                    return;
-                }
-                var link = e.target.closest('a[data-offer-click="1"]');
-                if (link) {
-                    trackOfferClick(link);
-                }
+            // Трекинг кликов в Яндекс.Метрику (изолированная цель invest_offer_click)
+            document.addEventListener('click', function (ev) {
+                var link = ev.target && ev.target.closest ? ev.target.closest('[data-offer-click="1"]') : null;
+                if (!link) { return; }
+                try {
+                    if (typeof window.ym === 'function') {
+                        window.ym(METRIKA_ID, 'reachGoal', METRIKA_GOAL, {
+                            offer_slug: link.getAttribute('data-offer-slug') || '',
+                            offer_category: link.getAttribute('data-offer-category') || ''
+                        });
+                    }
+                } catch (err) {}
             });
         })();
     </script>
