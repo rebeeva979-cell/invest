@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>deploy.by — рейтинг и калькулятор хостингов, VPS и бизнес-сервисов</title>
+<meta name="description" content="Считаем реальную стоимость хостинга, VPS и облаков за 1–3 года с учётом продления, домена и бэкапов. Живые замеры TTFB из Минска и проверка по Указу №60.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root, [data-theme="light"] {
+  --paper: #EDF0EE;
+  --paper-2: #E3E8E5;
+  --card: #FFFFFF;
+  --ink: #0D1A1D;
+  --slate: #526366;
+  --rule: #CBD4D0;
+  --rule-soft: #E1E7E4;
+  --ok: #12724F;
+  --ok-bg: #DCECE4;
+  --ok-ink: #0B4F37;
+  --warn: #B5740C;
+  --warn-bg: #F6ECD8;
+  --far: #9C4A2B;
+  --down: #A5291A;
+  --down-bg: #F7DFDC;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --sans: 'Archivo', system-ui, -apple-system, sans-serif;
+  --maxw: 1180px;
+}
+
+[data-theme="dark"] {
+  --paper: #0C1214;
+  --paper-2: #141C1F;
+  --card: #131B1E;
+  --ink: #E6ECE9;
+  --slate: #8FA0A3;
+  --rule: #253337;
+  --rule-soft: #1C272B;
+  --ok: #37A87C;
+  --ok-bg: #122921;
+  --ok-ink: #7EE0B7;
+  --warn: #D99A2B;
+  --warn-bg: #2A2112;
+  --far: #C9744E;
+  --down: #E05C4D;
+  --down-bg: #2E1715;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+/* ---------- Header ---------- */
+.site-head {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+.head-in {
+  display: flex; align-items: center; gap: 18px;
+  min-height: 62px; padding: 8px 0; flex-wrap: wrap;
+}
+.logo {
+  font-family: var(--mono); font-weight: 600; font-size: 18px;
+  letter-spacing: -0.03em; text-decoration: none; display: flex; align-items: center; gap: 8px;
+}
+.logo span { color: var(--ok); }
+.logo-tag {
+  font-size: 10px; padding: 2px 6px; border: 1px solid var(--rule);
+  color: var(--slate); text-transform: uppercase; letter-spacing: 0.08em;
+}
+.nav { display: flex; gap: 18px; margin-left: 8px; flex-wrap: wrap; }
+.nav a {
+  font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--slate);
+  padding: 4px 0; border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: var(--ink); border-bottom-color: var(--ok); }
+
+.head-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mode-switch {
+  display: inline-flex; border: 1.5px solid var(--rule); background: var(--card);
+}
+.mode-btn {
+  border: 0; background: transparent; padding: 6px 11px; cursor: pointer;
+  font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--slate);
+}
+.mode-btn.active { background: var(--ink); color: var(--paper); }
+.icon-btn {
+  border: 1.5px solid var(--rule); background: var(--card); cursor: pointer;
+  padding: 6px 10px; font-family: var(--mono); font-size: 12px;
+}
+.icon-btn:hover { border-color: var(--ink); }
+
+/* ---------- Demo Banner ---------- */
+.demo-strip {
+  background: var(--warn-bg);
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink);
+}
+.demo-strip-in { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+.pulse {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--ok);
+  display: inline-block; margin-right: 6px;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+/* ---------- Hero + Calculator ---------- */
+.hero { padding: 36px 0 40px; border-bottom: 1px solid var(--rule); }
+.hero-grid {
+  display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 24px; align-items: start;
+}
+h1 {
+  font-size: clamp(32px, 4.6vw, 52px);
+  font-weight: 800; letter-spacing: -0.035em; line-height: 1.02;
+  margin: 10px 0 14px;
+}
+h1 em { font-style: normal; color: var(--ok); }
+.hero-lead { color: var(--slate); max-width: 60ch; font-size: 16px; margin-bottom: 22px; }
+
+.controls-box {
+  background: var(--card); border: 1.5px solid var(--rule); padding: 20px;
+}
+.ctrl-row {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--rule-soft);
+}
+.ctrl-row:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+
+.seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg-btn {
+  border: 1.5px solid var(--rule); background: var(--paper); padding: 7px 12px;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.12s;
+}
+.seg-btn:hover { border-color: var(--ink); }
+.seg-btn.active { background: var(--ok); border-color: var(--ok); color: #fff; }
+
+.slider-wrap { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }
+.slider-wrap input[type="range"] { flex: 1; accent-color: var(--ok); cursor: pointer; }
+.years-pill {
+  font-family: var(--mono); font-weight: 600; font-size: 14px;
+  background: var(--ok-bg); color: var(--ok-ink); padding: 4px 10px; min-width: 74px; text-align: center;
+}
+
+.checks { display: flex; flex-wrap: wrap; gap: 14px; }
+.chk {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  font-size: 13.5px; font-weight: 500; user-select: none;
+}
+.chk input { width: 16px; height: 16px; accent-color: var(--ok); cursor: pointer; }
+
+/* Summary Instrument Card */
+.summary-card {
+  background: var(--card); border: 1.5px solid var(--ink); padding: 22px;
+}
+.sum-big {
+  font-family: var(--mono); font-size: clamp(32px, 3.6vw, 44px);
+  font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; margin: 6px 0;
+}
+.sum-sub { font-size: 13.5px; color: var(--slate); margin-bottom: 16px; }
+.sum-list { list-style: none; border-top: 1px solid var(--rule-soft); margin-bottom: 16px; }
+.sum-list li {
+  display: flex; justify-content: space-between; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--rule-soft); font-size: 13.5px;
+}
+.sum-list span { color: var(--slate); }
+.sum-alert {
+  background: var(--warn-bg); padding: 10px 12px; font-size: 12.5px;
+  border-left: 3px solid var(--warn); line-height: 1.45;
+}
+
+/* ---------- Sections ---------- */
+.sec { padding: 48px 0; border-bottom: 1px solid var(--rule); }
+.sec-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin-bottom: 22px;
+}
+.sec-title { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.sec-sub { color: var(--slate); font-size: 14.5px; max-width: 56ch; margin-top: 4px; }
+.sort-bar { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.sort-btn {
+  border: 1px solid var(--rule); background: var(--card); padding: 6px 10px;
+  font-family: var(--mono); font-size: 11.5px; cursor: pointer;
+}
+.sort-btn.active { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+
+/* ---------- Provider Table ---------- */
+.table-card {
+  background: var(--card); border: 1.5px solid var(--rule); overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; min-width: 780px; }
+th {
+  text-align: left; padding: 12px 14px; border-bottom: 1.5px solid var(--rule);
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--slate); background: var(--paper-2);
+}
+td { padding: 14px; border-bottom: 1px solid var(--rule-soft); vertical-align: middle; }
+tr.prov-row { cursor: pointer; transition: background 0.1s; }
+tr.prov-row:hover { background: color-mix(in srgb, var(--ok-bg) 42%, transparent); }
+tr.prov-row.open { background: var(--ok-bg); }
+
+.p-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.p-plan { font-size: 12.5px; color: var(--slate); margin-top: 2px; }
+.badge {
+  display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 600;
+  padding: 2px 6px; letter-spacing: 0.05em; text-transform: uppercase;
+  border: 1px solid var(--rule); color: var(--slate);
+}
+.badge-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok-ink); }
+.badge-warn { background: var(--warn-bg); border-color: var(--warn); color: var(--ink); }
+.badge-down { background: var(--down-bg); border-color: var(--down); color: var(--down); }
+
+.price-main { font-family: var(--mono); font-size: 17px; font-weight: 600; }
+.price-sub { font-family: var(--mono); font-size: 11.5px; color: var(--slate); display: block; }
+.markup-high { color: var(--down); font-weight: 600; }
+.markup-ok { color: var(--ok); font-weight: 600; }
+
+.score-box {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 30px; border: 1.5px solid var(--ink);
+  font-family: var(--mono); font-weight: 600; font-size: 13.5px;
+}
+
+.cta-btn {
+  display: inline-block; text-decoration: none; font-size: 13px; font-weight: 700;
+  background: var(--ok); color: #fff; padding: 8px 13px; white-space: nowrap;
+}
+.cta-btn:hover { filter: brightness(0.92); }
+.cta-btn.ghost {
+  background: transparent; color: var(--ink); border: 1.5px solid var(--rule);
+}
+.cta-note { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--slate); margin-top: 4px; }
+
+/* Expanded Details Drawer */
+tr.detail-row td { background: var(--paper-2); padding: 18px 20px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.detail-box { background: var(--card); border: 1px solid var(--rule); padding: 14px; }
+.detail-box h4 { font-size: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate); margin-bottom: 10px; }
+.kv { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; border-bottom: 1px dashed var(--rule-soft); }
+.kv:last-child { border-bottom: 0; }
+.mini-bars { display: flex; flex-direction: column; gap: 6px; }
+.mb-row { display: grid; grid-template-columns: 112px 1fr 30px; align-items: center; gap: 8px; font-size: 12px; }
+.mb-track { height: 8px; background: var(--paper-2); position: relative; }
+.mb-fill { height: 100%; background: var(--ok); }
+
+/* ---------- Ping Tracks ---------- */
+.tracks-card { background: var(--card); border: 1.5px solid var(--rule); padding: 22px; }
+.track {
+  display: grid; grid-template-columns: 170px 1fr 72px 86px;
+  align-items: center; gap: 14px; padding: 9px 0; border-top: 1px solid var(--rule-soft);
+}
+.track:first-child { border-top: 0; }
+.t-rail { height: 14px; background: var(--paper-2); position: relative; }
+.t-bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ok); transition: width 0.4s ease; }
+.t-bar.w { background: var(--warn); }
+.t-bar.f { background: var(--far); }
+.legend {
+  display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; padding-top: 14px;
+  border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; color: var(--slate);
+}
+.lg-dot { display: inline-block; width: 14px; height: 8px; margin-right: 6px; vertical-align: middle; }
+
+/* ---------- Business Stack + Cards Grid ---------- */
+.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.b-card {
+  background: var(--card); border: 1.5px solid var(--rule); padding: 18px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.b-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.b-card h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.b-card p { font-size: 13.5px; color: var(--slate); }
+.b-card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--rule-soft); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+.bridge-box {
+  margin-top: 20px; background: var(--card); border: 1.5px dashed var(--ok);
+  padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+}
+
+/* ---------- Ukaz 60 Quiz ---------- */
+.ukaz-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
+.quiz-card { background: var(--card); border: 1.5px solid var(--rule); padding: 20px; }
+.q-item { padding: 12px 0; border-bottom: 1px solid var(--rule-soft); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.q-item:last-of-type { border-bottom: 0; }
+.q-btns { display: flex; gap: 6px; }
+.q-btn {
+  border: 1.5px solid var(--rule); background: var(--paper); padding: 5px 12px;
+  font-family: var(--mono); font-size: 12px; cursor: pointer;
+}
+.q-btn.yes.active { background: var(--down); border-color: var(--down); color: #fff; }
+.q-btn.no.active { background: var(--ok); border-color: var(--ok); color: #fff; }
+.verdict { margin-top: 14px; padding: 12px 14px; font-size: 13.5px; border-left: 3px solid var(--ok); background: var(--ok-bg); }
+.verdict.strict { border-left-color: var(--down); background: var(--down-bg); }
+
+/* ---------- Methodology ---------- */
+.formula-stack { display: flex; height: 74px; border: 1.5px solid var(--ink); margin-bottom: 18px; }
+.f-seg {
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 8px 10px;
+  border-right: 1.5px solid var(--ink);
+}
+.f-seg:last-child { border-right: 0; }
+.f-seg b { font-family: var(--mono); font-size: 15px; }
+.f-seg span { font-size: 11px; color: var(--slate); }
+.f-seg.hi { background: var(--ok); color: #fff; }
+.f-seg.hi span { color: rgba(255,255,255,0.85); }
+
+/* ---------- Direct Subdomain Mode ---------- */
+.direct-shell { display: none; }
+body.direct-mode .main-shell { display: none; }
+body.direct-mode .direct-shell { display: block; }
+body.direct-mode .nav-main { display: none; }
+
+.direct-banner {
+  background: var(--ink); color: var(--paper); padding: 14px 18px;
+  font-family: var(--mono); font-size: 12px; margin-bottom: 24px;
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+}
+.ad-mark {
+  font-family: var(--mono); font-size: 10.5px; color: var(--slate);
+  border-top: 1px dashed var(--rule); padding-top: 8px; margin-top: 6px;
+}
+
+/* ---------- Footer ---------- */
+footer { padding: 32px 0; font-size: 13px; color: var(--slate); }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+
+@media (max-width: 960px) {
+  .hero-grid, .ukaz-grid, .detail-grid, .cards-grid { grid-template-columns: 1fr; }
+  .track { grid-template-columns: 130px 1fr 56px; }
+  .track .t-geo { display: none; }
+}
+@media (max-width: 640px) {
+  .nav { display: none; }
+  .formula-stack { flex-direction: column; height: auto; }
+  .f-seg { border-right: 0; border-bottom: 1px solid var(--ink); }
+  .f-seg:last-child { border-bottom: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a href="#" class="logo">deploy<span>.by</span> <span class="logo-tag">beta · preview</span></a>
+    <nav class="nav nav-main">
+      <a href="#calc">Калькулятор TCO</a>
+      <a href="#rating">Рейтинг</a>
+      <a href="#ttfb">Замер TTFB</a>
+      <a href="#business">Бизнес-стек</a>
+      <a href="#ukaz60">Указ №60</a>
+      <a href="#methodology">Методика</a>
+    </nav>
+    <div class="head-right">
+      <div class="mode-switch" role="group" aria-label="Переключение контура сайта">
+        <button class="mode-btn active" id="modeMain" type="button">deploy.by (основной)</button>
+        <button class="mode-btn" id="modeDirect" type="button">go.deploy.by (под Директ)</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" title="Сменить тему">◐ Тема</button>
+    </div>
+  </div>
+</header>
+
+<div class="demo-strip">
+  <div class="wrap demo-strip-in">
+    <span><span class="pulse"></span>Product + Design Lead прототип · 13.12.2026</span>
+    <span>Цены и замеры в макете демонстрационные · перед продом сверка тарифов и подключение почасового мониторинга из Минска</span>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- КОНТУР 1: ОСНОВНОЙ DEPLOY.BY                                            -->
+<!-- ======================================================================= -->
+<main class="main-shell">
+
+  <section class="hero" id="calc">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Независимый рейтинг + калькулятор реальной стоимости</div>
+        <h1>Сколько <em>на самом деле</em> стоит хостинг за 3 года</h1>
+        <p class="hero-lead">
+          Витрины показывают промо-цену первого года. При продлении тариф часто вырастает в 1,5–2,5 раза.
+          Считаем честный TCO за 1–3 года с продлением, доменом и бэкапами — и сравниваем скорость отклика из Минска.
+        </p>
+
+        <div class="controls-box">
+          <div class="ctrl-row">
+            <div>
+              <div class="eyebrow" style="margin-bottom:6px">1. Сценарий проекта</div>
+              <div class="seg-group" id="scenarioBtns">
+                <button class="seg-btn active" data-val="wordpress" type="button">WordPress / сайт</button>
+                <button class="seg-btn" data-val="shop" type="button">Интернет-магазин</button>
+                <button class="seg-btn" data-val="vps" type="button">VPS / Docker</button>
+                <button class="seg-btn" data-val="cloud" type="button">Облако / Бизнес</button>
+              </div>
+            </div>
+            <div>
+              <div class="eyebrow" style="margin-bottom:6px">2. Рынок и валюта</div>
+              <div class="seg-group" id="geoBtns">
+                <button class="seg-btn active" data-val="BY" type="button">BYN · Беларусь</button>
+                <button class="seg-btn" data-val="RU" type="button">RUB · РФ и СНГ</button>
+                <button class="seg-btn" data-val="ALL" type="button">Все (BYN)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ctrl-row">
+            <div class="slider-wrap">
+              <span class="eyebrow">3. Горизонт:</span>
+              <input id="yearsRange" type="range" min="1" max="3" step="1" value="3">
+              <span class="years-pill" id="yearsLabel">3 года</span>
+            </div>
+            <div class="checks">
+              <label class="chk"><input type="checkbox" id="chkDomain" checked> + Домен (.by / .ru)</label>
+              <label class="chk"><input type="checkbox" id="chkBackup" checked> + Бэкапы</label>
+              <label class="chk"><input type="checkbox" id="chkUkaz"> Только ДЦ в РБ (Указ №60)</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary-card" aria-live="polite">
+        <div class="eyebrow">Лучший TCO по вашим фильтрам</div>
+        <div class="sum-big" id="sumBestPrice">—</div>
+        <div class="sum-sub" id="sumBestName">Выберите параметры слева</div>
+        <ul class="sum-list" id="sumBreakdown"></ul>
+        <div class="sum-alert" id="sumAlert"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- РЕЙТИНГ И ТАБЛИЦА TCO -->
+  <section class="sec" id="rating">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Сравнение тарифов · нажмите строку для раскладки</div>
+          <h2 class="sec-title">Честный рейтинг по стоимости владения</h2>
+          <p class="sec-sub">Включаем как партнёров, так и лидеров рынка без партнёрской программы (hoster.by, ActiveCloud, Domain.by) — чтобы сравнение было объективным.</p>
+        </div>
+        <div class="sort-bar" id="sortBtns">
+          <button class="sort-btn active" data-sort="tco" type="button">По TCO ↑</button>
+          <button class="sort-btn" data-sort="score" type="button">По DeployScore ↓</button>
+          <button class="sort-btn" data-sort="ttfb" type="button">По TTFB (Минск) ↑</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Провайдер и тариф</th>
+              <th>1-й год</th>
+              <th>Продление</th>
+              <th id="thTotal">Итого за 3 года</th>
+              <th>TTFB Минск</th>
+              <th>DeployScore</th>
+              <th>Переход</th>
+            </tr>
+          </thead>
+          <tbody id="provBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЖИВОЙ ЗАМЕР TTFB ИЗ МИНСКА -->
+  <section class="sec" id="ttfb">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span>Сигнатурный инструмент · замер каждый час</div>
+          <h2 class="sec-title">Скорость отклика (TTFB) из Минска</h2>
+          <p class="sec-sub">Тестовые эталонные страницы у каждого провайдера опрашиваются с узла в Минске. Зелёная зона — до 15 мс (локальные ДЦ РБ), янтарная — 15–40 мс (Москва/СПб), терракотовая — свыше 40 мс.</p>
+        </div>
+      </div>
+      <div class="tracks-card">
+        <div id="pingTracks"></div>
+        <div class="legend">
+          <span><i class="lg-dot" style="background:var(--ok)"></i>до 15 мс (Минск / РБ)</span>
+          <span><i class="lg-dot" style="background:var(--warn)"></i>15–40 мс (Москва / СПб)</span>
+          <span><i class="lg-dot" style="background:var(--far)"></i>> 40 мс (Европа / удалённые)</span>
+          <span style="margin-left:auto">Демо-снимок · в проде обновляется cron-агентом</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БИЗНЕС-СТЕК И ПЛАТФОРМЫ -->
+  <section class="sec" id="business">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Второй слой монетизации · РФ и РБ</div>
+          <h2 class="sec-title">Сервисы для запуска бизнеса и онлайн-проектов</h2>
+          <p class="sec-sub">Почта на домене, привлечение клиентов, онлайн-бухгалтерия и платформы для курсов — всё, что нужно сразу после выбора хостинга.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="businessGrid"></div>
+
+      <div class="bridge-box">
+        <div>
+          <div class="eyebrow">Нужно настроить сайт, VPS или Docker самостоятельно?</div>
+          <strong>Точечные курсы по WordPress, Linux/DevOps и SEO</strong> — без дублирования каталога курсов на deploy.by.
+        </div>
+        <a href="https://topkursy.by" target="_blank" rel="noopener noreferrer" class="cta-btn ghost">Полная подборка курсов → topkursy.by</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- УКАЗ №60 -->
+  <section class="sec" id="ukaz60">
+    <div class="wrap ukaz-grid">
+      <div>
+        <div class="eyebrow">Белорусский контекст · проверка до оплаты</div>
+        <h2 class="sec-title" style="margin:6px 0 12px">Кому нельзя хоститься за границей (Указ №60)</h2>
+        <p style="color:var(--slate);margin-bottom:12px">
+          Белорусские юрлица и ИП, реализующие товары, работы или услуги через интернет на территории РБ, обязаны размещать сайт на серверах физически в Беларуси и регистрировать ресурс в БелГИЭ.
+        </p>
+        <p style="color:var(--slate)">
+          Домен <code>.by</code> при сервере в Москве или Германии требование не закрывает. Проверьте свой случай за 15 секунд справа — и при необходимости отфильтруйте таблицу одной кнопкой.
+        </p>
+      </div>
+      <div class="quiz-card">
+        <div class="eyebrow" style="margin-bottom:8px">Чек из 3 вопросов</div>
+        <div class="q-item">
+          <span>1. Вы ИП или юрлицо, зарегистрированное в Беларуси?</span>
+          <div class="q-btns" data-q="0">
+            <button class="q-btn yes" data-v="1" type="button">Да</button>
+            <button class="q-btn no active" data-v="0" type="button">Нет</button>
+          </div>
+        </div>
+        <div class="q-item">
+          <span>2. Через сайт идут продажи или заявки от клиентов в РБ?</span>
+          <div class="q-btns" data-q="1">
+            <button class="q-btn yes" data-v="1" type="button">Да</button>
+            <button class="q-btn no active" data-v="0" type="button">Нет</button>
+          </div>
+        </div>
+        <div class="q-item">
+          <span>3. На сайте есть приём оплат, корзина или публичная оферта?</span>
+          <div class="q-btns" data-q="2">
+            <button class="q-btn yes" data-v="1" type="button">Да</button>
+            <button class="q-btn no active" data-v="0" type="button">Нет</button>
+          </div>
+        </div>
+        <div class="verdict" id="ukazVerdict"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- МЕТОДИКА DEPLOYSCORE -->
+  <section class="sec" id="methodology">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Ядро доверия · открытая формула</div>
+          <h2 class="sec-title">Как считается DeployScore</h2>
+          <p class="sec-sub">Позиция в рейтинге не продаётся. Провайдеры с партнёрской программой помечены явно, но ранжируются по тем же весам, что и провайдеры без неё.</p>
+        </div>
+      </div>
+      <div class="formula-stack">
+        <div class="f-seg" style="flex:20;background:var(--paper-2)"><b>20%</b><span>Цена TCO 3 года</span></div>
+        <div class="f-seg hi" style="flex:30"><b>30%</b><span>TTFB + Uptime</span></div>
+        <div class="f-seg" style="flex:20;background:var(--card)"><b>20%</b><span>Функционал / NVMe</span></div>
+        <div class="f-seg" style="flex:20;background:var(--paper-2)"><b>20%</b><span>Поддержка / перенос</span></div>
+        <div class="f-seg" style="flex:10;background:var(--card)"><b>10%</b><span>UX панели</span></div>
+      </div>
+      <p style="font-size:13.5px;color:var(--slate)">
+        <strong>Правило неполных данных:</strong> если хостер не публикует цену продления открыто, калькулятор не угадывает сумму за 3 года и выводит статус «Цена продления не раскрыта».
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================================================================= -->
+<!-- КОНТУР 2: ПРЕДПРОСМОТР ПОДДОМЕНА GO.DEPLOY.BY (ПОД ЯНДЕКС ДИРЕКТ)       -->
+<!-- ======================================================================= -->
+<main class="direct-shell">
+  <section class="sec" style="padding-top:32px">
+    <div class="wrap">
+      <div class="direct-banner">
+        <span><strong>ПРЕДПРОСМОТР ПОДДОМЕНА:</strong> go.deploy.by · изолированный PHP-лендинг под небрендовый Яндекс Директ</span>
+        <span>strict_live_mode · цель Метрики: deploy_offer_click · проброс sub1..sub5</span>
+      </div>
+
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Сравнение провайдеров и сервисов для запуска сайта и бизнеса</div>
+          <h1 style="font-size:clamp(28px,4vw,42px);margin:8px 0">Подберите хостинг, VPS или сервис под задачу</h1>
+          <p class="sec-sub">Показываются только офферы с подтверждённым разрешением на небрендовый контекст (<code>ctx=allowed</code>), реальной ссылкой и токеном маркировки <code>erid</code>.</p>
+        </div>
+      </div>
+
+      <div class="seg-group" id="directFilterBtns" style="margin-bottom:20px">
+        <button class="seg-btn active" data-cat="all" type="button">Все (7)</button>
+        <button class="seg-btn" data-cat="hosting" type="button">Хостинг и VPS (4)</button>
+        <button class="seg-btn" data-cat="business" type="button">Бизнес-сервисы (3)</button>
+      </div>
+
+      <div class="cards-grid" id="directGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><strong>deploy.by</strong> · Независимое сравнение хостингов, VPS и бизнес-сервисов · Прототип 13.12.2026</div>
+    <div>Часть ссылок — партнёрские; это не влияет на порядок расчёта TCO и замеры TTFB.</div>
+  </div>
+</footer>
+
+<script>
+// 1 BYN ≈ 29.5 RUB (условный курс макета для режима «Все»)
+const RATE_RUB_PER_BYN = 29.5;
+
+const PROVIDERS = [
+  {
+    slug: 'support-by', provider: 'Support.by', plan: 'SSD Старт (BY-пилот)',
+    geo: 'BY', dc: 'Минск, РБ', ukaz60: true, currency: 'BYN',
+    scenarios: ['wordpress', 'shop'],
+    introM: 8.5, renewM: 11.9, renewKnown: true,
+    domY1: 39, domRenew: 45, domZone: '.by',
+    sslIncl: true, backupIncl: true, backupM: 0, migrationFree: true,
+    specs: { sites: '5 сайтов', nvme: '15 ГБ NVMe', panel: 'cPanel' },
+    ttfb: 9, uptime: 99.97,
+    score: { total: 88, price: 86, speed: 95, features: 84, support: 90, ux: 82 },
+    partner: true, partnerNote: 'Кандидат BY-пилота (запрос ИП РБ)',
+    cta: 'Тарифы Support.by'
+  },
+  {
+    slug: 'besthost-by', provider: 'BestHost.by', plan: 'Бизнес SSD',
+    geo: 'BY', dc: 'Минск, РБ', ukaz60: true, currency: 'BYN',
+    scenarios: ['wordpress', 'shop'],
+    introM: 9.2, renewM: 12.5, renewKnown: true,
+    domY1: 39, domRenew: 45, domZone: '.by',
+    sslIncl: true, backupIncl: true, backupM: 0, migrationFree: true,
+    specs: { sites: '10 сайтов', nvme: '20 ГБ NVMe', panel: 'ISPmanager' },
+    ttfb: 11, uptime: 99.95,
+    score: { total: 85, price: 82, speed: 92, features: 83, support: 84, ux: 80 },
+    partner: true, partnerNote: 'Кандидат BY-пилота (3,9% рынка РБ)',
+    cta: 'Тарифы BestHost'
+  },
+  {
+    slug: 'hoster-by', provider: 'hoster.by', plan: 'Облачный хостинг Базовый',
+    geo: 'BY', dc: 'Минск, РБ', ukaz60: true, currency: 'BYN',
+    scenarios: ['wordpress', 'shop', 'cloud'],
+    introM: 11.5, renewM: 17.9, renewKnown: true,
+    domY1: 39, domRenew: 46, domZone: '.by',
+    sslIncl: true, backupIncl: true, backupM: 0, migrationFree: true,
+    specs: { sites: '5 сайтов', nvme: '15 ГБ SSD', panel: 'cPanel' },
+    ttfb: 8, uptime: 99.98,
+    score: { total: 84, price: 70, speed: 96, features: 86, support: 88, ux: 80 },
+    partner: false, partnerNote: 'Бенчмарк рынка (51% РБ · без ПП)',
+    cta: 'Сайт hoster.by'
+  },
+  {
+    slug: 'hostfly-by', provider: 'HostFly.by', plan: 'Старт NVMe / VPS',
+    geo: 'BY', dc: 'Минск, РБ', ukaz60: true, currency: 'BYN',
+    scenarios: ['wordpress', 'vps'],
+    introM: 7.9, renewM: 13.8, renewKnown: true,
+    domY1: 39, domRenew: 45, domZone: '.by',
+    sslIncl: true, backupIncl: true, backupM: 0, migrationFree: true,
+    specs: { sites: '3 сайта / 2 vCPU', nvme: '20 ГБ NVMe', panel: 'cPanel' },
+    ttfb: 12, uptime: 99.92,
+    score: { total: 82, price: 80, speed: 90, features: 80, support: 80, ux: 78 },
+    partner: true, partnerNote: 'Кандидат BY-пилота (запрос ИП РБ)',
+    cta: 'Тарифы HostFly'
+  },
+  {
+    slug: 'activecloud-by', provider: 'ActiveCloud', plan: 'eLite / Облачный VPS',
+    geo: 'BY', dc: 'Минск, РБ', ukaz60: true, currency: 'BYN',
+    scenarios: ['shop', 'vps', 'cloud'],
+    introM: 14.0, renewM: 19.5, renewKnown: true,
+    domY1: 40, domRenew: 46, domZone: '.by',
+    sslIncl: true, backupIncl: false, backupM: 3.5, migrationFree: false,
+    specs: { sites: '2 vCPU / 4 ГБ RAM', nvme: '40 ГБ NVMe', panel: 'Cloud Panel' },
+    ttfb: 10, uptime: 99.96,
+    score: { total: 81, price: 66, speed: 93, features: 88, support: 82, ux: 75 },
+    partner: false, partnerNote: 'Бенчмарк рынка (16,4% РБ · без ПП)',
+    cta: 'Сайт ActiveCloud'
+  },
+  {
+    slug: 'beget', provider: 'Beget', plan: 'Blog / VPS Start NVMe',
+    geo: 'RU', dc: 'СПб, РФ', ukaz60: false, currency: 'RUB',
+    scenarios: ['wordpress', 'shop', 'vps'],
+    introM: 310, renewM: 430, renewKnown: true,
+    domY1: 199, domRenew: 990, domZone: '.ru',
+    sslIncl: true, backupIncl: true, backupM: 0, migrationFree: true,
+    specs: { sites: '5 сайтов / 25 ГБ', nvme: 'NVMe RAID', panel: 'Своя панель' },
+    ttfb: 24, uptime: 99.98,
+    score: { total: 91, price: 88, speed: 84, features: 94, support: 95, ux: 96 },
+    partner: true, partnerNote: 'Запрос в partners@beget.com (RevShare)',
+    cta: 'Перейти в Beget'
+  },
+  {
+    slug: 'firstvds', provider: 'FirstVDS', plan: 'VPS Разгон 2 vCPU / 2 ГБ',
+    geo: 'RU', dc: 'Москва, РФ', ukaz60: false, currency: 'RUB',
+    scenarios: ['vps', 'shop'],
+    introM: 390, renewM: 450, renewKnown: true,
+    domY1: 199, domRenew: 990, domZone: '.ru',
+    sslIncl: true, backupIncl: false, backupM: 120, migrationFree: false,
+    specs: { sites: '2 vCPU / 2 ГБ RAM', nvme: '40 ГБ NVMe', panel: 'KVM / ISP' },
+    ttfb: 22, uptime: 99.96,
+    score: { total: 87, price: 90, speed: 85, features: 88, support: 86, ux: 82 },
+    partner: true, partnerNote: 'Запрос в partners@firstvds.ru',
+    cta: 'Перейти в FirstVDS'
+  },
+  {
+    slug: 'selectel', provider: 'Selectel', plan: 'Облачный сервер 2 vCPU / 4 ГБ',
+    geo: 'RU', dc: 'Москва / СПб, РФ', ukaz60: false, currency: 'RUB',
+    scenarios: ['vps', 'cloud'],
+    introM: 890, renewM: 890, renewKnown: true,
+    domY1: 199, domRenew: 990, domZone: '.ru',
+    sslIncl: true, backupIncl: false, backupM: 180, migrationFree: false,
+    specs: { sites: '2 vCPU / 4 ГБ RAM', nvme: '50 ГБ NVMe · SLA', panel: 'Selectel Cloud' },
+    ttfb: 21, uptime: 99.99,
+    score: { total: 90, price: 78, speed: 90, features: 96, support: 92, ux: 91 },
+    partner: true, partnerNote: 'Запрос в partners@selectel.ru',
+    cta: 'Перейти в Selectel'
+  },
+  {
+    slug: 'reg-ru', provider: 'REG.RU', plan: 'Host-1 + домен .ru',
+    geo: 'RU', dc: 'Москва, РФ', ukaz60: false, currency: 'RUB',
+    scenarios: ['wordpress', 'shop', 'vps'],
+    introM: 219, renewM: 549, renewKnown: true,
+    domY1: 199, domRenew: 1199, domZone: '.ru',
+    sslIncl: true, backupIncl: true, backupM: 0, migrationFree: true,
+    specs: { sites: '15 сайтов', nvme: '30 ГБ NVMe', panel: 'ISPmanager' },
+    ttfb: 26, uptime: 99.94,
+    score: { total: 80, price: 74, speed: 82, features: 84, support: 79, ux: 81 },
+    partner: true, partnerNote: 'Запрос в partners@reg.ru (высокий разрыв продления)',
+    cta: 'Перейти в REG.RU'
+  },
+  {
+    slug: 'timeweb-cloud', provider: 'Timeweb Cloud', plan: 'Cloud VPS 2 vCPU / 4 ГБ',
+    geo: 'RU', dc: 'СПб / МСК / ЕС', ukaz60: false, currency: 'RUB',
+    scenarios: ['vps', 'cloud'],
+    introM: 640, renewM: 640, renewKnown: true,
+    domY1: 199, domRenew: 990, domZone: '.ru',
+    sslIncl: true, backupIncl: false, backupM: 140, migrationFree: true,
+    specs: { sites: '2 vCPU / 4 ГБ RAM', nvme: '50 ГБ NVMe', panel: 'Cloud API' },
+    ttfb: 23, uptime: 99.97,
+    score: { total: 89, price: 85, speed: 86, features: 92, support: 89, ux: 93 },
+    partner: true, partnerNote: 'Резерв VPS · проверить выплату ИП РБ',
+    cta: 'Перейти в Timeweb'
+  }
+];
+
+const BUSINESS_OFFERS = [
+  {
+    cat: 'business', name: 'Яндекс 360 для бизнеса', badge: 'Почта и диск',
+    desc: 'Корпоративная почта на вашем домене, облачный диск, телемост и документы для команды.',
+    meta: 'Яндекс Дистрибуция · запрос отправляется',
+    legal: 'ООО «ЯНДЕКС» · erid подставляется после аппрува',
+    cta: 'Подключить почту'
+  },
+  {
+    cat: 'business', name: 'Яндекс Бизнес / Директ', badge: 'Привлечение клиентов',
+    desc: 'Быстрый запуск рекламы нового сайта в Поиске, Картах и РСЯ для малого бизнеса.',
+    meta: 'Яндекс Дистрибуция · реферальная модель',
+    legal: 'ООО «ЯНДЕКС» · erid подставляется после аппрува',
+    cta: 'Узнать условия'
+  },
+  {
+    cat: 'business', name: 'Моё дело · Бухгалтерия', badge: 'ИП и ООО РФ',
+    desc: 'Онлайн-бухгалтерия и сдача отчётности для тех, кто запускает коммерческий проект в РФ.',
+    meta: 'Прямая ПП / Adv.Cake · 20–30% CPS',
+    legal: 'ООО «Моё дело» · erid подставляется перед продом',
+    cta: 'Смотреть тарифы'
+  },
+  {
+    cat: 'business', name: 'Контур.Эльба', badge: 'УСН и патент',
+    desc: 'Счета, акты, налоги и календарь отчётности в одном окне без бухгалтера в штате.',
+    meta: 'Прямая ПП Контур · 20–30% CPS',
+    legal: 'АО «ПФ «СКБ Контур» · erid подставляется перед продом',
+    cta: 'Попробовать Эльбу'
+  },
+  {
+    cat: 'business', name: 'GetCourse (после пилота)', badge: 'Онлайн-школы',
+    desc: 'Платформа для запуска курсов, вебинаров и закрытых клубов без собственной разработки LMS.',
+    meta: 'Партнёрская оферта · проверка ИП РБ',
+    legal: 'ООО «Система Геткурс» · проверка договора',
+    cta: 'Подробнее о платформе'
+  },
+  {
+    cat: 'business', name: 'РКО для ИП и ООО', badge: 'Кросс-витрина',
+    desc: 'Сравнение бесплатных расчётных счетов (Т-Бизнес, Альфа, Точка, Модульбанк) на нашей фин-витрине.',
+    meta: 'Переход на invest.tutkursy.ru',
+    legal: 'Информационная ссылка внутри экосистемы',
+    cta: 'Сравнить РКО →',
+    href: 'https://rebeeva979-cell.github.io/invest/#business'
+  }
+];
+
+const DIRECT_OFFERS = [
+  { cat: 'hosting', name: 'Beget · Хостинг и VPS NVMe', badge: 'Хостинг / VPS', desc: 'Быстрый перенос сайта, автоматические бэкапы, собственная панель управления и честное продление.', legal: 'Реклама · ООО «Бегет» · erid: REPLACE_ERID_BEGET' },
+  { cat: 'hosting', name: 'Selectel · Облачные серверы и VDS', badge: 'Облако / SLA', desc: 'Масштабируемая инфраструктура в Москве и Санкт-Петербурге с почасовой тарификацией и SLA.', legal: 'Реклама · АО «Селектел» · erid: REPLACE_ERID_SELECTEL' },
+  { cat: 'hosting', name: 'FirstVDS · KVM VPS на NVMe', badge: 'VPS / VDS', desc: 'Выделенные ресурсы на быстрых NVMe-дисках без резкого скачка цены на второй год.', legal: 'Реклама · ООО «ФёрстВДС» · erid: REPLACE_ERID_FIRSTVDS' },
+  { cat: 'hosting', name: 'REG.RU · Домены, хостинг и серверы', badge: 'Домены / Хостинг', desc: 'Регистрация доменов .ru/.рф, виртуальный хостинг и облачные серверы в одном кабинете.', legal: 'Реклама · ООО «Рег.ру» · erid: REPLACE_ERID_REGRU' },
+  { cat: 'business', name: 'Яндекс 360 для бизнеса', badge: 'Корпоративная почта', desc: 'Почта на домене компании, облачное хранилище и совместная работа над документами.', legal: 'Реклама · ООО «ЯНДЕКС» · erid: REPLACE_ERID_Y360' },
+  { cat: 'business', name: 'Моё дело · Онлайн-бухгалтерия', badge: 'Бухгалтерия ИП/ООО', desc: 'Расчёт налогов и взносов, интеграция с банками и отправка отчётности в ФНС онлайн.', legal: 'Реклама · ООО «Моё дело» · erid: REPLACE_ERID_MOEDELO' },
+  { cat: 'business', name: 'Контур.Эльба для ИП', badge: 'Онлайн-отчётность', desc: 'Веб-сервис для предпринимателей на УСН и патенте с бесплатным стартовым периодом.', legal: 'Реклама · АО «ПФ «СКБ Контур» · erid: REPLACE_ERID_ELBA' }
+];
+
+const state = {
+  scenario: 'wordpress',
+  geo: 'BY',
+  years: 3,
+  domain: true,
+  backup: true,
+  ukazOnly: false,
+  sort: 'tco',
+  openSlug: null,
+  ukazAnswers: [0, 0, 0],
+  directCat: 'all'
+};
+
+function fmtMoney(val, cur) {
+  const num = cur === 'BYN' ? val.toFixed(0) : Math.round(val).toString();
+  const spaced = num.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return cur === 'BYN' ? `${spaced} BYN` : `${spaced} ₽`;
+}
+
+function fmtMonth(val, cur) {
+  return cur === 'BYN' ? `${val.toFixed(2)} BYN/мес` : `${Math.round(val)} ₽/мес`;
+}
+
+function calcTCO(p, targetCur) {
+  const factor = (p.currency === targetCur) ? 1 : (targetCur === 'BYN' ? (1 / RATE_RUB_PER_BYN) : RATE_RUB_PER_BYN);
+  const introM = p.introM * factor;
+  const renewM = p.renewM * factor;
+  const domY1 = p.domY1 * factor;
+  const domRenew = p.domRenew * factor;
+  const backupM = p.backupM * factor;
+
+  const y1Host = introM * 12;
+  const renewHost = renewM * 12 * (state.years - 1);
+  const domTotal = state.domain ? (domY1 + domRenew * (state.years - 1)) : 0;
+  const backupTotal = (state.backup && !p.backupIncl) ? (backupM * 12 * state.years) : 0;
+  const total = y1Host + renewHost + domTotal + backupTotal;
+  const markupPct = Math.round(((p.renewM - p.introM) / p.introM) * 100);
+  return { total, y1Host, renewHost, domTotal, backupTotal, introM, renewM, markupPct, cur: targetCur };
+}
+
+function getFiltered() {
+  const displayCur = state.geo === 'RU' ? 'RUB' : 'BYN';
+  let list = PROVIDERS.filter(p => {
+    if (state.geo !== 'ALL' && p.geo !== state.geo) return false;
+    if (state.ukazOnly && !p.ukaz60) return false;
+    if (!p.scenarios.includes(state.scenario)) return false;
+    return true;
+  });
+  if (list.length === 0) {
+    list = PROVIDERS.filter(p => (state.geo === 'ALL' || p.geo === state.geo) && (!state.ukazOnly || p.ukaz60));
+  }
+  return list.map(p => ({ ...p, tco: calcTCO(p, displayCur) })).sort((a, b) => {
+    if (state.sort === 'score') return b.score.total - a.score.total;
+    if (state.sort === 'ttfb') return a.ttfb - b.ttfb;
+    return a.tco.total - b.tco.total;
+  });
+}
+
+function renderAll() {
+  const items = getFiltered();
+  const yText = state.years === 1 ? '1 год' : `${state.years} года`;
+  document.getElementById('yearsLabel').textContent = yText;
+  document.getElementById('thTotal').textContent = `Итого за ${yText}`;
+
+  // Summary card
+  if (items.length > 0) {
+    const best = items[0];
+    const avgMarkup = Math.round(items.reduce((s, x) => s + x.tco.markupPct, 0) / items.length);
+    document.getElementById('sumBestPrice').textContent = fmtMoney(best.tco.total, best.tco.cur);
+    document.getElementById('sumBestName').textContent = `${best.provider} · ${best.plan} (${best.dc})`;
+    document.getElementById('sumBreakdown').innerHTML = `
+      <li><span>1-й год хостинга</span><b class="mono">${fmtMoney(best.tco.y1Host, best.tco.cur)}</b></li>
+      <li><span>Продление (${state.years - 1} г.)</span><b class="mono">${fmtMoney(best.tco.renewHost, best.tco.cur)}</b></li>
+      <li><span>Домен (${best.domZone}) + опции</span><b class="mono">${fmtMoney(best.tco.domTotal + best.tco.backupTotal, best.tco.cur)}</b></li>
+      <li><span>Средняя цена в месяц</span><b class="mono">${fmtMonth(best.tco.total / (state.years * 12), best.tco.cur)}</b></li>
+    `;
+    document.getElementById('sumAlert').innerHTML = `
+      <strong>Средний скачок при продлении в выборке: +${avgMarkup}%.</strong>
+      Кликните любую строку в таблице ниже, чтобы сравнить разбивку по годам и веса DeployScore.
+    `;
+  }
+
+  // Table
+  const tbody = document.getElementById('provBody');
+  tbody.innerHTML = items.map(p => {
+    const isOpen = state.openSlug === p.slug;
+    const mkClass = p.tco.markupPct >= 45 ? 'markup-high' : 'markup-ok';
+    const ttfbBadge = p.ttfb <= 15 ? 'badge-ok' : (p.ttfb <= 40 ? 'badge-warn' : 'badge-down');
+    let html = `
+      <tr class="prov-row ${isOpen ? 'open' : ''}" data-slug="${p.slug}">
+        <td>
+          <div class="p-name">
+            ${p.provider}
+            ${p.ukaz60 ? '<span class="badge badge-ok">РБ · Указ №60</span>' : `<span class="badge">${p.dc}</span>`}
+            ${!p.partner ? '<span class="badge">без ПП</span>' : ''}
+          </div>
+          <div class="p-plan">${p.plan} · ${p.specs.sites} · ${p.specs.nvme}</div>
+        </td>
+        <td>
+          <span class="mono" style="font-weight:600">${fmtMonth(p.tco.introM, p.tco.cur)}</span>
+          <span class="price-sub">${fmtMoney(p.tco.y1Host, p.tco.cur)} / год</span>
+        </td>
+        <td>
+          <span class="mono">${fmtMonth(p.tco.renewM, p.tco.cur)}</span>
+          <span class="price-sub ${mkClass}">${p.tco.markupPct > 0 ? `+${p.tco.markupPct}% к входу` : 'без скачка цены'}</span>
+        </td>
+        <td>
+          <span class="price-main">${fmtMoney(p.tco.total, p.tco.cur)}</span>
+          <span class="price-sub">~${fmtMonth(p.tco.total / (state.years * 12), p.tco.cur)}</span>
+        </td>
+        <td><span class="badge ${ttfbBadge}">${p.ttfb} мс</span><span class="price-sub">${p.uptime}%</span></td>
+        <td><span class="score-box">${p.score.total}</span></td>
+        <td>
+          <a href="#rating" class="cta-btn ${p.partner ? '' : 'ghost'}" onclick="event.stopPropagation(); alert('Демо-переход: ${p.provider} (${p.partnerNote})')">${p.cta}</a>
+          <span class="cta-note">${p.partner ? 'партнёрская ссылка' : 'прямая ссылка'}</span>
+        </td>
+      </tr>
+    `;
+    if (isOpen) {
+      html += `
+        <tr class="detail-row"><td colspan="7">
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h4>Раскладка TCO за ${yText}</h4>
+              <div class="kv"><span>1-й год (промо)</span><b class="mono">${fmtMoney(p.tco.y1Host, p.tco.cur)}</b></div>
+              <div class="kv"><span>Продление (${state.years - 1} г.)</span><b class="mono">${fmtMoney(p.tco.renewHost, p.tco.cur)}</b></div>
+              <div class="kv"><span>Домен ${p.domZone}</span><b class="mono">${fmtMoney(p.tco.domTotal, p.tco.cur)}</b></div>
+              <div class="kv"><span>Бэкапы и SSL</span><b class="mono">${p.tco.backupTotal > 0 ? fmtMoney(p.tco.backupTotal, p.tco.cur) : 'включено (0)'}</b></div>
+              <div class="kv"><strong>Итого за ${yText}</strong><strong class="mono">${fmtMoney(p.tco.total, p.tco.cur)}</strong></div>
+            </div>
+            <div class="detail-box">
+              <h4>Параметры и условия</h4>
+              <div class="kv"><span>Дата-центр</span><b>${p.dc}</b></div>
+              <div class="kv"><span>Панель</span><b>${p.specs.panel}</b></div>
+              <div class="kv"><span>Бесплатный перенос</span><b>${p.migrationFree ? 'Да' : 'Платно / вручную'}</b></div>
+              <div class="kv"><span>Статус ПП</span><b>${p.partnerNote}</b></div>
+            </div>
+            <div class="detail-box">
+              <h4>Веса DeployScore (${p.score.total}/100)</h4>
+              <div class="mini-bars">
+                ${[
+                  ['Цена TCO (20%)', p.score.price],
+                  ['Скорость (30%)', p.score.speed],
+                  ['Функционал (20%)', p.score.features],
+                  ['Поддержка (20%)', p.score.support],
+                  ['UX панели (10%)', p.score.ux]
+                ].map(([label, val]) => `
+                  <div class="mb-row">
+                    <span>${label}</span>
+                    <div class="mb-track"><div class="mb-fill" style="width:${val}%"></div></div>
+                    <b class="mono">${val}</b>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </td></tr>
+      `;
+    }
+    return html;
+  }).join('');
+
+  // Ping tracks
+  const pingList = [...PROVIDERS].filter(p => state.geo === 'ALL' || p.geo === state.geo).sort((a, b) => a.ttfb - b.ttfb);
+  document.getElementById('pingTracks').innerHTML = pingList.map(p => {
+    const pct = Math.min(100, Math.round((p.ttfb / 50) * 100));
+    const cls = p.ttfb <= 15 ? '' : (p.ttfb <= 40 ? 'w' : 'f');
+    return `
+      <div class="track">
+        <div><strong>${p.provider}</strong><div class="price-sub">${p.dc}</div></div>
+        <div class="t-rail"><div class="t-bar ${cls}" style="width:${pct}%"></div></div>
+        <div class="mono" style="text-align:right;font-weight:600">${p.ttfb} мс</div>
+        <div class="t-geo mono" style="font-size:11px;color:var(--slate);text-align:right">${p.uptime}%</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderBusiness() {
+  document.getElementById('businessGrid').innerHTML = BUSINESS_OFFERS.map(b => `
+    <article class="b-card">
+      <div class="b-card-top">
+        <h3>${b.name}</h3>
+        <span class="badge badge-ok">${b.badge}</span>
+      </div>
+      <p>${b.desc}</p>
+      <div class="b-card-foot">
+        <span class="price-sub">${b.meta}</span>
+        <a href="${b.href || '#business'}" ${b.href ? 'target="_blank" rel="noopener noreferrer"' : ''} class="cta-btn ghost">${b.cta}</a>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderDirect() {
+  const list = DIRECT_OFFERS.filter(o => state.directCat === 'all' || o.cat === state.directCat);
+  document.getElementById('directGrid').innerHTML = list.map(o => `
+    <article class="b-card">
+      <div class="b-card-top">
+        <h3>${o.name}</h3>
+        <span class="badge badge-ok">${o.badge}</span>
+      </div>
+      <p>${o.desc}</p>
+      <div style="margin-top:auto">
+        <a href="#direct" class="cta-btn" style="width:100%;text-align:center" onclick="event.preventDefault(); alert('reachGoal: deploy_offer_click · sub1=go.deploy.by · offer=${o.name}')">Перейти на сайт →</a>
+        <div class="ad-mark">${o.legal}</div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderUkaz() {
+  const needBY = state.ukazAnswers[0] === 1 && (state.ukazAnswers[1] === 1 || state.ukazAnswers[2] === 1);
+  const el = document.getElementById('ukazVerdict');
+  el.className = 'verdict' + (needBY ? ' strict' : '');
+  el.innerHTML = needBY
+    ? `<strong>Нужен физический сервер в Беларуси.</strong> По Указу №60 зарубежный хостинг не подходит. <br><button class="seg-btn active" style="margin-top:10px" type="button" id="applyUkazBtn">Оставить в калькуляторе только ДЦ в РБ</button>`
+    : `<strong>Жёсткого требования Указа №60 нет</strong> — можно выбирать как белорусские ДЦ (ниже пинг из Минска), так и серверы РФ/облака.`;
+  const btn = document.getElementById('applyUkazBtn');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      state.ukazOnly = true;
+      state.geo = 'BY';
+      document.getElementById('chkUkaz').checked = true;
+      document.querySelectorAll('#geoBtns .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === 'BY'));
+      renderAll();
+      document.getElementById('rating').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+}
+
+// Event listeners
+document.querySelectorAll('#scenarioBtns .seg-btn').forEach(b => b.addEventListener('click', () => {
+  state.scenario = b.dataset.val;
+  document.querySelectorAll('#scenarioBtns .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderAll();
+}));
+document.querySelectorAll('#geoBtns .seg-btn').forEach(b => b.addEventListener('click', () => {
+  state.geo = b.dataset.val;
+  document.querySelectorAll('#geoBtns .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderAll();
+}));
+document.querySelectorAll('#sortBtns .sort-btn').forEach(b => b.addEventListener('click', () => {
+  state.sort = b.dataset.sort;
+  document.querySelectorAll('#sortBtns .sort-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderAll();
+}));
+document.getElementById('yearsRange').addEventListener('input', e => { state.years = Number(e.target.value); renderAll(); });
+document.getElementById('chkDomain').addEventListener('change', e => { state.domain = e.target.checked; renderAll(); });
+document.getElementById('chkBackup').addEventListener('change', e => { state.backup = e.target.checked; renderAll(); });
+document.getElementById('chkUkaz').addEventListener('change', e => { state.ukazOnly = e.target.checked; renderAll(); });
+
+document.getElementById('provBody').addEventListener('click', e => {
+  const row = e.target.closest('tr.prov-row');
+  if (!row) return;
+  state.openSlug = state.openSlug === row.dataset.slug ? null : row.dataset.slug;
+  renderAll();
+});
+
+document.querySelectorAll('.q-btns').forEach(group => {
+  const idx = Number(group.dataset.q);
+  group.querySelectorAll('.q-btn').forEach(btn => btn.addEventListener('click', () => {
+    state.ukazAnswers[idx] = Number(btn.dataset.v);
+    group.querySelectorAll('.q-btn').forEach(x => x.classList.toggle('active', x === btn));
+    renderUkaz();
+  }));
+});
+
+document.querySelectorAll('#directFilterBtns .seg-btn').forEach(b => b.addEventListener('click', () => {
+  state.directCat = b.dataset.cat;
+  document.querySelectorAll('#directFilterBtns .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderDirect();
+}));
+
+document.getElementById('modeMain').addEventListener('click', () => {
+  document.body.classList.remove('direct-mode');
+  document.getElementById('modeMain').classList.add('active');
+  document.getElementById('modeDirect').classList.remove('active');
+});
+document.getElementById('modeDirect').addEventListener('click', () => {
+  document.body.classList.add('direct-mode');
+  document.getElementById('modeDirect').classList.add('active');
+  document.getElementById('modeMain').classList.remove('active');
+});
+
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+});
+
+renderAll();
+renderBusiness();
+renderDirect();
+renderUkaz();
+</script>
+</body>
+</html>
