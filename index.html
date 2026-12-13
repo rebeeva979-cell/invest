@@ -752,7 +752,73 @@
         footer p { margin: 0 0 8px; }
         footer p:last-child { margin-bottom: 0; }
 
+        /* P2 Interactive Benefit Sliders (sravni.ru pattern) */
+        .calc-strip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 14px 20px;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .calc-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .calc-label-row strong {
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .calc-range {
+            width: 100%;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .calc-result {
+            background: var(--accent-soft);
+            border: 1px solid #dbeafe;
+            border-radius: 11px;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .calc-result span {
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        .calc-result strong {
+            font-size: 18px;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+        }
+
+        .calc-result small {
+            font-size: 11px;
+            color: var(--muted-light);
+        }
+
         @media (max-width: 960px) {
+            .calc-strip { grid-template-columns: 1fr; }
             .cat-hub { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .widget-form { grid-template-columns: 1fr; }
             .compare-table thead { display: none; }
@@ -887,6 +953,21 @@
                 <div>
                     <h2 id="compare-title">Сравнение дебетовых карт банков РФ</h2>
                     <p>Отфильтруйте карты под задачу — кэшбэк рублями, накопительный счёт или маркетплейсы. Подробные условия раскрываются внутри строки.</p>
+                </div>
+            </div>
+
+            <div class="calc-strip" aria-label="Ориентир выгоды по кэшбэку">
+                <div class="calc-controls">
+                    <div class="calc-label-row">
+                        <label for="spend-slider">Ваши ежемесячные траты по карте:</label>
+                        <strong id="spend-val">50 000 ₽ / мес</strong>
+                    </div>
+                    <input id="spend-slider" class="calc-range" type="range" min="10000" max="200000" step="5000" value="50000">
+                </div>
+                <div class="calc-result">
+                    <span>Ориентир кэшбэка за год (при 1–5% в категориях)</span>
+                    <strong id="cashback-year">~12 000 – 24 000 ₽ / год</strong>
+                    <small>Расчёт справочный (не оферта); лимиты кэшбэка зависят от тарифа банка</small>
                 </div>
             </div>
 
@@ -1562,6 +1643,21 @@
                     <p>Маркетплейс вкладов Московской биржи (Финуслуги) и срочные рублёвые вклады крупных банков со страхованием средств в АСВ.</p>
                 </div>
             </div>
+            <div class="calc-strip" aria-label="Ориентир дохода по вкладу">
+                <div class="calc-controls">
+                    <div class="calc-label-row">
+                        <label for="deposit-slider">Сумма вклада (ориентир на 6 мес):</label>
+                        <strong id="deposit-val">300 000 ₽</strong>
+                    </div>
+                    <input id="deposit-slider" class="calc-range" type="range" min="50000" max="1400000" step="50000" value="300000">
+                </div>
+                <div class="calc-result">
+                    <span>Ориентир дохода за 6 мес (примерно при 16–20% годовых)</span>
+                    <strong id="deposit-income">~24 000 – 30 000 ₽</strong>
+                    <small>Справочный ориентир (не оферта); точные ставки смотрите на сайте банка / Финуслуг</small>
+                </div>
+            </div>
+
             <div class="offers-grid">
                                         <article class="offer-card">
         <div>
@@ -2776,6 +2872,37 @@
                         rows.forEach(function (row) { tbody.appendChild(row); });
                     });
                 }
+            }
+
+            // P2 Ползунки ориентира выгоды (кэшбэк и вклад)
+            function fmtRub(n) {
+                return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+            }
+
+            var spendSlider = document.getElementById('spend-slider');
+            var spendVal = document.getElementById('spend-val');
+            var cbYear = document.getElementById('cashback-year');
+            if (spendSlider && spendVal && cbYear) {
+                var updateSpend = function () {
+                    var s = Number(spendSlider.value || 50000);
+                    spendVal.textContent = fmtRub(s) + ' / мес';
+                    cbYear.textContent = '~' + fmtRub(s * 12 * 0.02) + ' – ' + fmtRub(s * 12 * 0.04) + ' / год';
+                };
+                spendSlider.addEventListener('input', updateSpend);
+                updateSpend();
+            }
+
+            var depSlider = document.getElementById('deposit-slider');
+            var depVal = document.getElementById('deposit-val');
+            var depInc = document.getElementById('deposit-income');
+            if (depSlider && depVal && depInc) {
+                var updateDep = function () {
+                    var d = Number(depSlider.value || 300000);
+                    depVal.textContent = fmtRub(d);
+                    depInc.textContent = '~' + fmtRub(d * 0.16 * 0.5) + ' – ' + fmtRub(d * 0.20 * 0.5);
+                };
+                depSlider.addEventListener('input', updateDep);
+                updateDep();
             }
 
             // Переключение вкладок калькулятора ОСАГО / Ипотека
