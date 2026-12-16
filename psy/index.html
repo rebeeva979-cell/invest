@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Свой сайт психолога на вашем домене + клиенты из SEO-каталога</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-soft: #f2efe9;
+      --text: #1c2421;
+      --muted: #5a6661;
+      --accent: #1f5c4d;
+      --accent-hover: #17463b;
+      --accent-soft: #e6f0ed;
+      --border: #e5e1d8;
+      --warn: #b45309;
+      --danger: #9f2d2d;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(28, 36, 33, 0.06);
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-sm { padding: 8px 14px; font-size: 14px; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(30px, 4.2vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .hero-points span::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .hero-mock {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .browser-bar {
+      background: var(--surface-soft);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #d5cfc3; }
+
+    .url-pill {
+      margin-left: 8px;
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ssl-tag { color: var(--accent); font-weight: 600; }
+
+    .mock-body { padding: 22px; }
+
+    .mock-profile {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2b7a66, #1f5c4d);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .mock-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0 16px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .mock-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Comparison table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 15px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .col-us {
+      background: #f2f8f6;
+      border-left: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
+
+    th.col-us {
+      background: var(--accent);
+      color: #fff;
+      border-top: 2px solid var(--accent);
+    }
+
+    tr:last-child td.col-us {
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .yes { color: var(--accent); font-weight: 600; }
+    .no { color: var(--danger); font-weight: 500; }
+    .part { color: var(--warn); font-weight: 500; }
+
+    /* Ownership block */
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .trust-list {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .trust-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 15px;
+    }
+
+    .trust-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .export-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .export-box h3 { margin: 0 0 6px; font-size: 17px; }
+    .export-box p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+    .export-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .export-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Interactive Demo */
+    .demo-section {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .preview-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .preview-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .catalog-card-body { padding: 20px; background: #fff; }
+
+    .catalog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .price-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .minisite-hero {
+      padding: 24px 20px;
+      background: #fff;
+    }
+
+    .minisite-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Pricing */
+    .pricing-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .currency-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .curr-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .curr-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .plan.featured {
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .plan h3 { margin: 0 0 6px; font-size: 20px; }
+    .plan-desc { margin: 0 0 18px; font-size: 14px; color: var(--muted); min-height: 42px; }
+
+    .plan-price {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .plan-price small {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .plan-features li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Lead Form */
+    .cta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    .success-box {
+      display: none;
+      background: var(--accent-soft);
+      border: 1px solid #bfd8d0;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .success-box h3 { margin: 0 0 8px; color: var(--accent); }
+    .success-box p { margin: 0 0 14px; font-size: 15px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .trust-card, .demo-grid, .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .hero { padding: 40px 0 36px; }
+      .trust-card, .cta-box { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <span class="logo-badge">iS</span>
+      <span>iStudy Практика</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#compare">Сравнение</a>
+      <a href="#ownership">Ваш домен и база</a>
+      <a href="#demo">Демо-превью</a>
+      <a href="#pricing">Тарифы</a>
+    </nav>
+    <a href="#early-access" class="btn btn-primary btn-sm">Ранний доступ</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Для частных психологов и психотерапевтов</div>
+        <h1>Личный сайт психолога на вашем домене + клиенты из SEO-каталога — без привязки к Тильде</h1>
+        <p class="hero-sub">
+          Запускаете аккуратный сайт на своём домене за 10 минут и сразу попадаете в поисковый каталог iStudy. Если решите уйти, заберёте сайт и базу клиентов в один клик.
+        </p>
+        <div class="hero-actions">
+          <a href="#demo" class="btn btn-primary">Собрать демо-превью</a>
+          <a href="#early-access" class="btn btn-outline">Записаться на ранний доступ</a>
+        </div>
+        <div class="hero-points">
+          <span>Подключение вашего домена с SSL</span>
+          <span>Без верстки и конструкторов</span>
+          <span>Выгрузка сайта ZIP и заявок CSV</span>
+        </div>
+      </div>
+
+      <div class="hero-mock" aria-label="Пример сайта психолога на собственном домене">
+        <div class="browser-bar">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <div class="url-pill">
+            <span>https://elena-smirnova.by</span>
+            <span class="ssl-tag">SSL активен</span>
+          </div>
+        </div>
+        <div class="mock-body">
+          <div class="mock-profile">
+            <div class="avatar">ЕС</div>
+            <div>
+              <strong>Елена Смирнова</strong>
+              <div style="font-size: 13px; color: var(--muted);">Психолог, КПТ-терапевт · Онлайн и Минск</div>
+            </div>
+          </div>
+          <div style="font-size: 14px; color: var(--text);">
+            Помогаю справиться с тревогой, выгоранием и сложными решениями в карьере. Бережная работа по понятным протоколам, опыт 7 лет.
+          </div>
+          <div class="mock-tags">
+            <span class="tag">Тревога и паника</span>
+            <span class="tag">Выгорание</span>
+            <span class="tag">Самооценка</span>
+            <span class="tag">Диплом проверен</span>
+          </div>
+          <div class="mock-footer">
+            <div><strong>90 BYN</strong> <span style="color: var(--muted);">/ 55 мин</span></div>
+            <a href="#demo" class="btn btn-primary btn-sm">Записаться в Telegram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section id="compare">
+    <div class="container">
+      <div class="section-head">
+        <h2>Честное сравнение с привычными площадками</h2>
+        <p class="section-sub">
+          Обычно приходится выбирать: либо платить за конструктор без трафика, либо сидеть в агрегаторе без своего домена и без права забрать наработанное.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Критерий</th>
+              <th>Тильда (Personal)</th>
+              <th>B17</th>
+              <th>PsySite</th>
+              <th class="col-us">Наша платформа</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Цена в месяц</strong></td>
+              <td>500–750 ₽ + домен отдельно</td>
+              <td>0 ₽ базово, продвижение платно</td>
+              <td>1 450 ₽ / мес</td>
+              <td class="col-us"><strong>0 ₽</strong> каталог / <strong>790 ₽ (29 BYN)</strong> сайт</td>
+            </tr>
+            <tr>
+              <td><strong>Свой домен и SSL</strong></td>
+              <td class="yes">Да (нужно настраивать вручную)</td>
+              <td class="no">Нет, только страница на b17.ru</td>
+              <td class="yes">Да</td>
+              <td class="col-us yes">Да, через 1 CNAME-запись + авто-SSL</td>
+            </tr>
+            <tr>
+              <td><strong>Входящие клиенты из поиска</strong></td>
+              <td class="no">Нет, трафик и SEO на вас</td>
+              <td class="part">Есть, но высокая конкуренция рядом</td>
+              <td class="no">Нет, только сайт-визитка</td>
+              <td class="col-us yes">Да, карточка в SEO-каталоге iStudy</td>
+            </tr>
+            <tr>
+              <td><strong>Выгрузка сайта при уходе</strong></td>
+              <td class="no">Нет на Personal (только на Business)</td>
+              <td class="no">Нет</td>
+              <td class="no">Нет</td>
+              <td class="col-us yes">Да, HTML + CSS + статьи в ZIP за 1 клик</td>
+            </tr>
+            <tr>
+              <td><strong>Выгрузка базы клиентов</strong></td>
+              <td class="part">Частично (лимиты CRM)</td>
+              <td class="no">Нет, переписка внутри сайта</td>
+              <td class="part">Ограниченно</td>
+              <td class="col-us yes">Да, полный CSV со всеми заявками</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ownership & Export Trust Block -->
+  <section id="ownership">
+    <div class="container">
+      <div class="trust-card">
+        <div>
+          <div class="eyebrow">Без ловушки подписки</div>
+          <h2>Ваш домен и база всегда ваши</h2>
+          <p class="section-sub">
+            Перестали продлевать подписку на конструкторе, и сайт пропал вместе со статьями. Мы убрали этот риск: вы остаётесь на платформе, пока она приносит пользу и клиентов, а не потому, что жалко бросить сайт.
+          </p>
+          <ul class="trust-list">
+            <li>Домен зарегистрирован на вас. В любой момент можно перенаправить DNS на другой хостинг.</li>
+            <li>Кнопка экспорта отдаёт чистый статический HTML/CSS и все ваши тексты без скрытых скриптов.</li>
+            <li>Все контакты и заявки клиентов выгружаются в таблицу CSV (открывается в Excel и Google Таблицах).</li>
+          </ul>
+        </div>
+
+        <div class="export-box">
+          <h3>Проверьте, что именно вы получите</h3>
+          <p>Нажмите на кнопки ниже: браузер сразу скачает пример статической страницы и таблицу заявок.</p>
+          <div class="export-actions">
+            <button type="button" class="btn btn-primary" id="btnExportSite">
+              Скачать пример сайта (HTML)
+            </button>
+            <button type="button" class="btn btn-outline" id="btnExportCsv">
+              Скачать пример базы клиентов (CSV)
+            </button>
+          </div>
+          <div class="export-note">
+            В рабочем кабинете эндпоинт <code>/cabinet/export-site.zip</code> упакует сайт вместе со статьями и фото в один архив.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Mini-Demo -->
+  <section id="demo" class="demo-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Посмотрите, как будет выглядеть ваш сайт и карточка</h2>
+        <p class="section-sub">
+          Введите свои данные слева. Справа сразу обновятся оба вида: карточка в SEO-каталоге и ваш личный мини-сайт на своём домене.
+        </p>
+      </div>
+
+      <div class="demo-grid">
+        <div class="panel">
+          <div style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">Быстрые примеры:</div>
+          <div class="presets">
+            <button type="button" class="preset-btn" data-preset="anna">Анна · КПТ (Минск)</button>
+            <button type="button" class="preset-btn" data-preset="dmitry">Дмитрий · Гештальт (Москва)</button>
+            <button type="button" class="preset-btn" data-preset="maria">Мария · Семейный (Алматы)</button>
+          </div>
+
+          <div class="field">
+            <label for="inName">Имя и фамилия</label>
+            <input id="inName" type="text" value="Анна Ковалёва">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="inSpec">Подход / специализация</label>
+              <input id="inSpec" type="text" value="КПТ, тревога и выгорание">
+            </div>
+            <div class="field">
+              <label for="inFormat">Формат работы</label>
+              <input id="inFormat" type="text" value="Онлайн и Минск">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="inPrice">Цена сессии (50–60 мин)</label>
+              <input id="inPrice" type="text" value="95 BYN">
+            </div>
+            <div class="field">
+              <label for="inDomain">Ваш домен</label>
+              <input id="inDomain" type="text" value="anna-kovaleva.by">
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <label for="inBio">Коротко о подходе (1–2 предложения)</label>
+            <textarea id="inBio" rows="3">Работаю со взрослыми в когнитивно-поведенческом подходе. Помогаю снизить фоновую тревогу, наладить сон и выйти из эмоционального истощения.</textarea>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="preview-tabs">
+            <button type="button" class="tab-btn active" data-tab="catalog">Карточка в SEO-каталоге</button>
+            <button type="button" class="tab-btn" data-tab="site">Личный мини-сайт</button>
+          </div>
+
+          <!-- Catalog View -->
+          <div id="viewCatalog" class="preview-card">
+            <div class="browser-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <div class="url-pill">
+                <span>istudy.by/mentors/psihologi</span>
+                <span class="ssl-tag">SEO-каталог</span>
+              </div>
+            </div>
+            <div class="catalog-card-body">
+              <div class="catalog-top">
+                <div class="mock-profile" style="margin-bottom: 0;">
+                  <div class="avatar" id="catAvatar">АК</div>
+                  <div>
+                    <strong id="catName" style="font-size: 17px;">Анна Ковалёва</strong>
+                    <div id="catFormat" style="font-size: 13px; color: var(--muted);">Онлайн и Минск</div>
+                  </div>
+                </div>
+                <div class="price-badge" id="catPrice">95 BYN</div>
+              </div>
+              <div id="catSpec" style="font-weight: 600; font-size: 14px; color: var(--accent); margin-bottom: 8px;">
+                КПТ, тревога и выгорание
+              </div>
+              <p id="catBio" style="margin: 0 0 14px; font-size: 14px; color: var(--text);">
+                Работаю со взрослыми в когнитивно-поведенческом подходе. Помогаю снизить фоновую тревогу, наладить сон и выйти из эмоционального истощения.
+              </p>
+              <div class="mock-footer">
+                <span style="color: var(--muted); font-size: 12px;">Личный сайт: <strong id="catDomainLink" style="color: var(--text);">anna-kovaleva.by</strong></span>
+                <a href="#early-access" class="btn btn-primary btn-sm">Записаться</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Site View -->
+          <div id="viewSite" class="preview-card" style="display: none;">
+            <div class="browser-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <div class="url-pill">
+                <span id="siteUrl">https://anna-kovaleva.by</span>
+                <span class="ssl-tag">SSL активен</span>
+              </div>
+            </div>
+            <div class="minisite-hero">
+              <div class="minisite-nav">
+                <strong id="siteBrand" style="color: var(--text);">Анна Ковалёва</strong>
+                <span>Обо мне · Статьи · Запись</span>
+              </div>
+              <div class="mock-profile">
+                <div class="avatar" id="siteAvatar">АК</div>
+                <div>
+                  <h3 id="siteName" style="margin: 0 0 3px; font-size: 20px;">Анна Ковалёва</h3>
+                  <div id="siteSpec" style="font-size: 14px; color: var(--accent); font-weight: 600;">КПТ, тревога и выгорание</div>
+                </div>
+              </div>
+              <p id="siteBio" style="font-size: 14px; color: var(--text); margin: 0 0 14px;">
+                Работаю со взрослыми в когнитивно-поведенческом подходе. Помогаю снизить фоновую тревогу, наладить сон и выйти из эмоционального истощения.
+              </p>
+              <div class="mock-tags">
+                <span class="tag" id="siteFormatTag">Онлайн и Минск</span>
+                <span class="tag">Сессия: <strong id="sitePriceTag">95 BYN</strong></span>
+                <span class="tag">Первая встреча 55 мин</span>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+                <a href="#early-access" class="btn btn-primary btn-sm">Написать в Telegram</a>
+                <a href="#early-access" class="btn btn-outline btn-sm">Оставить заявку</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="pricing-head">
+        <div>
+          <h2>Прозрачные тарифы</h2>
+          <p class="section-sub">Начните бесплатно в каталоге или сразу подключите свой домен.</p>
+        </div>
+        <div class="currency-switch" role="group" aria-label="Выбор валюты">
+          <button type="button" class="curr-btn active" data-curr="RUB">₽ RUB</button>
+          <button type="button" class="curr-btn" data-curr="BYN">BYN</button>
+          <button type="button" class="curr-btn" data-curr="KZT">₸ KZT</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="plan">
+          <h3>Старт</h3>
+          <p class="plan-desc">Чтобы протестировать поток заявок из каталога без вложений.</p>
+          <div class="plan-price"><span data-price="start">0 ₽</span> <small>/ мес</small></div>
+          <ul class="plan-features">
+            <li>Карточка специалиста в SEO-каталоге</li>
+            <li>Приём заявок на почту и в кабинет</li>
+            <li>Выгрузка базы заявок в CSV</li>
+            <li>Пометка проверки диплома после модерации</li>
+          </ul>
+          <button type="button" class="btn btn-outline select-plan" data-plan="Старт">Выбрать Старт</button>
+        </div>
+
+        <div class="plan featured">
+          <span class="plan-badge">Основной выбор</span>
+          <h3>Практика</h3>
+          <p class="plan-desc">Полноценный личный сайт на вашем домене вместо Тильды.</p>
+          <div class="plan-price"><span data-price="practice">790 ₽</span> <small>/ мес</small></div>
+          <ul class="plan-features">
+            <li>Всё из тарифа «Старт»</li>
+            <li>Свой домен (CNAME) + бесплатный SSL</li>
+            <li>Готовый чистый шаблон сайта и блога</li>
+            <li>Выгрузка сайта в HTML ZIP в 1 клик</li>
+            <li>Кнопки записи в Telegram / WhatsApp</li>
+          </ul>
+          <button type="button" class="btn btn-primary select-plan" data-plan="Практика">Выбрать Практику</button>
+        </div>
+
+        <div class="plan">
+          <h3>Поток + ИИ</h3>
+          <p class="plan-desc">Для тех, кто хочет регулярно публиковать статьи и автоматизировать запись.</p>
+          <div class="plan-price"><span data-price="flow">1 990 ₽</span> <small>/ мес</small></div>
+          <ul class="plan-features">
+            <li>Всё из тарифа «Практика»</li>
+            <li>ИИ-помощник: черновик статьи из тезисов или голосового</li>
+            <li>Telegram-бот для записи и напоминаний клиентам</li>
+            <li>Приоритетный показ в профильных разделах каталога</li>
+          </ul>
+          <button type="button" class="btn btn-outline select-plan" data-plan="Поток + ИИ">Выбрать Поток + ИИ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Early Access Form -->
+  <section id="early-access" style="padding-top: 12px;">
+    <div class="container">
+      <div class="cta-box">
+        <div id="formContainer">
+          <div class="eyebrow">Закрытый запуск · первая группа 15 специалистов</div>
+          <h2 style="margin-bottom: 8px;">Запишитесь на ранний доступ</h2>
+          <p class="section-sub" style="margin-bottom: 22px;">
+            Первым участникам поможем перенести тексты с Тильды или B17, подключить домен и закрепим цену со скидкой 50% на первые 3 месяца.
+          </p>
+
+          <form id="leadForm" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="fName">Ваше имя *</label>
+                <input id="fName" type="text" required placeholder="Например, Ольга">
+              </div>
+              <div class="field">
+                <label for="fContact">Telegram или телефон *</label>
+                <input id="fContact" type="text" required placeholder="@username или +375 / +7">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="fPlan">Интересующий тариф</label>
+                <select id="fPlan">
+                  <option value="Практика">Практика (личный сайт + домен)</option>
+                  <option value="Поток + ИИ">Поток + ИИ (сайт + ИИ-блог + бот)</option>
+                  <option value="Старт">Старт (бесплатная карточка в каталоге)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fCurrent">Где сейчас ваш сайт / анкета?</label>
+                <input id="fCurrent" type="text" placeholder="Тильда, B17, Instagram, пока нет">
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+              <button type="submit" class="btn btn-primary">Оставить заявку на ранний доступ</button>
+              <span style="font-size: 12px; color: var(--muted);">Никакого спама. Напишем лично в Telegram.</span>
+            </div>
+          </form>
+        </div>
+
+        <div id="formSuccess" class="success-box">
+          <h3>Заявка принята (демо-режим прототипа)</h3>
+          <p id="successText"></p>
+          <button type="button" class="btn btn-outline btn-sm" id="resetFormBtn">Отправить ещё одну заявку</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>iStudy Практика · Прототип для проверки спроса (декабрь 2026)</div>
+    <div>Свой домен · SEO-каталог · Полный экспорт сайта и базы</div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    // 1. Live Demo Preview
+    const inputs = {
+      name: document.getElementById('inName'),
+      spec: document.getElementById('inSpec'),
+      format: document.getElementById('inFormat'),
+      price: document.getElementById('inPrice'),
+      domain: document.getElementById('inDomain'),
+      bio: document.getElementById('inBio')
+    };
+
+    function getInitials(name) {
+      const parts = (name || 'ПС').trim().split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return (parts[0] || 'ПС').slice(0, 2).toUpperCase();
+    }
+
+    function cleanDomain(raw) {
+      return (raw || 'vash-domen.by')
+        .trim()
+        .replace(/^https?:\/\//i, '')
+        .replace(/\/.*$/, '') || 'vash-domen.by';
+    }
+
+    function renderDemo() {
+      const name = inputs.name.value.trim() || 'Ваше имя';
+      const spec = inputs.spec.value.trim() || 'Психолог';
+      const format = inputs.format.value.trim() || 'Онлайн';
+      const price = inputs.price.value.trim() || 'По запросу';
+      const domain = cleanDomain(inputs.domain.value);
+      const bio = inputs.bio.value.trim() || 'Краткое описание подхода и запросов, с которыми вы работаете.';
+      const initials = getInitials(name);
+
+      document.getElementById('catAvatar').textContent = initials;
+      document.getElementById('catName').textContent = name;
+      document.getElementById('catFormat').textContent = format;
+      document.getElementById('catPrice').textContent = price;
+      document.getElementById('catSpec').textContent = spec;
+      document.getElementById('catBio').textContent = bio;
+      document.getElementById('catDomainLink').textContent = domain;
+
+      document.getElementById('siteAvatar').textContent = initials;
+      document.getElementById('siteUrl').textContent = 'https://' + domain;
+      document.getElementById('siteBrand').textContent = name;
+      document.getElementById('siteName').textContent = name;
+      document.getElementById('siteSpec').textContent = spec;
+      document.getElementById('siteBio').textContent = bio;
+      document.getElementById('siteFormatTag').textContent = format;
+      document.getElementById('sitePriceTag').textContent = price;
+    }
+
+    Object.values(inputs).forEach(el => el.addEventListener('input', renderDemo));
+
+    const presets = {
+      anna: {
+        name: 'Анна Ковалёва',
+        spec: 'КПТ, тревога и выгорание',
+        format: 'Онлайн и Минск',
+        price: '95 BYN',
+        domain: 'anna-kovaleva.by',
+        bio: 'Работаю со взрослыми в когнитивно-поведенческом подходе. Помогаю снизить фоновую тревогу, наладить сон и выйти из эмоционального истощения.'
+      },
+      dmitry: {
+        name: 'Дмитрий Соколов',
+        spec: 'Гештальт-терапия, кризисы и отношения',
+        format: 'Онлайн и Москва',
+        price: '4 500 ₽',
+        domain: 'sokolov-psy.ru',
+        bio: 'Помогаю проживать перемены, выстраивать личные границы и разбираться в повторяющихся сценариях в отношениях. Опыт частной практики 8 лет.'
+      },
+      maria: {
+        name: 'Мария Нургалиева',
+        spec: 'Семейный психолог, работа с парами',
+        format: 'Онлайн и Алматы',
+        price: '20 000 ₸',
+        domain: 'maria-therapy.kz',
+        bio: 'Сопровождаю пары в период конфликтов и отдаления. Помогаю наладить диалог без взаимных упрёков и вернуть доверие.'
+      }
+    };
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = presets[btn.dataset.preset];
+        if (!p) return;
+        inputs.name.value = p.name;
+        inputs.spec.value = p.spec;
+        inputs.format.value = p.format;
+        inputs.price.value = p.price;
+        inputs.domain.value = p.domain;
+        inputs.bio.value = p.bio;
+        renderDemo();
+      });
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const viewCatalog = document.getElementById('viewCatalog');
+    const viewSite = document.getElementById('viewSite');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const isCatalog = btn.dataset.tab === 'catalog';
+        viewCatalog.style.display = isCatalog ? 'block' : 'none';
+        viewSite.style.display = isCatalog ? 'none' : 'block';
+      });
+    });
+
+    // 2. Currency Switcher
+    const prices = {
+      RUB: { start: '0 ₽', practice: '790 ₽', flow: '1 990 ₽' },
+      BYN: { start: '0 BYN', practice: '29 BYN', flow: '69 BYN' },
+      KZT: { start: '0 ₸', practice: '4 500 ₸', flow: '11 500 ₸' }
+    };
+
+    const currBtns = document.querySelectorAll('.curr-btn');
+    currBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const map = prices[btn.dataset.curr];
+        document.querySelector('[data-price="start"]').textContent = map.start;
+        document.querySelector('[data-price="practice"]').textContent = map.practice;
+        document.querySelector('[data-price="flow"]').textContent = map.flow;
+      });
+    });
+
+    // Select plan -> scroll to form
+    document.querySelectorAll('.select-plan').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('fPlan').value = btn.dataset.plan;
+        document.getElementById('early-access').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('fName').focus();
+      });
+    });
+
+    // 3. Demo Export Buttons (real file download in browser)
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('btnExportSite').addEventListener('click', () => {
+      const name = inputs.name.value.trim() || 'Анна Ковалёва';
+      const spec = inputs.spec.value.trim() || 'Психолог';
+      const bio = inputs.bio.value.trim() || '';
+      const price = inputs.price.value.trim() || '';
+      const html = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${name} | ${spec}</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1c2421; }
+    h1 { margin-bottom: 6px; }
+    .meta { color: #1f5c4d; font-weight: 600; margin-bottom: 20px; }
+    .box { background: #f4f3ef; padding: 16px; border-radius: 10px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <h1>${name}</h1>
+  <div class="meta">${spec} · Сессия: ${price}</div>
+  <p>${bio}</p>
+  <div class="box">Статическая копия сайта. Работает на любом хостинге без подписки.</div>
+</body>
+</html>`;
+      downloadFile('my-site-export.html', html, 'text/html;charset=utf-8');
+      showToast('Пример статического сайта скачан');
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const csv = '\uFEFFДата;Имя клиента;Контакт;Запрос;Источник;Статус\n' +
+        '2026-12-15;Ирина;@irina_k;Тревога на работе, онлайн;SEO-каталог;Записана\n' +
+        '2026-12-16;Алексей;+375291234567;Консультация по выгоранию;Личный домен;Новая\n';
+      downloadFile('clients-export-demo.csv', csv, 'text/csv;charset=utf-8');
+      showToast('Пример базы клиентов (CSV) скачан');
+    });
+
+    // 4. Early Access Form (demo mode)
+    const form = document.getElementById('leadForm');
+    const formContainer = document.getElementById('formContainer');
+    const formSuccess = document.getElementById('formSuccess');
+    const successText = document.getElementById('successText');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const contact = document.getElementById('fContact').value.trim();
+      const plan = document.getElementById('fPlan').value;
+
+      if (!name || !contact) {
+        showToast('Укажите имя и контакт для связи');
+        return;
+      }
+
+      successText.textContent = `${name}, спасибо! В реальном запуске заявка по тарифу «${plan}» уйдёт команде, и мы напишем на ${contact} в течение дня.`;
+      formContainer.style.display = 'none';
+      formSuccess.style.display = 'block';
+    });
+
+    document.getElementById('resetFormBtn').addEventListener('click', () => {
+      form.reset();
+      formSuccess.style.display = 'none';
+      formContainer.style.display = 'block';
+    });
+
+    renderDemo();
+  })();
+</script>
+
+</body>
+</html>
