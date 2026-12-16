@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-LMS — Превратите регламент в мини-курс и тест для стажёров за 30 секунд</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569;
+      --border: #e2e8f0; --primary: #4f46e5; --primary-dark: #4338ca;
+      --green: #059669; --green-bg: #ecfdf5; --red: #dc2626; --red-bg: #fef2f2;
+      --amber-bg: #fffbeb; --amber-ink: #92400e; --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 0; position: sticky; top: 0; z-index: 30; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .logo { font-weight: 800; font-size: 19px; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--primary); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; border: none; cursor: pointer; text-decoration: none; transition: .15s; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .hero { padding: 48px 0 36px; background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%); }
+    .badge { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #e0e7ff; color: #3730a3; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.14; margin: 0 0 14px; max-width: 840px; }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 740px; margin: 0 0 26px; }
+    .sandbox { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06); }
+    .sandbox-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: #f8fafc; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink); }
+    .chip:hover, .chip.active { border-color: var(--primary); background: #eef2ff; color: var(--primary); }
+    textarea { width: 100%; min-height: 135px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 14.5px; resize: vertical; color: var(--ink); }
+    .privacy-note { font-size: 12.5px; color: var(--amber-ink); background: var(--amber-bg); padding: 8px 12px; border-radius: 8px; margin: 10px 0 14px; }
+    .sandbox-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .progress { display: none; margin-top: 16px; padding: 14px; border-radius: 10px; background: #eef2ff; color: #3730a3; font-weight: 600; font-size: 14px; }
+    .result { display: none; margin-top: 24px; border-top: 1px solid var(--border); padding-top: 24px; }
+    .result-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; }
+    @media (max-width: 860px) { .result-grid { grid-template-columns: 1fr; } }
+    .q-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: #fff; }
+    .q-title { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+    .opt-btn { display: block; width: 100%; text-align: left; padding: 9px 12px; margin-bottom: 6px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; cursor: pointer; font-size: 14px; }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.ok { background: var(--green-bg); border-color: var(--green); color: #065f46; font-weight: 600; }
+    .opt-btn.bad { background: var(--red-bg); border-color: var(--red); color: #991b1b; }
+    .q-exp { display: none; font-size: 13px; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .checklist-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 18px; height: fit-content; }
+    .checklist-box h3 { margin: 0 0 12px; font-size: 17px; }
+    .cl-item { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+    .cl-item:last-child { border-bottom: none; }
+    .result-cta { margin-top: 18px; padding: 18px; border-radius: 12px; background: #eef2ff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    section { padding: 48px 0; }
+    h2 { font-size: 28px; margin: 0 0 10px; }
+    .sub { color: var(--muted); margin: 0 0 26px; font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .card.featured { border: 2px solid var(--primary); box-shadow: 0 12px 28px rgba(79, 70, 229, 0.10); }
+    .step-num { width: 34px; height: 34px; border-radius: 10px; background: #eef2ff; color: var(--primary); font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .banner-24h { background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%); color: #fff; border-radius: 20px; padding: 36px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; }
+    @media (max-width: 780px) { .banner-24h { grid-template-columns: 1fr; } }
+    .cur-switch { display: inline-flex; background: #e2e8f0; border-radius: 10px; padding: 4px; margin-bottom: 22px; }
+    .cur-btn { padding: 7px 14px; border: none; background: transparent; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; color: var(--muted); }
+    .cur-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .price { font-size: 30px; font-weight: 800; margin: 10px 0 14px; }
+    .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
+    ul.feat { list-style: none; padding: 0; margin: 0 0 20px; }
+    ul.feat li { padding: 6px 0 6px 22px; position: relative; font-size: 14px; }
+    ul.feat li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+    .form-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; max-width: 700px; margin: 0 auto; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    label.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+    input[type="text"], input[type="tel"], select { padding: 11px 13px; border: 1px solid var(--border); border-radius: 9px; font-size: 15px; }
+    .full { grid-column: 1 / -1; }
+    .ok-msg { display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: var(--green-bg); color: #065f46; font-weight: 600; font-size: 14px; }
+    footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 13.5px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#"><span class="logo-dot"></span>AI-LMS для бизнеса</a>
+      <div class="nav-links">
+        <a href="#sandbox">Песочница</a>
+        <a href="#how">Как работает</a>
+        <a href="#niches">Кому подходит</a>
+        <a href="#pricing">Тарифы</a>
+        <a class="btn btn-primary" href="#demo-24h" style="padding:8px 15px;font-size:14px;">Демо за 24 часа</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="sandbox">
+    <div class="wrap">
+      <div class="badge">B2B-платформа адаптации и проверки знаний персонала</div>
+      <h1>Превратите ваш регламент в мини-курс и тест для стажёров за 30 секунд</h1>
+      <p class="hero-sub">Загрузите 1 страницу внутренней инструкции (касса, открытие смены, скрипт продаж) — ИИ соберёт короткие карточки, 5 тестовых вопросов и чек-лист допуска к работе. Попробуйте прямо сейчас без регистрации.</p>
+
+      <div class="sandbox">
+        <div class="sandbox-head">
+          <strong>Интерактивная песочница: вставьте регламент или выберите готовый пример</strong>
+          <div class="examples">
+            <button type="button" class="chip active" onclick="loadExample('barista', this)">☕ Регламент бариста</button>
+            <button type="button" class="chip" onclick="loadExample('sales', this)">📞 Скрипт продаж</button>
+            <button type="button" class="chip" onclick="loadExample('admin', this)">🏥 Администратор клиники</button>
+          </div>
+        </div>
+        <textarea id="sop-input" maxlength="5000" placeholder="Вставьте фрагмент вашего регламента (до 5 000 символов)..."></textarea>
+        <div class="privacy-note">⚠️ Не вставляйте коммерческую тайну, пароли и персональные данные клиентов. Текст песочницы не сохраняется без вашей заявки.</div>
+        <div class="sandbox-actions">
+          <button type="button" class="btn btn-primary" onclick="runSandbox()">✨ Собрать тест и чек-лист бесплатно</button>
+          <span style="font-size:13px;color:var(--muted);">Без регистрации · Результат на этой же странице</span>
+        </div>
+        <div class="progress" id="progress-box">⏳ Читаем текст регламента → выделяем критичные правила → формируем 5 вопросов и чек-лист...</div>
+
+        <div class="result" id="result-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+            <h3 style="margin:0;">Готово! Прокликайте тест глазами стажёра</h3>
+            <div id="score-badge" style="font-weight:700;color:var(--primary);background:#eef2ff;padding:6px 12px;border-radius:8px;font-size:14px;">Результат: 0 / 5</div>
+          </div>
+          <div class="result-grid">
+            <div id="questions-col"></div>
+            <div class="checklist-box">
+              <h3>📋 Чек-лист допуска стажёра</h3>
+              <div id="checklist-col"></div>
+            </div>
+          </div>
+          <div class="result-cta">
+            <div>
+              <strong>Понравилось на 1 странице?</strong>
+              <div style="font-size:14px;color:var(--muted);">Пришлите ваш реальный регламент — за 24 часа бесплатно соберём живую ссылку для ваших стажёров.</div>
+            </div>
+            <a class="btn btn-primary" href="#lead-form">Получить демо на моём документе</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Как это убирает хаос в обучении стажёров</h2>
+      <p class="sub">Вместо 40-страничных PDF, которые никто не читает, и 10 часов личного времени управляющего на каждого новичка.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3 style="margin:0 0 8px;">Загружаете ваш регламент</h3>
+          <p style="margin:0;color:var(--muted);font-size:14.5px;">DOCX, PDF или обычный текст. Платформа разбивает его на 3–5 коротких карточек по 2 минуты и сама готовит проверочные вопросы.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3 style="margin:0 0 8px;">Стажёр проходит с телефона</h3>
+          <p style="margin:0;color:var(--muted);font-size:14.5px;">Открывает ссылку в браузере или Telegram без сложных паролей. Ошибся в вопросе — сразу получает объяснение по вашему стандарту.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3 style="margin:0 0 8px;">Вы видите готовность к смене</h3>
+          <p style="margin:0;color:var(--muted);font-size:14.5px;">Сводка по команде: кто прошёл курс, на каких пунктах регламента ошибается чаще всего и кого уже можно допускать к клиентам.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="niches" style="padding-top:0;">
+    <div class="wrap">
+      <h2>Где окупается в первую неделю</h2>
+      <p class="sub">Идеально для компаний с регулярным наймом, сменным графиком и строгими стандартами сервиса.</p>
+      <div class="grid-4">
+        <div class="card"><strong>☕ HoReCa и общепит</strong><p style="font-size:14px;color:var(--muted);margin:8px 0 0;">Стандарты бариста, касса, открытие/закрытие смены, меню и аллергены, работа с жалобами.</p></div>
+        <div class="card"><strong>🛍 Ритейл и ПВЗ</strong><p style="font-size:14px;color:var(--muted);margin:8px 0 0;">Приёмка товара, возвраты, выкладка, скрипты допродаж и инвентаризация без потерь.</p></div>
+        <div class="card"><strong>📞 Продажи и поддержка</strong><p style="font-size:14px;color:var(--muted);margin:8px 0 0;">Квалификация лидов, отработка возражений, заполнение CRM и знание линейки продуктов.</p></div>
+        <div class="card"><strong>🏥 Клиники и франшизы</strong><p style="font-size:14px;color:var(--muted);margin:8px 0 0;">Единые стандарты всех филиалов: запись пациентов, этика, санитарные и юридические правила.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo-24h" style="padding-top:10px;">
+    <div class="wrap">
+      <div class="banner-24h">
+        <div>
+          <h2 style="color:#fff;margin-bottom:10px;">Бесплатное демо на вашем документе за 24 часа</h2>
+          <p style="margin:0;color:#e0e7ff;font-size:16px;">Не нужно верить презентациям. Пришлите 1 ваш внутренний регламент (без секретных данных) — за 24 часа соберём живой мини-курс + тест с вашим логотипом и пришлём гостевую ссылку, чтобы вы проверили его на реальных сотрудниках.</p>
+        </div>
+        <div style="text-align:right;">
+          <a class="btn" href="#lead-form" style="background:#fff;color:#1e1b4b;font-size:16px;padding:14px 24px;">Заказать бесплатное демо →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Прозрачные тарифы</h2>
+      <p class="sub">Запуск пилота за 1 день. Без оплаты за внедрение и без привязки к вашим файлам.</p>
+      <div class="cur-switch">
+        <button type="button" class="cur-btn active" onclick="setCur('BYN', this)">BYN (Беларусь)</button>
+        <button type="button" class="cur-btn" onclick="setCur('RUB', this)">₽ (Россия)</button>
+        <button type="button" class="cur-btn" onclick="setCur('KZT', this)">₸ (Казахстан)</button>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin:0 0 6px;">Старт</h3>
+          <div style="font-size:14px;color:var(--muted);">Для 1 точки, кофейни или небольшого отдела</div>
+          <div class="price" data-byn="149 BYN" data-rub="4 500 ₽" data-kzt="24 000 ₸">149 BYN <span>/ мес</span></div>
+          <ul class="feat">
+            <li>До 20 активных сотрудников</li>
+            <li>До 10 курсов и тестов из регламентов</li>
+            <li>Прохождение с телефона без паролей</li>
+            <li>Отчёт по сдаче тестов и ошибкам</li>
+          </ul>
+          <a class="btn btn-outline" href="#lead-form" style="width:100%;" onclick="pickPlan('Старт')">Выбрать «Старт»</a>
+        </div>
+        <div class="card featured">
+          <h3 style="margin:0 0 6px;">Команда</h3>
+          <div style="font-size:14px;color:var(--muted);">Для растущих компаний, сетей и отделов продаж</div>
+          <div class="price" data-byn="349 BYN" data-rub="9 900 ₽" data-kzt="55 000 ₸">349 BYN <span>/ мес</span></div>
+          <ul class="feat">
+            <li>До 100 активных сотрудников</li>
+            <li>Безлимит курсов, тестов и чек-листов</li>
+            <li>Напоминания стажёрам в Telegram</li>
+            <li>Аналитика пробелов по каждому филиалу</li>
+            <li>Помощь с оцифровкой первых 5 регламентов</li>
+          </ul>
+          <a class="btn btn-primary" href="#lead-form" style="width:100%;" onclick="pickPlan('Команда')">Запустить пилот</a>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px;">Сеть / Франшиза</h3>
+          <div style="font-size:14px;color:var(--muted);">Для крупных сетей от 100+ сотрудников</div>
+          <div class="price" data-byn="от 690 BYN" data-rub="от 19 900 ₽" data-kzt="от 110 000 ₸">от 690 BYN <span>/ мес</span></div>
+          <ul class="feat">
+            <li>От 100 сотрудников и безлимит филиалов</li>
+            <li>Свой домен и брендирование компании</li>
+            <li>Интеграция с Битрикс24 / amoCRM / HR-системой</li>
+            <li>Выделенный менеджер и SLA</li>
+          </ul>
+          <a class="btn btn-outline" href="#lead-form" style="width:100%;" onclick="pickPlan('Сеть / Франшиза')">Обсудить условия</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lead-form" style="padding-top:0;">
+    <div class="wrap">
+      <div class="form-box">
+        <h2 style="margin-bottom:6px;">Получить демо на вашем регламенте за 24 часа</h2>
+        <p class="sub" style="margin-bottom:20px;">Оставьте контакт — пришлём защищённую ссылку для загрузки 1 документа и соберём живой мини-курс для вашей команды бесплатно.</p>
+        <form onsubmit="submitLead(event)">
+          <div class="form-grid">
+            <label class="field">Ваше имя<input type="text" required placeholder="Анна" /></label>
+            <label class="field">Компания и ниша<input type="text" required placeholder="Например, сеть кофеен (3 точки)" /></label>
+            <label class="field">Telegram или телефон<input type="tel" required placeholder="@username или +375..." /></label>
+            <label class="field">Интересующий формат
+              <select id="plan-select">
+                <option value="Бесплатное демо за 24ч">Бесплатное демо на 1 регламенте (24ч)</option>
+                <option value="Старт">Тариф «Старт» (до 20 чел.)</option>
+                <option value="Команда">Тариф «Команда» (до 100 чел.)</option>
+                <option value="Сеть / Франшиза">Тариф «Сеть / Франшиза» (100+ чел.)</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:16px;">Запросить бесплатное демо</button>
+          <div class="ok-msg" id="ok-msg">Заявка принята (демо-прототип). В боевой версии заявка мгновенно уходит в Telegram-бот продаж и фиксируется цель Метрики <code>sandbox_lead_sent</code>.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="wrap">© 2026 AI-LMS · Быстрая адаптация и тестирование сотрудников по вашим регламентам</div></footer>
+
+  <script>
+    const EXAMPLES = {
+      barista: {
+        text: "Открытие смены бариста начинается за 30 минут до прихода первых гостей (в 07:30). Перед включением кофемашины проверьте давление воды и пролейте группы. Настройка помола обязательна каждое утро: стандарт эспрессо — 18 г зерна на входе, 36 г на выходе за 26–29 секунд. Молоко хранится при +2..+4°C; открытый пакет маркируется датой и временем вскрытия, срок годности открытого молока — 24 часа. При ошибке в напитке гостю бесплатно готовят новый напиток с извинением, чек не пробивается повторно, списание фиксируется в журнале брака до конца смены.",
+        questions: [
+          { q: "За сколько минут до открытия кофейни бариста начинает подготовку смены?", opts: ["За 15 минут", "За 30 минут (в 07:30)", "За 60 минут"], ok: 1, exp: "По стандарту смена открывается ровно за 30 минут до первых гостей (07:30), чтобы успеть прогреть кофемашину и настроить помол." },
+          { q: "Какой стандарт выхода эспрессо установлен в регламенте?", opts: ["18 г зерна → 36 г напитка за 26–29 сек", "14 г зерна → 50 г напитка за 20 сек", "20 г зерна → 20 г напитка за 35 сек"], ok: 0, exp: "Базовый рецепт: 18 г на входе, 36 г на выходе, время экстракции 26–29 секунд." },
+          { q: "Сколько часов можно использовать открытый пакет молока при +2..+4°C?", opts: ["12 часов", "24 часа с обязательной маркировкой", "48 часов"], ok: 1, exp: "Открытое молоко маркируется датой и временем вскрытия и хранится не более 24 часов." },
+          { q: "Что делать, если напиток приготовлен с ошибкой и гость недоволен?", opts: ["Попросить доплатить за новый", "Бесплатно переделать и списать в журнал брака", "Предложить скидку 10% в следующий раз"], ok: 1, exp: "Напиток бесплатно переделывается сразу, повторный чек не бьётся, брак фиксируется до конца смены." },
+          { q: "Когда нужно настраивать помол кофе?", opts: ["Раз в неделю", "Каждое утро на открытии смены", "Только при смене сорта зерна"], ok: 1, exp: "Настройка помола обязательна каждое утро перед началом работы с гостями." }
+        ],
+        checklist: [
+          "Пришёл за 30 минут до открытия и проверил давление воды в кофемашине",
+          "Пролил группы и настроил помол под стандарт 18 г → 36 г (26–29 сек)",
+          "Проверил температуру холодильника (+2..+4°C) и сроки маркировки молока",
+          "Знает правило бесплатной переделки напитка без повторного чека",
+          "Умеет фиксировать списание в журнале брака до закрытия смены"
+        ]
+      },
+      sales: {
+        text: "Входящая заявка с сайта берётся в работу не позднее 10 минут в рабочее время. На первом звонке менеджер не называет цену до выявления задачи клиента: нужно задать минимум 3 квалифицирующих вопроса (ниша, объём/команда, желаемый срок запуска). Если клиент говорит «дорого», менеджер сначала уточняет, с чем именно сравнивает клиент, и переводит разговор на срок окупаемости. После звонка в течение 15 минут в CRM фиксируется итог, отправляется КП в мессенджер и ставится задача на следующий контакт не позднее чем через 2 рабочих дня.",
+        questions: [
+          { q: "Какой максимальный срок реакции на входящую заявку в рабочее время?", opts: ["До 10 минут", "До 1 часа", "В течение рабочего дня"], ok: 0, exp: "Скорость первого контакта — ключевой фактор конверсии: не позднее 10 минут." },
+          { q: "Можно ли называть цену сразу в начале звонка до вопросов?", opts: ["Да, чтобы сэкономить время", "Нет — сначала минимум 3 квалифицирующих вопроса", "Только если клиент настаивает"], ok: 1, exp: "Сначала выясняем нишу, объём и срок запуска — иначе цена воспринимается без контекста ценности." },
+          { q: "Первое действие менеджера на возражение «дорого»?", opts: ["Сразу дать скидку 15%", "Уточнить, с чем клиент сравнивает, и показать окупаемость", "Завершить разговор"], ok: 1, exp: "Сначала выясняем точку сравнения и переводим фокус на окупаемость." },
+          { q: "В какой срок после звонка нужно заполнить CRM и отправить КП?", opts: ["В течение 15 минут", "Вечером после всех звонков", "На следующий день"], ok: 0, exp: "Пока детали свежи — фиксация в CRM и отправка КП в течение 15 минут." },
+          { q: "На какой максимальный срок ставится задача следующего контакта?", opts: ["Через неделю", "Не позднее 2 рабочих дней", "Когда клиент сам напишет"], ok: 1, exp: "Сделка не должна висеть без шага: следующий контакт максимум через 2 рабочих дня." }
+        ],
+        checklist: [
+          "Перезванивает по входящему лиду в пределах 10 минут",
+          "Задаёт 3 квалифицирующих вопроса до озвучивания цены",
+          "Отрабатывает «дорого» через уточнение и окупаемость, а не скидку с порога",
+          "Отправляет КП и фиксирует итог в CRM за 15 минут после звонка",
+          "Всегда ставит в CRM следующую задачу (≤ 2 рабочих дня)"
+        ]
+      },
+      admin: {
+        text: "Администратор клиники подтверждает все записи на завтра до 18:00 текущего дня через звонок или мессенджер. За 10 минут до приёма проверяет, заполнил ли первичный пациент анкету и согласие на обработку персональных данных. Опоздание пациента более чем на 15 минут согласовывается с врачом до начала приёма. При отмене записи администратор обязан предложить 2 альтернативных окна в ближайшие 5 дней и внести причину отмены в МИС. Кассовая сверка и закрытие смены проводятся ежедневно в 20:45.",
+        questions: [
+          { q: "До какого времени нужно подтвердить все записи на завтра?", opts: ["До 12:00", "До 18:00 текущего дня", "Утром в день приёма"], ok: 1, exp: "Подтверждение до 18:00 позволяет успеть закрыть освободившиеся слоты." },
+          { q: "Что нужно проверить у первичного пациента за 10 минут до приёма?", opts: ["Только паспорт", "Анкету и согласие на обработку персональных данных", "Наличие страховки"], ok: 1, exp: "Без подписанного согласия и анкеты врач не может начать первичный приём." },
+          { q: "При каком опоздании пациента нужно согласование с врачом?", opts: ["Более 5 минут", "Более 15 минут", "Более 30 минут"], ok: 1, exp: "Опоздание > 15 минут сдвигает сетку расписания — обязательно согласовать с врачом." },
+          { q: "Что обязан сделать администратор при отмене визита?", opts: ["Просто удалить запись", "Предложить 2 окна в ближайшие 5 дней и указать причину в МИС", "Попросить перезвонить позже"], ok: 1, exp: "Предложение 2 конкретных окон возвращает до 40% отменённых визитов." },
+          { q: "Во сколько проводится ежедневная кассовая сверка?", opts: ["В 20:00", "В 20:45", "Утром следующего дня"], ok: 1, exp: "Регламентное время кассовой сверки — 20:45." }
+        ],
+        checklist: [
+          "Подтвердил завтрашние записи до 18:00",
+          "Проверяет анкету и согласие ПДн у каждого первичного пациента",
+          "Согласовывает опоздания > 15 минут с врачом",
+          "При отмене предлагает 2 слота и фиксирует причину в МИС",
+          "Проводит кассовую сверку ровно в 20:45"
+        ]
+      }
+    };
+
+    let currentKey = 'barista', answered = {}, score = 0;
+
+    function loadExample(key, btn) {
+      currentKey = key;
+      document.getElementById('sop-input').value = EXAMPLES[key].text;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function buildCustom(txt) {
+      const sents = txt.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 25);
+      const qs = [];
+      for (let i = 0; i < 5; i++) {
+        const s = sents[i % Math.max(sents.length, 1)] || "Следовать утверждённому внутреннему стандарту компании.";
+        const short = s.length > 110 ? s.slice(0, 107) + "..." : s;
+        qs.push({
+          q: `Проверка правила №${i + 1} из вашего регламента: какое действие соответствует стандарту?`,
+          opts: [short, "Действовать на своё усмотрение без фиксации", "Отложить выполнение до конца недели"],
+          ok: 0,
+          exp: "Сгенерировано по фрагменту вашего регламента: «" + short + "»."
+        });
+      }
+      const cl = sents.slice(0, 5).map(s => (s.length > 95 ? s.slice(0, 92) + "..." : s));
+      if (!cl.length) cl.push("Изучил базовый регламент и прошёл тест на 100%");
+      return { questions: qs, checklist: cl };
+    }
+
+    function runSandbox() {
+      const txt = document.getElementById('sop-input').value.trim();
+      if (txt.length < 30) { alert("Вставьте хотя бы 2–3 предложения регламента или выберите готовый пример."); return; }
+      const prog = document.getElementById('progress-box'), res = document.getElementById('result-box');
+      res.style.display = 'none'; prog.style.display = 'block';
+      setTimeout(() => {
+        prog.style.display = 'none';
+        const isPreset = EXAMPLES[currentKey] && EXAMPLES[currentKey].text.trim() === txt;
+        const data = isPreset ? EXAMPLES[currentKey] : buildCustom(txt);
+        answered = {}; score = 0;
+        document.getElementById('score-badge').textContent = `Результат: 0 / ${data.questions.length}`;
+        const qCol = document.getElementById('questions-col');
+        qCol.innerHTML = '';
+        data.questions.forEach((item, qi) => {
+          const card = document.createElement('div');
+          card.className = 'q-card';
+          card.innerHTML = `<div class="q-title">${qi + 1}. ${item.q}</div>`;
+          item.opts.forEach((opt, oi) => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'opt-btn'; b.textContent = opt;
+            b.onclick = () => {
+              if (answered[qi]) return;
+              answered[qi] = true;
+              if (oi === item.ok) { b.classList.add('ok'); score++; }
+              else { b.classList.add('bad'); card.querySelectorAll('.opt-btn')[item.ok].classList.add('ok'); }
+              card.querySelector('.q-exp').style.display = 'block';
+              document.getElementById('score-badge').textContent = `Результат: ${score} / ${data.questions.length}`;
+            };
+            card.appendChild(b);
+          });
+          const exp = document.createElement('div');
+          exp.className = 'q-exp'; exp.textContent = 'Разбор: ' + item.exp;
+          card.appendChild(exp);
+          qCol.appendChild(card);
+        });
+        const clCol = document.getElementById('checklist-col');
+        clCol.innerHTML = data.checklist.map(c => `<label class="cl-item"><input type="checkbox" /><span>${c}</span></label>`).join('');
+        res.style.display = 'block';
+      }, 650);
+    }
+
+    function setCur(cur, btn) {
+      document.querySelectorAll('.cur-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const attr = 'data-' + cur.toLowerCase();
+      document.querySelectorAll('.price').forEach(el => {
+        el.innerHTML = `${el.getAttribute(attr)} <span>/ мес</span>`;
+      });
+    }
+    function pickPlan(name) { document.getElementById('plan-select').value = name; }
+    function submitLead(e) { e.preventDefault(); document.getElementById('ok-msg').style.display = 'block'; }
+
+    loadExample('barista');
+  </script>
+</body>
+</html>
