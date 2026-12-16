@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Услуги и реклама для школ на iStudy.by — тарифы от 150 BYN</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #475569;
+      --border: #e2e8f0; --primary: #2563eb; --primary-dark: #1d4ed8;
+      --green: #059669; --green-bg: #ecfdf5; --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 0; position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .logo { font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--primary); }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: none; cursor: pointer; transition: .15s; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .hero { padding: 56px 0 40px; background: linear-gradient(180deg, #eff6ff 0%, var(--bg) 100%); }
+    .badge { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #dbeafe; color: #1e40af; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 16px; max-width: 820px; }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    section { padding: 48px 0; }
+    h2 { font-size: 28px; margin: 0 0 10px; }
+    .sub { color: var(--muted); margin: 0 0 28px; font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; position: relative; }
+    .card.featured { border: 2px solid var(--primary); box-shadow: 0 12px 30px rgba(37, 99, 235, 0.10); }
+    .pop-tag { position: absolute; top: -12px; right: 20px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+    .tariff-name { font-size: 22px; font-weight: 700; margin: 0 0 6px; }
+    .tariff-desc { font-size: 14px; color: var(--muted); margin: 0 0 18px; min-height: 42px; }
+    .price { font-size: 34px; font-weight: 800; margin: 0 0 18px; }
+    .price span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    ul.features { list-style: none; padding: 0; margin: 0 0 24px; flex: 1; }
+    ul.features li { padding: 7px 0 7px 26px; position: relative; font-size: 14.5px; border-bottom: 1px solid #f1f5f9; }
+    ul.features li:last-child { border-bottom: none; }
+    ul.features li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+    .upsell-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .upsell-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .upsell-price { background: #eff6ff; color: var(--primary); font-weight: 700; font-size: 14px; padding: 5px 10px; border-radius: 8px; white-space: nowrap; }
+    .upsell-check { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .calc-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; }
+    @media (max-width: 780px) { .calc-box { grid-template-columns: 1fr; } }
+    .range-row { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pill { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; font-size: 14px; }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .calc-result { background: var(--green-bg); border: 1px solid #a7f3d0; border-radius: 14px; padding: 24px; }
+    .calc-result h3 { margin: 0 0 8px; color: #065f46; font-size: 20px; }
+    .calc-result p { margin: 0; color: #047857; font-size: 15px; }
+    .form-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; max-width: 720px; margin: 0 auto; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    label.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+    input[type="text"], input[type="tel"], select { padding: 11px 13px; border: 1px solid var(--border); border-radius: 9px; font-size: 15px; }
+    .full { grid-column: 1 / -1; }
+    .consent { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--muted); margin: 14px 0 18px; }
+    .ok-msg { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: var(--green-bg); color: #065f46; font-weight: 600; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="https://istudy.by">iStudy<span>.by</span></a>
+      <div class="nav-links">
+        <a href="#tariffs">Тарифы</a>
+        <a href="#upsells">Доп. опции</a>
+        <a href="#roi-calc">Окупаемость</a>
+        <a class="btn btn-primary" href="#lead-form" style="padding:8px 16px;font-size:14px;">Оставить заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="badge">Для школ и учебных центров Беларуси</div>
+      <h1>Привлекайте учеников с iStudy.by — понятные тарифы без переплаты за клики</h1>
+      <p>Поднимаем ваши курсы в каталоге, обновляем и упаковываем карточки, запускаем целевой Яндекс.Директ и даём прозрачный отчёт по заявкам за 30 дней.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#tariffs">Выбрать тариф</a>
+        <a class="btn btn-outline" href="#roi-calc">Рассчитать окупаемость</a>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-val">11 600+</div><div class="stat-lbl">целевых визитов в месяц из поиска Беларуси</div></div>
+        <div class="stat-card"><div class="stat-val">16,5%</div><div class="stat-lbl">показатель отказов — горячая аудитория, ищущая курсы</div></div>
+        <div class="stat-card"><div class="stat-val">с 1 ученика</div><div class="stat-lbl">окупается тариф «Старт» при среднем чеке от 500 BYN</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tariffs">
+    <div class="wrap">
+      <h2>Тарифы продвижения</h2>
+      <p class="sub">Фиксированная стоимость на 30 дней. Можно начать со «Старта», проверить заявки и масштабироваться.</p>
+      <div class="grid-3">
+        <div class="card featured">
+          <div class="pop-tag">Флагман входа</div>
+          <div class="tariff-name">Старт</div>
+          <div class="tariff-desc">Оптимальный первый шаг, чтобы протестировать поток заявок из каталога и Директа.</div>
+          <div class="price">150 BYN <span>/ мес</span></div>
+          <ul class="features">
+            <li>Поднятие курсов в приоритетной категории</li>
+            <li>Упаковка и обновление <strong>3 приоритетных карточек</strong></li>
+            <li>Целевой Яндекс.Директ на ваши курсы</li>
+            <li>Проверка формы заявки и уведомлений</li>
+            <li>Прозрачный отчёт по результатам за 30 дней</li>
+          </ul>
+          <button class="btn btn-primary" onclick="selectTariff('Старт — 150 BYN/мес')">Подключить «Старт»</button>
+        </div>
+
+        <div class="card">
+          <div class="tariff-name">Буст + Поиск</div>
+          <div class="tariff-desc">Максимум внимания в вашей категории и усиленный поисковый трафик на набор групп.</div>
+          <div class="price">249 BYN <span>/ мес</span></div>
+          <ul class="features">
+            <li>Закрепление в <strong>Топ-1–2</strong> в категории</li>
+            <li>Приоритет в тематических подборках сайта</li>
+            <li>Упаковка и обновление до <strong>5 карточек</strong></li>
+            <li>Расширенный бюджет целевого Яндекс.Директа</li>
+            <li>Проверка формы + расширенный отчёт за 30 дней</li>
+          </ul>
+          <button class="btn btn-outline" onclick="selectTariff('Буст + Поиск — 249 BYN/мес')">Подключить «Буст + Поиск»</button>
+        </div>
+
+        <div class="card">
+          <div class="tariff-name">Спонсор ниши</div>
+          <div class="tariff-desc">Полное доминирование в вашем направлении: каталог, блог, баннер и ретаргетинг.</div>
+          <div class="price">499 BYN <span>/ мес</span></div>
+          <ul class="features">
+            <li>Закрепление в <strong>Топ в 3 категориях</strong></li>
+            <li>Экспертный <strong>обзор школы в блоге</strong> iStudy.by</li>
+            <li><strong>Сквозной баннер</strong> на целевых страницах</li>
+            <li>Упаковка до 10 карточек + расширенный Директ</li>
+            <li>Персональный отчёт и рекомендации по конверсии</li>
+          </ul>
+          <button class="btn btn-outline" onclick="selectTariff('Спонсор ниши — 499 BYN/мес')">Обсудить «Спонсор ниши»</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="upsells" style="padding-top:12px;">
+    <div class="wrap">
+      <h2>Дополнительные опции к любому тарифу</h2>
+      <p class="sub">Отметьте нужные опции — они автоматически добавятся в заявку.</p>
+      <div class="grid-3">
+        <div class="upsell-card">
+          <div>
+            <div class="upsell-top"><strong>Упаковка полного каталога школы</strong><span class="upsell-price">+79 BYN разово</span></div>
+            <p style="font-size:14px;color:var(--muted);margin:10px 0 0;">Обновим все карточки свыше 3 базовых: актуальные цены, расписание наборов, выгоды и конверсионное описание.</p>
+          </div>
+          <label class="upsell-check"><input type="checkbox" class="addon-cb" value="Упаковка каталога (+79 BYN разово)" onchange="syncAddons()" /> Добавить к заявке</label>
+        </div>
+        <div class="upsell-card">
+          <div>
+            <div class="upsell-top"><strong>Сквозной баннер на сайте</strong><span class="upsell-price">+79 BYN / мес</span></div>
+            <p style="font-size:14px;color:var(--muted);margin:10px 0 0;">Нативный баннер с конкретным оффером (дата набора + цена) внутри листингов категорий и статей блога.</p>
+          </div>
+          <label class="upsell-check"><input type="checkbox" class="addon-cb" value="Сквозной баннер (+79 BYN/мес)" onchange="syncAddons()" /> Добавить к заявке</label>
+        </div>
+        <div class="upsell-card">
+          <div>
+            <div class="upsell-top"><strong>Экспертная статья-гайд в блоге</strong><span class="upsell-price">+49 BYN разово</span></div>
+            <p style="font-size:14px;color:var(--muted);margin:10px 0 0;">Полезная SEO-статья под поисковые запросы вашей ниши с нативным упоминанием школы и ссылкой на курсы.</p>
+          </div>
+          <label class="upsell-check"><input type="checkbox" class="addon-cb" value="Статья-гайд в блоге (+49 BYN разово)" onchange="syncAddons()" /> Добавить к заявке</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roi-calc">
+    <div class="wrap">
+      <h2>Калькулятор окупаемости</h2>
+      <p class="sub">Проверьте, со скольких учеников окупится размещение для вашей школы.</p>
+      <div class="calc-box">
+        <div>
+          <div class="range-row"><span>Средний чек вашего курса</span><span id="check-val" style="color:var(--primary);font-size:18px;">500 BYN</span></div>
+          <input type="range" id="check-range" min="150" max="3000" step="50" value="500" oninput="recalc()" />
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;"><span>150 BYN</span><span>1 500 BYN</span><span>3 000 BYN</span></div>
+          <div class="pills">
+            <button type="button" class="pill active" onclick="setCalcTariff(150, '«Старт»', this)">Старт (150 BYN)</button>
+            <button type="button" class="pill" onclick="setCalcTariff(249, '«Буст + Поиск»', this)">Буст + Поиск (249 BYN)</button>
+            <button type="button" class="pill" onclick="setCalcTariff(499, '«Спонсор ниши»', this)">Спонсор ниши (499 BYN)</button>
+          </div>
+        </div>
+        <div class="calc-result">
+          <h3 id="roi-headline">Тариф «Старт» окупается с 1 ученика</h3>
+          <p id="roi-detail">При среднем чеке курса 500 BYN уже первая продажа полностью покрывает месяц размещения и приносит +350 BYN сверху.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lead-form">
+    <div class="wrap">
+      <div class="form-box">
+        <h2 style="margin-bottom:6px;">Оставить заявку на подключение</h2>
+        <p class="sub" style="margin-bottom:20px;">Проверим ваши карточки на iStudy.by, оценим спрос в категории и свяжемся в течение рабочего дня.</p>
+        <form onsubmit="submitDemo(event)">
+          <div class="form-grid">
+            <label class="field">Название школы / учебного центра<input type="text" required placeholder="Например, Академия дизайна" /></label>
+            <label class="field">Телефон или Telegram<input type="tel" required placeholder="+375 (29) ... или @username" /></label>
+            <label class="field full">Ссылка на сайт или страницу на iStudy.by<input type="text" placeholder="https://..." /></label>
+            <label class="field full">Выбранный тариф
+              <select id="tariff-select">
+                <option value="Старт — 150 BYN/мес">Старт — 150 BYN/мес</option>
+                <option value="Буст + Поиск — 249 BYN/мес">Буст + Поиск — 249 BYN/мес</option>
+                <option value="Спонсор ниши — 499 BYN/мес">Спонсор ниши — 499 BYN/мес</option>
+              </select>
+            </label>
+            <label class="field full" id="addons-wrap" style="display:none;">Дополнительные опции<input type="text" id="addons-input" readonly style="background:#f8fafc;" /></label>
+          </div>
+          <label class="consent"><input type="checkbox" required checked /><span>Даю согласие на обработку персональных данных в соответствии с <a href="https://istudy.by/privacy" target="_blank">Политикой конфиденциальности</a> и <a href="https://istudy.by/terms" target="_blank">Пользовательским соглашением</a>.</span></label>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Отправить заявку</button>
+          <div class="ok-msg" id="ok-msg">Заявка принята (демо-режим прототипа). В боевой версии данные уходят на сервер iStudy.by и фиксируется цель Метрики <code>services_lead_submit</code>.</div>
+        </form>
+        <p style="margin:18px 0 0;font-size:14px;color:var(--muted);text-align:center;">Или напишите напрямую: <a href="mailto:support@istudy.by">support@istudy.by</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="wrap">© 2026 iStudy.by · Услуги и продвижение для школ и учебных центров Беларуси</div></footer>
+
+  <script>
+    let calcPrice = 150, calcName = '«Старт»';
+    function recalc() {
+      const check = Number(document.getElementById('check-range').value);
+      document.getElementById('check-val').textContent = check + ' BYN';
+      const n = Math.ceil(calcPrice / check), surplus = n * check - calcPrice;
+      const head = document.getElementById('roi-headline'), det = document.getElementById('roi-detail');
+      if (n <= 1) {
+        head.textContent = `Тариф ${calcName} окупается с 1 ученика`;
+        det.textContent = `При среднем чеке курса ${check} BYN уже первая продажа полностью покрывает месяц размещения и приносит +${surplus} BYN сверху.`;
+      } else {
+        head.textContent = `Тариф ${calcName} окупается с ${n} учеников`;
+        det.textContent = `При среднем чеке курса ${check} BYN нужно всего ${n} продаж за месяц, чтобы выйти в плюс (+${surplus} BYN сверху).`;
+      }
+    }
+    function setCalcTariff(price, name, el) {
+      calcPrice = price; calcName = name;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active'); recalc();
+    }
+    function selectTariff(label) {
+      document.getElementById('tariff-select').value = label;
+      document.getElementById('lead-form').scrollIntoView({ behavior: 'smooth' });
+    }
+    function syncAddons() {
+      const vals = [...document.querySelectorAll('.addon-cb:checked')].map(c => c.value);
+      document.getElementById('addons-wrap').style.display = vals.length ? 'flex' : 'none';
+      document.getElementById('addons-input').value = vals.join('; ');
+    }
+    function submitDemo(e) { e.preventDefault(); document.getElementById('ok-msg').style.display = 'block'; }
+    recalc();
+  </script>
+</body>
+</html>
